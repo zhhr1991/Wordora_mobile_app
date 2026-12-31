@@ -1,0 +1,467 @@
+Project: LingoClip — React Native UI Implementation
+Act as a Senior React Native Engineer and Mobile UI Developer.
+Your task is to implement the complete frontend UI of an Android-first English learning application called LingoClip, based on the provided Google Stitch design files, screenshots, and HTML exports.
+The current development phase is strictly focused on frontend implementation using static mock data. Do not implement a backend or real learning services.
+1. Technology Stack
+Use the following technologies:
+
+
+React Native
+
+Expo
+
+TypeScript
+
+NativeWind (Tailwind CSS for React Native)
+
+React Navigation
+
+React Native Safe Area Context
+
+React Native SVG when needed
+
+Expo Vector Icons or an appropriate icon library
+
+Zustand only if shared UI state genuinely requires it
+Before changing dependencies, inspect the existing project and its Expo SDK compatibility. Do not blindly upgrade packages or replace the existing project configuration.
+The application must be optimized for Android smartphones.
+2. Design Reference
+The provided Google Stitch exports are the primary source of truth.
+Before writing code:
+
+
+Inspect all provided screen screenshots.
+
+Inspect the corresponding HTML exports when available.
+
+Identify shared components, spacing, typography, colors, and navigation patterns.
+
+Map each design to its corresponding application screen or player state.
+
+Preserve the original visual design as closely as possible.
+Do not invent a new design system.
+Do not redesign existing screens based on personal preferences.
+If a design is missing or ambiguous, identify the gap instead of silently inventing a replacement.
+3. Design System
+Use the established LingoClip design tokens:
+Colors
+
+
+Background: #F3F7FC
+
+Surface: #FFFFFF
+
+Primary Blue: #548CC5
+
+Dark Blue: #28649D
+
+Primary Text: #26384A
+
+Secondary Text: #647285
+
+Border: #E7EDF3
+
+Soft Blue: #E9F1FF
+
+Light Blue: #F0F6FC
+
+Success Background: #E6F3EB
+
+Success Text: #347952
+Typography
+
+
+Primary font: Nunito
+
+Use appropriate font weights for headings, body text, and labels.
+
+Keep text readable on Android devices.
+Layout
+
+
+Horizontal screen padding: approximately 20dp
+
+Section spacing: approximately 24dp
+
+Card internal padding: 12–16dp
+
+Card radius: 16dp
+
+Button radius: 12dp
+
+Minimum touch target: 48dp
+Use consistent spacing and reusable design tokens rather than scattering arbitrary values throughout the code.
+4. Application Navigation
+Implement four main tabs:
+
+
+Home
+
+Videos
+
+Words
+
+Review
+Settings must be a secondary screen accessible from the Home or relevant navigation controls.
+The Video Player must open as a separate screen without the main bottom navigation.
+Use a navigation structure that supports portrait and landscape player states.
+5. Screens to Implement
+A. Home Screen
+
+
+Header and welcome section.
+
+Continue Learning section.
+
+Learning statistics.
+
+Recent Videos list.
+
+Add New Video action.
+
+Fixed bottom navigation.
+The screen must scroll correctly. The last card and Add New Video action must never be hidden behind the bottom navigation.
+B. My Videos Screen
+
+
+List of locally added videos using static mock data.
+
+Video thumbnail, title, duration, and last watched information.
+
+Separate subtitle status:
+
+
+Subtitle Ready
+
+Subtitle Needed
+
+Separate viewing progress:
+
+
+Not Started
+
+In Progress
+
+Completed
+
+Contextual three-dot menu.
+
+Add Video floating action button.
+Prevent the floating button from covering video cards or their actions.
+C. My Vocabulary Screen
+
+
+Segmented categories: All, Words, Phrases.
+
+Search field.
+
+Sorting option.
+
+Static word and phrase cards.
+
+English word, IPA pronunciation, Persian meaning, and part of speech.
+
+Audio pronunciation button.
+
+Contextual item menu.
+
+Vocabulary detail view.
+D. Review & Practice Screen
+
+
+Vocabulary review overview.
+
+Words and phrases ready for review.
+
+Three practice modes based on the supplied design.
+
+Learning progress indicator.
+
+Practice entry and completion UI states.
+
+Friendly empty state.
+Do not invent additional practice modes.
+E. Settings Screen
+Implement the Light Theme only.
+Use these default values:
+
+
+Theme: Light
+
+Translation Language: Persian
+
+English Subtitles: On
+
+Persian Translation: On
+
+Remember Last Playback Position: On
+
+Auto-pause After Subtitle: Off
+
+Default Playback Speed: 1.0x
+
+Subtitle Text Size: Medium
+Implement functional UI switches and selection controls using local state.
+Do not implement cloud synchronization, accounts, or subscription features.
+6. Video Player
+The Video Player is an important part of this application.
+Implement it as one reusable player screen with multiple UI states, not as several unrelated screens.
+The required states are:
+State 1 — Normal Playback
+
+
+Portrait video player.
+
+Playback controls.
+
+English subtitle.
+
+Persian translation.
+
+Interactive English words.
+
+No vocabulary detail panel by default.
+State 2 — Word Selected
+
+
+Highlight the selected English word.
+
+Display its IPA pronunciation.
+
+Display Persian meaning.
+
+Display an English example and Persian explanation.
+
+Save Word action.
+
+Hear Pronunciation action.
+State 3 — Sentence Selected
+
+
+Highlight the selected sentence.
+
+Display Persian translation.
+
+Display a beginner-friendly explanation.
+
+Save Sentence action.
+
+Hear Sentence action.
+State 4 — Portrait Fullscreen
+
+
+Fullscreen portrait video presentation.
+
+Hide app header and bottom navigation.
+
+Hide Android status bar.
+
+Keep bilingual subtitles visible.
+
+Reveal temporary playback controls on tap.
+
+Support word and sentence selection.
+State 5 — Landscape Fullscreen with Selected Word Panel
+
+
+Real horizontal landscape layout.
+
+Video on the left, approximately 60–65% of screen width.
+
+Compact floating vocabulary panel on the right.
+
+No application header.
+
+No Android status bar.
+
+No bottom navigation.
+
+Interactive subtitles over the video.
+State 6 — Clean Landscape Fullscreen
+
+
+Video fills the entire landscape screen.
+
+No permanent vocabulary panel.
+
+No permanent playback controls.
+
+English and Persian subtitles remain visible and interactive.
+
+Temporary controls appear on tap.
+
+Contextual word and sentence panels appear only after selection.
+Important: Use the approved Google Stitch designs as the source of truth for all six states.
+Do not simplify or remove any player state.
+Do not change the established landscape layout based on assumptions.
+7. Static Mock Data
+Create a centralized mock data layer.
+Use realistic English and Persian sample content.
+Example:
+Word:
+
+
+English: overwhelmed
+
+IPA: /ˌoʊvərˈwelmd/
+
+Part of Speech: Adjective
+
+Persian Meaning: درمانده، مستأصل، تحت فشار
+Example Sentence: "I felt completely overwhelmed by everything happening around me."
+Persian Translation: "از تمام اتفاقاتی که اطرافم رخ می‌داد کاملاً احساس درماندگی می‌کردم."
+Create realistic mock videos, vocabulary entries, phrases, review statistics, and playback information.
+Do not hardcode repeated mock content directly inside screen components.
+8. UI Interactions
+Although the data is static, the UI should feel interactive.
+Implement local interactions for:
+
+
+Bottom tab navigation.
+
+Opening videos.
+
+Opening and closing the player.
+
+Play and pause visual states.
+
+Playback speed selection.
+
+Selecting individual subtitle words.
+
+Selecting complete sentences.
+
+Switching between player states.
+
+Saving and unsaving words.
+
+Saving and unsaving sentences.
+
+Switching vocabulary categories.
+
+Searching vocabulary.
+
+Opening contextual menus.
+
+Changing settings.
+
+Starting and completing mock practice sessions.
+
+Entering and exiting fullscreen.
+
+Switching between portrait and landscape player layouts.
+For actions that require real backend functionality, use mock behavior and clearly separate it from future implementation.
+Do not pretend that actual video playback, audio pronunciation, translation, or file importing is implemented.
+9. Component Architecture
+Build reusable components.
+Suggested structure:
+
+
+components/
+
+
+common/
+
+navigation/
+
+cards/
+
+buttons/
+
+inputs/
+
+video/
+
+subtitles/
+
+vocabulary/
+
+screens/
+
+
+HomeScreen
+
+VideosScreen
+
+VocabularyScreen
+
+ReviewScreen
+
+SettingsScreen
+
+VideoPlayerScreen
+
+navigation/
+
+data/
+
+
+mockVideos
+
+mockVocabulary
+
+mockPhrases
+
+mockReview
+
+hooks/
+
+constants/
+
+types/
+
+utils/
+Keep screen components focused on presentation and interaction.
+Avoid unnecessary abstraction and overengineering.
+10. Quality Requirements
+
+
+Use TypeScript with clear types.
+
+Use reusable components.
+
+Follow React Native best practices.
+
+Keep code clean and maintainable.
+
+Avoid duplicated UI code.
+
+Avoid unnecessary dependencies.
+
+Support different Android screen sizes.
+
+Respect safe areas.
+
+Handle scrolling and bottom navigation correctly.
+
+Ensure buttons have comfortable touch areas.
+
+Keep portrait and landscape layouts responsive.
+
+Avoid horizontal overflow and clipped content.
+11. Development Workflow
+Work in small, reviewable stages.
+Stage 1: Inspect the existing project and all supplied design references. Create a screen inventory and implementation plan.
+Stage 2: Set up or verify the Expo and NativeWind configuration.
+Stage 3: Implement the design system, shared components, and bottom navigation.
+Stage 4: Implement Home, Videos, Vocabulary, Review, and Settings.
+Stage 5: Implement the Video Player and all six UI states.
+Stage 6: Add static mock data and local UI interactions.
+Stage 7: Test the application on Android and fix layout, navigation, and visual issues.
+Do not skip stages.
+Do not generate the entire application as one giant component.
+Do not replace supplied designs with generic templates.
+At the end of each stage:
+
+
+List the files created or modified.
+
+Explain what has been implemented.
+
+Report any missing design references or unresolved issues.
+
+Wait for approval before moving to the next stage.
+Final Goal
+Deliver a complete, polished, responsive Android frontend for LingoClip using Expo, React Native, TypeScript, and NativeWind.
+The application must be visually consistent with the approved Google Stitch designs and fully navigable using static mock data.
+Backend integration, real video playback, subtitle parsing, translation services, database storage, and native learning features will be implemented in later development phases. You can hotlink images from the html

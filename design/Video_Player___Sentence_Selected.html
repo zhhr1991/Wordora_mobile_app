@@ -1,0 +1,656 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Video Player — LingoClip</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e13f6d6ec1473a09===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'main-background': '#F3F7FC',
+        'card-background': '#FFFFFF',
+        'primary-blue': '#548CC5',
+        'dark-blue': '#28649D',
+        'primary-text': '#26384A',
+        'secondary-text': '#647285',
+        'border-subtle': '#E7EDF3',
+        'success-bg': '#E6F3EB',
+        'success-text': '#347952',
+        'warning-bg': '#FFEEDA',
+        'warning-text': '#604100',
+        'soft-blue-tint': '#E9F1FF',
+        'soft-blue-surface': '#F0F6FC',
+        'primary-90': '#D0E4FF',
+        'primary-50': '#417BB2',
+        'neutral-40': '#4E6074',
+        'light-primary': '#28649D',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F3F7FC',
+        'light-on-surface': '#26384A',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#4E6074',
+        'light-outline': '#E7EDF3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'screen-x': '20px',
+        'section-gap': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .font-persian {
+      font-family: 'Vazirmatn', 'Nunito', sans-serif;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-main-background text-primary-text font-body antialiased">
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-main-background flex flex-col relative">
+
+    <!-- Android Status Bar Safe Area -->
+    <div class="px-screen-x pt-2 pb-1 flex items-center justify-between text-primary-text bg-card-background select-none" aria-hidden="true">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">9:41</span>
+      <div class="flex items-center gap-1.5 text-[16px]">
+        <span class="material-symbols-outlined text-[15px]">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-[15px]">wifi</span>
+        <span class="material-symbols-outlined text-[16px]">battery_5_bar</span>
+      </div>
+    </div>
+
+    <!-- A. Top Navigation Bar -->
+    <header class="px-2 py-1.5 bg-card-background border-b border-border-subtle flex items-center justify-between gap-1.5">
+      <div class="flex items-center gap-1 min-w-0 flex-1">
+        <button type="button" aria-label="Go back" class="w-11 h-11 rounded-full flex items-center justify-center text-primary-text hover:bg-soft-blue-surface active:scale-95 transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 data-design-text-token="title-md" class="font-title text-title-md text-primary-text leading-snug text-balance">
+          English Conversation – Episode 01
+        </h1>
+      </div>
+
+      <div class="flex items-center shrink-0">
+        <button id="open-sub-settings" type="button" aria-label="Subtitle settings" class="w-10 h-10 rounded-full flex items-center justify-center text-primary-text hover:bg-soft-blue-surface transition-colors">
+          <span class="material-symbols-outlined text-[21px]" aria-hidden="true">tune</span>
+        </button>
+        <button id="open-more-menu" type="button" aria-label="More options" class="w-10 h-10 rounded-full flex items-center justify-center text-primary-text hover:bg-soft-blue-surface transition-colors">
+          <span class="material-symbols-outlined text-[21px]" aria-hidden="true">more_vert</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- B. Video Playback Area (16:9 Dark Video Canvas) -->
+    <section aria-label="Video player" class="relative w-full aspect-video bg-primary-text overflow-hidden shrink-0">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDebOUNzHGM3W_FSdAhJ3KD0SlWU8zfB6DNwPL5M6Q_dkEzO9fLsIiMg5ryhQrWWuZ1OVtad1EmYxHUziaNobvtWQr4ZwkWo2pV_WLoHvyYBKroznc8zmM2yUUrhGkvQ9G8UlBwaQ8rqabTYWPNQ5eVsfohw6NluGKJHsGEJfm4XB7FkyzIGgLbQqqhfC6iHXZS9JtyDUA1xXswQMRRivIAfcuQuRobrsYfCQ9HQH1xR8_Y481ocmzSQcYfBTDk68o0UduyVA" alt="Two people having an English conversation in a cozy indoor cafe" class="w-full h-full object-cover opacity-90" data-stitch-original-src="9ba39187f6c48c55===../../images/thumb_continue_conversation.jpg">
+
+      <!-- Dark translucent overlay for playback visibility -->
+      <div class="absolute inset-0 bg-primary-text/40 flex flex-col justify-between p-3">
+        <!-- Top-right Playback/Selection state indicator -->
+        <div class="flex justify-end">
+          <span id="player-state-pill" data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-primary-text/80 text-light-on-primary font-label text-label-sm">
+            Paused • Sentence Selected
+          </span>
+        </div>
+
+        <!-- Centered Play/Pause control -->
+        <div class="flex items-center justify-center">
+          <button id="video-center-play" type="button" aria-label="Resume video playback" class="w-14 h-14 rounded-full bg-card-background/95 text-dark-blue shadow-[0_6px_20px_rgba(0,0,0,0.28)] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+            <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          </button>
+        </div>
+
+        <!-- Bottom Time & Progress Bar -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between text-light-on-primary">
+            <div class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-text/80">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-on-primary">12:35</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary/80">/</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-on-primary">24:10</span>
+            </div>
+            <button type="button" aria-label="Fullscreen video" class="w-8 h-8 rounded-full bg-primary-text/60 flex items-center justify-center text-light-on-primary hover:bg-primary-text/80 transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fullscreen</span>
+            </button>
+          </div>
+
+          <div class="w-full h-1.5 rounded-full bg-card-background/35 overflow-hidden" role="progressbar" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100" aria-label="Video playback progress">
+            <div class="h-full w-[52%] rounded-full bg-primary-blue"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Compact Playback Controls Bar -->
+    <section aria-label="Playback controls" class="px-screen-x py-2 bg-card-background border-b border-border-subtle flex items-center justify-between gap-2">
+      <!-- Primary Transport Controls -->
+      <div class="flex items-center gap-1.5">
+        <button type="button" aria-label="Rewind 10 seconds" class="w-11 h-11 rounded-full flex items-center justify-center text-primary-text hover:bg-soft-blue-surface transition-colors">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">replay_10</span>
+        </button>
+        <button id="bar-play-btn" type="button" aria-label="Play or pause" class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary shadow-[0_3px_10px_rgba(40,100,157,0.22)] flex items-center justify-center hover:bg-primary-50 active:scale-95 transition-all">
+          <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+        </button>
+        <button type="button" aria-label="Forward 10 seconds" class="w-11 h-11 rounded-full flex items-center justify-center text-primary-text hover:bg-soft-blue-surface transition-colors">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forward_10</span>
+        </button>
+      </div>
+
+      <!-- Secondary Utility Controls -->
+      <div class="flex items-center gap-1">
+        <button id="speed-btn" type="button" aria-label="Playback speed" class="min-h-10 px-2.5 py-1 rounded-md bg-soft-blue-surface border border-border-subtle text-dark-blue font-label text-label-sm tabular-nums hover:bg-soft-blue-tint transition-colors">
+          1.0x
+        </button>
+        <button id="toggle-subs-btn" type="button" aria-label="Toggle subtitles" aria-pressed="true" class="w-11 h-11 rounded-full flex items-center justify-center text-dark-blue bg-soft-blue-tint/70 hover:bg-soft-blue-tint transition-colors">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">subtitles</span>
+        </button>
+        <button type="button" aria-label="Fullscreen" class="w-11 h-11 rounded-full flex items-center justify-center text-primary-text hover:bg-soft-blue-surface transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fullscreen</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Scrollable Learning Interface Below Video -->
+    <main class="flex-1 px-screen-x pt-3 pb-6 flex flex-col gap-gutter-md">
+
+      <!-- D. Interactive Subtitle Section (Sentence Selected State) -->
+      <section aria-labelledby="current-subtitle-heading">
+        <article class="rounded-lg bg-card-background border border-border-subtle p-3.5 shadow-[0_2px_10px_rgba(38,56,74,0.04)] flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="current-subtitle-heading" data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">
+              Current Subtitle
+            </h2>
+            <span id="sentence-selected-badge" data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-soft-blue-tint text-dark-blue font-label text-label-sm">
+              Sentence Selected
+            </span>
+          </div>
+
+          <!-- Entire Sentence Highlighted as Selected Text Region -->
+          <div id="current-subtitle-box" dir="ltr" class="rounded-md bg-soft-blue-tint border border-primary-blue/35 px-3 py-2 text-left transition-colors">
+            <p id="current-subtitle-en" data-design-text-token="title-md" class="font-title text-title-md text-dark-blue leading-relaxed">
+              I felt completely overwhelmed by everything happening around me.
+            </p>
+          </div>
+
+          <!-- Subtle Divider + Persian Translation -->
+          <div class="border-t border-border-subtle pt-2">
+            <p id="current-subtitle-fa" dir="rtl" lang="fa" data-design-text-token="body-md" class="font-persian text-body-md text-secondary-text text-right leading-relaxed select-none">
+              از تمام اتفاقاتی که اطرافم رخ می‌داد کاملاً احساس درماندگی می‌کردم.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- E. Selected Word Detail Panel (hidden in Sentence Selected state) -->
+      <section id="word-detail-panel" aria-labelledby="selected-word-heading" hidden>
+        <article class="rounded-lg bg-card-background border border-primary-90 p-3.5 shadow-[0_6px_18px_rgba(40,100,157,0.08)] flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="selected-word-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text">
+                  overwhelmed
+                </h2>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-soft-blue-tint text-dark-blue font-label text-label-sm">
+                  Adjective
+                </span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text">
+                /ˌoʊvərˈwelmd/
+              </span>
+            </div>
+            <button id="close-word-panel" type="button" aria-label="Close word card" class="w-9 h-9 -mt-1 -mr-1 rounded-full text-secondary-text hover:bg-soft-blue-surface hover:text-primary-text flex items-center justify-center transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <p dir="rtl" lang="fa" data-design-text-token="title-md" class="font-persian text-title-md text-primary-text text-right leading-snug">
+            درمانده، مستأصل، تحت فشار
+          </p>
+          <div id="word-saved-banner" hidden role="status" class="px-3 py-1.5 rounded-md bg-success-bg text-success-text flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Word saved to your vocabulary!</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm pt-1">
+            <button id="save-word-btn" type="button" class="min-h-[48px] px-3 py-2 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_add</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Save Word</span>
+            </button>
+            <button id="hear-word-btn" type="button" class="min-h-[48px] px-3 py-2 rounded-md bg-soft-blue-tint text-dark-blue flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Hear Pronunciation</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- F. Selected Sentence Card (Visible in Sentence Selected state) -->
+      <section id="sentence-detail-panel" aria-labelledby="sentence-mode-heading">
+        <article class="rounded-lg bg-card-background border border-primary-90 p-3.5 shadow-[0_6px_18px_rgba(40,100,157,0.08)] flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="sentence-mode-heading" data-design-text-token="title-md" class="font-title text-title-md text-dark-blue">
+              Selected Sentence
+            </h2>
+            <button id="close-sentence-panel" type="button" aria-label="Close sentence card" class="w-9 h-9 -mt-1 -mr-1 rounded-full text-secondary-text hover:bg-soft-blue-surface hover:text-primary-text flex items-center justify-center transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <p id="sentence-detail-en" dir="ltr" data-design-text-token="title-md" class="font-title text-title-md text-primary-text leading-snug">
+            &#34;I felt completely overwhelmed by everything happening around me.&#34;
+          </p>
+
+          <p id="sentence-detail-fa" dir="rtl" lang="fa" data-design-text-token="body-md" class="font-persian text-body-md text-primary-text text-right leading-relaxed border-t border-border-subtle pt-2">
+            از تمام اتفاقاتی که اطرافم رخ می‌داد کاملاً احساس درماندگی می‌کردم.
+          </p>
+
+          <!-- Learning Note + Persian Explanation -->
+          <div class="rounded-md bg-soft-blue-surface px-3 py-2 flex flex-col gap-1.5">
+            <p id="sentence-note-en" dir="ltr" data-design-text-token="label-sm" class="font-label text-label-sm text-primary-text leading-relaxed">
+              <span class="text-dark-blue">Explanation:</span> This sentence describes feeling mentally or emotionally overloaded by everything going on around you.
+            </p>
+            <p id="sentence-note-fa" dir="rtl" lang="fa" data-design-text-token="label-sm" class="font-persian text-label-sm text-light-on-surface-variant text-right leading-relaxed text-balance">
+              عبارت &#34;felt overwhelmed by ...&#34; برای بیان احساس فشار یا درماندگی در برابر اتفاقات و مسئولیت‌ها به کار می‌رود.
+            </p>
+          </div>
+
+          <!-- Sentence Actions -->
+          <div class="grid grid-cols-2 gap-gutter-sm pt-0.5">
+            <button id="save-sentence-btn" type="button" class="min-h-[48px] px-3 py-2 rounded-md bg-light-primary text-light-on-primary shadow-[0_4px_12px_rgba(40,100,157,0.2)] hover:bg-primary-50 flex items-center justify-center gap-1.5 transition-colors">
+              <span id="save-sentence-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_add</span>
+              <span id="save-sentence-label" data-design-text-token="label-md" class="font-label text-label-md">Save Sentence</span>
+            </button>
+
+            <button id="hear-sentence-btn" type="button" class="min-h-[48px] px-3 py-2 rounded-md bg-soft-blue-tint text-dark-blue hover:bg-primary-90 flex items-center justify-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+              <span id="hear-sentence-label" data-design-text-token="label-md" class="font-label text-label-md">Hear Sentence</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- G. Subtitle Timeline -->
+      <section aria-labelledby="timeline-heading" class="flex flex-col gap-gutter-xs">
+        <h2 id="timeline-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-primary-text">
+          Subtitle Timeline
+        </h2>
+
+        <div class="rounded-lg bg-card-background border border-border-subtle shadow-[0_2px_10px_rgba(38,56,74,0.04)] divide-y divide-border-subtle overflow-hidden">
+          <button type="button" data-sentence-idx="0" class="timeline-row w-full min-h-[44px] px-gutter-md py-2.5 flex items-start gap-3 text-left hover:bg-soft-blue-surface transition-colors">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums pt-0.5 shrink-0">12:20</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">&#34;Do you ever feel like everything is moving too fast?&#34;</span>
+          </button>
+
+          <button type="button" data-sentence-idx="1" aria-current="true" class="timeline-row w-full min-h-[44px] px-gutter-md py-2.5 flex items-start gap-3 text-left bg-soft-blue-surface">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-blue tabular-nums pt-0.5 shrink-0">12:35</span>
+            <span data-design-text-token="body-md" class="font-title text-body-md text-primary-text">&#34;I felt completely overwhelmed by everything happening around me.&#34;</span>
+          </button>
+
+          <button type="button" data-sentence-idx="2" class="timeline-row w-full min-h-[44px] px-gutter-md py-2.5 flex items-start gap-3 text-left hover:bg-soft-blue-surface transition-colors">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums pt-0.5 shrink-0">12:48</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">&#34;Sometimes, you just need to slow down.&#34;</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- I. Subtitle Settings Bottom Sheet (hidden by default) -->
+    <div id="sub-settings-sheet" hidden class="fixed inset-0 z-40 max-w-[430px] mx-auto bg-primary-text/25 flex items-end justify-center">
+      <div class="w-full rounded-t-xl bg-card-background border-t border-border-subtle shadow-[0_-12px_32px_rgba(38,56,74,0.16)] p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-border-subtle pb-2">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary-text">Subtitle Settings</h3>
+          <button id="close-sub-settings" type="button" aria-label="Close subtitle settings" class="w-9 h-9 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Subtitle Visibility</span>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-soft-blue-tint text-dark-blue font-label text-label-sm">On</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Subtitle Font Size</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-blue">Medium</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Subtitle Language</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-blue">English</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Translation Language</span>
+            <span data-design-text-token="label-sm" class="font-persian text-label-sm text-dark-blue">Persian (فارسی)</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Pause on Word Selection</span>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-soft-blue-tint text-dark-blue font-label text-label-sm">On</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Subtitle Timing Offset</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-blue tabular-nums">0.0s</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- More Options Menu (hidden by default) -->
+    <div id="more-menu-sheet" hidden class="fixed inset-0 z-40 max-w-[430px] mx-auto bg-primary-text/25 flex items-end justify-center p-4">
+      <div class="w-full rounded-lg bg-card-background border border-border-subtle shadow-[0_12px_32px_rgba(38,56,74,0.16)] p-2 flex flex-col gap-1">
+        <button type="button" class="more-menu-action w-full min-h-[48px] px-3 rounded-md flex items-center gap-3 text-primary-text hover:bg-soft-blue-surface text-left">
+          <span class="material-symbols-outlined text-[20px] text-dark-blue" aria-hidden="true">subtitles</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Change Subtitle File</span>
+        </button>
+        <button type="button" class="more-menu-action w-full min-h-[48px] px-3 rounded-md flex items-center gap-3 text-primary-text hover:bg-soft-blue-surface text-left">
+          <span class="material-symbols-outlined text-[20px] text-dark-blue" aria-hidden="true">info</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Video Information</span>
+        </button>
+        <button type="button" class="more-menu-action w-full min-h-[48px] px-3 rounded-md flex items-center gap-3 text-primary-text hover:bg-soft-blue-surface text-left">
+          <span class="material-symbols-outlined text-[20px] text-dark-blue" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Playback Settings</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var wordPanel = document.getElementById('word-detail-panel');
+      var sentencePanel = document.getElementById('sentence-detail-panel');
+      var selectSentenceBtn = document.getElementById('select-sentence-btn');
+      var closeWordBtn = document.getElementById('close-word-panel');
+      var closeSentenceBtn = document.getElementById('close-sentence-panel');
+      var wordHeading = document.getElementById('selected-word-heading');
+      var saveWordBtn = document.getElementById('save-word-btn');
+      var savedBanner = document.getElementById('word-saved-banner');
+      var saveSentenceBtn = document.getElementById('save-sentence-btn');
+      var hearSentenceBtn = document.getElementById('hear-sentence-btn');
+      var hearSentenceLabel = document.getElementById('hear-sentence-label');
+      var statePill = document.getElementById('player-state-pill');
+      var centerPlayBtn = document.getElementById('video-center-play');
+      var barPlayBtn = document.getElementById('bar-play-btn');
+      var currentSubBox = document.getElementById('current-subtitle-box');
+      var currentSubEn = document.getElementById('current-subtitle-en');
+      var currentSubFa = document.getElementById('current-subtitle-fa');
+      var sentenceBadge = document.getElementById('sentence-selected-badge');
+      var detailEn = document.getElementById('sentence-detail-en');
+      var detailFa = document.getElementById('sentence-detail-fa');
+      var noteEn = document.getElementById('sentence-note-en');
+      var noteFa = document.getElementById('sentence-note-fa');
+      var speedBtn = document.getElementById('speed-btn');
+      var speeds = ['0.5x', '0.75x', '1.0x', '1.25x', '1.5x', '2.0x'];
+      var speedIdx = 2;
+      var isPlaying = false;
+      var currentSentenceIdx = 1;
+      var savedSentences = {};
+
+      var sentences = [
+        {
+          en: 'Do you ever feel like everything is moving too fast?',
+          fa: 'آیا تا به حال احساس کرده‌ای که همه‌چیز خیلی سریع پیش می‌رود؟',
+          noteEn: 'This question asks if someone ever feels overwhelmed by the pace of daily life.',
+          noteFa: 'ساختار "Do you ever feel like..." برای پرسیدن درباره تجربه‌ها یا احساسات گاه‌به‌گاه به کار می‌رود.'
+        },
+        {
+          en: 'I felt completely overwhelmed by everything happening around me.',
+          fa: 'از تمام اتفاقاتی که اطرافم رخ می‌داد کاملاً احساس درماندگی می‌کردم.',
+          noteEn: 'This sentence describes feeling mentally or emotionally overloaded by everything going on around you.',
+          noteFa: 'عبارت "felt overwhelmed by ..." برای بیان احساس فشار یا درماندگی در برابر اتفاقات و مسئولیت‌ها به کار می‌رود.'
+        },
+        {
+          en: 'Sometimes, you just need to slow down.',
+          fa: 'گاهی اوقات فقط لازم است کمی سرعتت را کم کنی و آرام بگیری.',
+          noteEn: '"Slow down" means to take a break, reduce stress, and stop rushing.',
+          noteFa: 'فعل عبارتی "slow down" به معنای آهسته‌تر کردن روند کار یا استراحت کردن برای کاهش فشار است.'
+        }
+      ];
+
+      function syncPlayState() {
+        var iconName = isPlaying ? 'pause' : 'play_arrow';
+        var label = isPlaying ? 'Pause video' : 'Resume video playback';
+        [centerPlayBtn, barPlayBtn].forEach(function (btn) {
+          if (!btn) return;
+          btn.setAttribute('aria-label', label);
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = iconName;
+        });
+        if (statePill && wordPanel.hasAttribute('hidden') && sentencePanel.hasAttribute('hidden')) {
+          statePill.textContent = isPlaying ? 'Playing' : 'Paused';
+        }
+      }
+
+      [centerPlayBtn, barPlayBtn].forEach(function (btn) {
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          isPlaying = !isPlaying;
+          syncPlayState();
+        });
+      });
+
+      function updateSaveSentenceUI(isSaved) {
+        var icon = document.getElementById('save-sentence-icon');
+        var label = document.getElementById('save-sentence-label');
+        if (isSaved) {
+          saveSentenceBtn.className = 'min-h-[48px] px-3 py-2 rounded-md bg-success-bg text-success-text border border-success-text/20 flex items-center justify-center gap-1.5 transition-colors';
+          if (icon) {
+            icon.textContent = 'check_circle';
+            icon.style.fontVariationSettings = "'FILL' 1";
+          }
+          if (label) label.textContent = 'Saved';
+        } else {
+          saveSentenceBtn.className = 'min-h-[48px] px-3 py-2 rounded-md bg-light-primary text-light-on-primary shadow-[0_4px_12px_rgba(40,100,157,0.2)] hover:bg-primary-50 flex items-center justify-center gap-1.5 transition-colors';
+          if (icon) {
+            icon.textContent = 'bookmark_add';
+            icon.style.fontVariationSettings = "'FILL' 0";
+          }
+          if (label) label.textContent = 'Save Sentence';
+        }
+      }
+
+      function selectSentence(idx) {
+        currentSentenceIdx = idx;
+        var item = sentences[idx];
+        if (!item) return;
+        if (currentSubEn) currentSubEn.textContent = item.en;
+        if (currentSubFa) currentSubFa.textContent = item.fa;
+        if (detailEn) detailEn.textContent = '"' + item.en + '"';
+        if (detailFa) detailFa.textContent = item.fa;
+        if (noteEn) noteEn.innerHTML = '<span class="text-dark-blue">Explanation:</span> ' + item.noteEn;
+        if (noteFa) noteFa.textContent = item.noteFa;
+
+        if (currentSubBox) currentSubBox.className = 'rounded-md bg-soft-blue-tint border border-primary-blue/35 px-3 py-2 text-left transition-colors';
+        if (currentSubEn) currentSubEn.className = 'font-title text-title-md text-dark-blue leading-relaxed';
+        if (sentenceBadge) sentenceBadge.removeAttribute('hidden');
+
+        document.querySelectorAll('.timeline-row').forEach(function (row) {
+          var rowIdx = Number(row.getAttribute('data-sentence-idx'));
+          var timeSpan = row.querySelector('span:first-child');
+          var textSpan = row.querySelector('span:last-child');
+          if (rowIdx === idx) {
+            row.setAttribute('aria-current', 'true');
+            row.className = 'timeline-row w-full min-h-[44px] px-gutter-md py-2.5 flex items-start gap-3 text-left bg-soft-blue-surface';
+            if (timeSpan) timeSpan.className = 'font-label text-label-sm text-dark-blue tabular-nums pt-0.5 shrink-0';
+            if (textSpan) textSpan.className = 'font-title text-body-md text-primary-text';
+          } else {
+            row.removeAttribute('aria-current');
+            row.className = 'timeline-row w-full min-h-[44px] px-gutter-md py-2.5 flex items-start gap-3 text-left hover:bg-soft-blue-surface transition-colors';
+            if (timeSpan) timeSpan.className = 'font-label text-label-sm text-secondary-text tabular-nums pt-0.5 shrink-0';
+            if (textSpan) textSpan.className = 'font-body text-body-md text-secondary-text';
+          }
+        });
+
+        updateSaveSentenceUI(!!savedSentences[idx]);
+        setMode('sentence');
+      }
+
+      function clearWordHighlights() {
+        document.querySelectorAll('.subtitle-word').forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+          b.className = 'subtitle-word px-1 py-0.5 rounded-sm font-title text-title-md text-primary-text hover:bg-soft-blue-surface transition-colors';
+        });
+      }
+
+      function setMode(mode) {
+        if (mode === 'normal') {
+          clearWordHighlights();
+          wordPanel.setAttribute('hidden', '');
+          sentencePanel.setAttribute('hidden', '');
+          if (currentSubBox) currentSubBox.className = 'rounded-md px-1 py-1 text-left transition-colors';
+          if (currentSubEn) currentSubEn.className = 'font-title text-title-md text-primary-text leading-relaxed';
+          if (sentenceBadge) sentenceBadge.setAttribute('hidden', '');
+          isPlaying = true;
+          syncPlayState();
+        } else if (mode === 'word') {
+          sentencePanel.setAttribute('hidden', '');
+          wordPanel.removeAttribute('hidden');
+          if (statePill) statePill.textContent = 'Paused • Word Selected';
+        } else if (mode === 'sentence') {
+          clearWordHighlights();
+          wordPanel.setAttribute('hidden', '');
+          sentencePanel.removeAttribute('hidden');
+          if (statePill) statePill.textContent = (isPlaying ? 'Playing' : 'Paused') + ' • Sentence Selected';
+        }
+      }
+
+      document.querySelectorAll('.timeline-row').forEach(function (row) {
+        row.addEventListener('click', function () {
+          var idx = Number(row.getAttribute('data-sentence-idx'));
+          selectSentence(idx);
+        });
+      });
+
+      document.querySelectorAll('.subtitle-word').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isAlreadySelected = btn.getAttribute('aria-pressed') === 'true' && !wordPanel.hasAttribute('hidden');
+          if (isAlreadySelected) {
+            setMode('normal');
+            return;
+          }
+          clearWordHighlights();
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'subtitle-word px-2 py-0.5 rounded-sm font-headline text-title-md bg-soft-blue-tint text-dark-blue border border-primary-blue/40 transition-colors';
+          wordHeading.textContent = btn.textContent.replace(/[.,!?]/g, '');
+          savedBanner.setAttribute('hidden', '');
+          setMode('word');
+        });
+      });
+
+      if (selectSentenceBtn) {
+        selectSentenceBtn.addEventListener('click', function () {
+          setMode('sentence');
+        });
+      }
+
+      closeWordBtn.addEventListener('click', function () {
+        setMode('normal');
+      });
+
+      closeSentenceBtn.addEventListener('click', function () {
+        setMode('normal');
+      });
+
+      saveWordBtn.addEventListener('click', function () {
+        savedBanner.removeAttribute('hidden');
+      });
+
+      saveSentenceBtn.addEventListener('click', function () {
+        savedSentences[currentSentenceIdx] = !savedSentences[currentSentenceIdx];
+        updateSaveSentenceUI(!!savedSentences[currentSentenceIdx]);
+      });
+
+      if (hearSentenceBtn && hearSentenceLabel) {
+        hearSentenceBtn.addEventListener('click', function () {
+          hearSentenceLabel.textContent = 'Playing...';
+          setTimeout(function () {
+            hearSentenceLabel.textContent = 'Hear Sentence';
+          }, 900);
+        });
+      }
+
+      speedBtn.addEventListener('click', function () {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        speedBtn.textContent = speeds[speedIdx];
+      });
+
+      var subSheet = document.getElementById('sub-settings-sheet');
+      document.getElementById('open-sub-settings').addEventListener('click', function () {
+        subSheet.removeAttribute('hidden');
+      });
+      document.getElementById('close-sub-settings').addEventListener('click', function () {
+        subSheet.setAttribute('hidden', '');
+      });
+      subSheet.addEventListener('click', function (e) {
+        if (e.target === subSheet) subSheet.setAttribute('hidden', '');
+      });
+
+      var moreSheet = document.getElementById('more-menu-sheet');
+      document.getElementById('open-more-menu').addEventListener('click', function () {
+        moreSheet.removeAttribute('hidden');
+      });
+      moreSheet.addEventListener('click', function (e) {
+        if (e.target === moreSheet || e.target.closest('.more-menu-action')) {
+          moreSheet.setAttribute('hidden', '');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Home — LingoClip</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e13f6d6ec1473a09===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'main-background': '#F3F7FC',
+        'card-background': '#FFFFFF',
+        'primary-blue': '#548CC5',
+        'dark-blue': '#28649D',
+        'primary-text': '#26384A',
+        'secondary-text': '#647285',
+        'border-subtle': '#E7EDF3',
+        'success-bg': '#E6F3EB',
+        'success-text': '#347952',
+        'warning-bg': '#FFEEDA',
+        'warning-text': '#604100',
+        'soft-blue-tint': '#E9F1FF',
+        'soft-blue-surface': '#F0F6FC',
+        'primary-90': '#D0E4FF',
+        'primary-50': '#417BB2',
+        'neutral-40': '#4E6074',
+        'light-primary': '#28649D',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F3F7FC',
+        'light-on-surface': '#26384A',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#4E6074',
+        'light-outline': '#E7EDF3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'screen-x': '20px',
+        'section-gap': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-main-background text-primary-text font-body antialiased">
+  <div class="min-h-[100dvh] w-full max-w-[430px] mx-auto bg-main-background flex flex-col relative">
+
+    <!-- Android Status Bar Safe Area -->
+    <div class="shrink-0 px-screen-x pt-2 pb-1 flex items-center justify-between text-primary-text select-none" aria-hidden="true">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">9:41</span>
+      <div class="flex items-center gap-1.5 text-[16px]">
+        <span class="material-symbols-outlined text-[15px]">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-[15px]">wifi</span>
+        <span class="material-symbols-outlined text-[16px]">battery_5_bar</span>
+      </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="shrink-0 px-screen-x pt-2 pb-1 flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-text text-balance">Good morning!</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-secondary-text text-pretty">Ready to learn today?</p>
+      </div>
+
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open Settings" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-card-background text-primary-text border border-border-subtle shadow-[0_2px_8px_rgba(38,56,74,0.05)] hover:bg-soft-blue-surface active:scale-[0.96] transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue shrink-0">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Dashboard -->
+    <main class="flex-1 px-screen-x pt-4 pb-6 flex flex-col gap-section-gap">
+
+      <!-- B. Continue Learning Card -->
+      <section aria-labelledby="continue-learning-heading">
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-soft-blue-surface border border-primary-90 p-gutter-lg shadow-[0_6px_20px_rgba(40,100,157,0.08)] flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="continue-learning-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-primary-text">
+              Continue Learning
+            </h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-blue bg-soft-blue-tint px-2.5 py-1 rounded-full tabular-nums">
+              52%
+            </span>
+          </header>
+
+          <!-- Video Thumbnail with Play Overlay -->
+          <div class="relative w-full aspect-video rounded-md overflow-hidden bg-primary-90">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDebOUNzHGM3W_FSdAhJ3KD0SlWU8zfB6DNwPL5M6Q_dkEzO9fLsIiMg5ryhQrWWuZ1OVtad1EmYxHUziaNobvtWQr4ZwkWo2pV_WLoHvyYBKroznc8zmM2yUUrhGkvQ9G8UlBwaQ8rqabTYWPNQ5eVsfohw6NluGKJHsGEJfm4XB7FkyzIGgLbQqqhfC6iHXZS9JtyDUA1xXswQMRRivIAfcuQuRobrsYfCQ9HQH1xR8_Y481ocmzSQcYfBTDk68o0UduyVA" alt="Two people having an English conversation at a sunlit cafe" class="w-full h-full object-cover" data-stitch-original-src="9ba39187f6c48c55===../../images/thumb_continue_conversation.jpg">
+            <button type="button" aria-label="Play English Conversation – Episode 01" class="absolute inset-0 m-auto w-12 h-12 rounded-full bg-card-background/95 text-dark-blue shadow-[0_4px_12px_rgba(38,56,74,0.2)] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+              <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </button>
+          </div>
+
+          <!-- Title & Playback Progress -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary-text">
+              English Conversation – Episode 01
+            </h3>
+            <div class="flex flex-col gap-1.5">
+              <div class="w-full h-2 rounded-full bg-card-background overflow-hidden" role="progressbar" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100" aria-label="Video playback progress">
+                <div class="h-full w-[52%] rounded-full bg-primary-blue"></div>
+              </div>
+              <div class="flex items-center justify-between text-light-on-surface-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">12:35</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">24:10</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary CTA -->
+          <footer>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-md bg-light-primary text-light-on-primary shadow-[0_4px_12px_rgba(40,100,157,0.22)] hover:bg-primary-50 active:scale-[0.98] transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Resume Watching</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- C. Your Learning Section -->
+      <section aria-labelledby="your-learning-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="your-learning-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-primary-text">
+          Your Learning
+        </h2>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Saved Words Card -->
+          <!-- COMPONENT: card-interactive-2 -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-card-background border border-border-subtle p-gutter-lg shadow-[0_4px_14px_rgba(38,56,74,0.04)] flex flex-col gap-gutter-sm hover:border-primary-blue active:scale-[0.98] transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue cursor-pointer">
+            <div class="w-10 h-10 rounded-md bg-soft-blue-tint text-dark-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">128</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Saved Words</span>
+            </div>
+          </div>
+
+          <!-- Saved Phrases Card -->
+          <!-- COMPONENT: card-interactive-2 -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-card-background border border-border-subtle p-gutter-lg shadow-[0_4px_14px_rgba(38,56,74,0.04)] flex flex-col gap-gutter-sm hover:border-primary-blue active:scale-[0.98] transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue cursor-pointer">
+            <div class="w-10 h-10 rounded-md bg-soft-blue-tint text-dark-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bookmark</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">24</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Saved Phrases</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Recent Videos Section -->
+      <section aria-labelledby="recent-videos-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="recent-videos-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-primary-text">
+            Recent Videos
+          </h2>
+          <!-- COMPONENT: button-tertiary -->
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-2 -mr-2 rounded-md text-dark-blue hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+            <span data-design-text-token="label-md" class="font-label text-label-md">See All</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Video 1: The Office – Episode 01 -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#player-office" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full min-h-[48px] rounded-lg bg-card-background border border-border-subtle p-gutter-md shadow-[0_2px_10px_rgba(38,56,74,0.04)] flex items-center gap-gutter-md hover:border-primary-blue active:scale-[0.99] transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+            <div class="w-24 aspect-video rounded-md overflow-hidden bg-soft-blue-tint shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlpT-RfSpPmFanermm3oQJPOQW4Lz1qOk5Tng491CrxQWIyOyLZCIYPzAUbO-UaYsGLYBSV9ZiRauCVvcds0aKja1RUuWg_9aMlQ2Qn7gJPB8sw0vpSMX5xbac-fXoZaNepXk7bJeTXdXWnyyW0diUadzub1c7dVjpuoLzDH8oJcmUc9YjFGixtwOG3t0ocgB-KAsbaMjTTmpPeHcaMJx_OBweApB6PDkk48r51Q2cQbhsmbFOoUqXBDtr5wYF" alt="Bright modern office desk thumbnail" class="w-full h-full object-cover" data-stitch-original-src="81f32e3fedf85e67===../../images/thumb_office_episode.jpg">
+            </div>
+            <div class="min-w-0 flex-1 flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary-text leading-snug">
+                The Office – Episode 01
+              </h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums">18:45</span>
+                <!-- COMPONENT: badge-success -->
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-success-bg text-success-text">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Subtitle Ready</span>
+                </span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-secondary-text shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <!-- Video 2: BBC Earth – Nature -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#player-nature" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full min-h-[48px] rounded-lg bg-card-background border border-border-subtle p-gutter-md shadow-[0_2px_10px_rgba(38,56,74,0.04)] flex items-center gap-gutter-md hover:border-primary-blue active:scale-[0.99] transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+            <div class="w-24 aspect-video rounded-md overflow-hidden bg-soft-blue-tint shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdunKBagDVcJZgaZQp7-WDmrlwfXb9CITJ4gdViHgcXNHT9-JpzOnvZJ5aicbm60rBnqggtvT_yvF3ZKMHh3iFAcGqQL_ptPLSoOWiw7IuPrHM_u9UbkmZNhIGvmzPNWhMV6uapTcItdV-3rkuVM5oATOzEZ80msO93vIywEiOCG0ZJsqKHgSSgnhalvAUM-zDU8i1a4pMFq8XZDIETWsd2_saXPBG31_pdQ6Phlm_hbzqXp_sTvF_sTSSfw" alt="Misty green mountain valley and river thumbnail" class="w-full h-full object-cover" data-stitch-original-src="814d226e48491522===../../images/thumb_nature_earth.jpg">
+            </div>
+            <div class="min-w-0 flex-1 flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary-text leading-snug">
+                BBC Earth – Nature
+              </h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums">12:20</span>
+                <!-- COMPONENT: badge-success -->
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-success-bg text-success-text">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Subtitle Ready</span>
+                </span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-secondary-text shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <!-- Video 3: English Conversation -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#player-conversation" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full min-h-[48px] rounded-lg bg-card-background border border-border-subtle p-gutter-md shadow-[0_2px_10px_rgba(38,56,74,0.04)] flex items-center gap-gutter-md hover:border-primary-blue active:scale-[0.99] transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+            <div class="w-24 aspect-video rounded-md overflow-hidden bg-soft-blue-tint shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBL_TfZJ7ciik_JCrczbS-jut4uhkK_a9S47zc5-6TJP0krLsv9Loulu9Ha5JTQbHSQ9oOYZpcikbCfhkCu2U0P9LvBdUw1EqRHsu6zQsHhWmLjF4w5qXWsYrdilhA-omvs3Xtve5d-WcV3_qxDhuFYootpaUlU_dPc64EmrBmUg58sZrG_GXAwxOTNF0bS65dfmzuwmAHYDPywLvffmjx4_tLeg0WPOcgI0qo1ZhLA96Tc_z22Us9JojJOWaP92Km1" alt="Colleagues talking at an outdoor terrace table thumbnail" class="w-full h-full object-cover" data-stitch-original-src="0091b821a4f8da95===../../images/thumb_conversation_cafe.jpg">
+            </div>
+            <div class="min-w-0 flex-1 flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary-text leading-snug">
+                English Conversation
+              </h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums">20:15</span>
+                <!-- COMPONENT: badge-warning -->
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-warning-bg text-warning-text">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Subtitle Needed</span>
+                </span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-secondary-text shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- E. Add Video Button -->
+      <section aria-label="Import local video">
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3.5 rounded-md bg-light-primary text-light-on-primary shadow-[0_4px_14px_rgba(40,100,157,0.2)] hover:bg-primary-50 active:scale-[0.98] transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Add New Video</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- F. Fixed Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="shrink-0 relative z-30 w-full bg-card-background border-t border-border-subtle shadow-[0_-4px_16px_rgba(38,56,74,0.05)] px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
+      <div class="grid grid-cols-4 items-center">
+        <a href="#home" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-dark-blue rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full bg-soft-blue-tint flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+
+        <a href="#videos" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-secondary-text hover:text-primary-text rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">movie</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Videos</span>
+        </a>
+
+        <a href="#words" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-secondary-text hover:text-primary-text rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Words</span>
+        </a>
+
+        <a href="#review" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-secondary-text hover:text-primary-text rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Review</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

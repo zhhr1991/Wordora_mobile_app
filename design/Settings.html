@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Settings — LingoClip</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e13f6d6ec1473a09===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'main-background': '#F3F7FC',
+        'card-background': '#FFFFFF',
+        'primary-blue': '#548CC5',
+        'dark-blue': '#28649D',
+        'primary-text': '#26384A',
+        'secondary-text': '#647285',
+        'border-subtle': '#E7EDF3',
+        'success-bg': '#E6F3EB',
+        'success-text': '#347952',
+        'warning-bg': '#FFEEDA',
+        'warning-text': '#604100',
+        'soft-blue-tint': '#E9F1FF',
+        'soft-blue-surface': '#F0F6FC',
+        'primary-90': '#D0E4FF',
+        'primary-50': '#417BB2',
+        'neutral-40': '#4E6074',
+        'light-primary': '#28649D',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F3F7FC',
+        'light-on-surface': '#26384A',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#4E6074',
+        'light-outline': '#E7EDF3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'screen-x': '20px',
+        'section-gap': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .font-persian {
+      font-family: 'Vazirmatn', 'Nunito', sans-serif;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-main-background text-primary-text font-body antialiased">
+  <div class="h-[100dvh] w-full max-w-[430px] mx-auto bg-main-background flex flex-col relative overflow-hidden">
+
+    <!-- Android Status Bar Safe Area -->
+    <div class="shrink-0 px-screen-x pt-2 pb-1 flex items-center justify-between text-primary-text select-none" aria-hidden="true">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">9:41</span>
+      <div class="flex items-center gap-1.5 text-[16px]">
+        <span class="material-symbols-outlined text-[15px]">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-[15px]">wifi</span>
+        <span class="material-symbols-outlined text-[16px]">battery_5_bar</span>
+      </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="shrink-0 px-screen-x pt-2 pb-2 flex items-center gap-gutter-md">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-card-background text-primary-text border border-border-subtle shadow-[0_2px_8px_rgba(38,56,74,0.05)] hover:bg-soft-blue-surface active:scale-[0.96] transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue shrink-0">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <div class="flex flex-col">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-text text-balance">Settings</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-secondary-text text-pretty">Make learning work for you</p>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Settings Content -->
+    <main class="flex-1 min-h-0 overflow-y-auto overscroll-y-contain px-screen-x pt-2 pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))] flex flex-col gap-gutter-lg">
+
+      <!-- 1. Playback Settings -->
+      <section aria-labelledby="playback-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="playback-heading" data-design-text-token="title-md" class="font-title text-title-md text-primary-text">
+          Playback Settings
+        </h2>
+
+        <div class="rounded-lg bg-card-background border border-border-subtle shadow-[0_2px_12px_rgba(38,56,74,0.04)] divide-y divide-border-subtle overflow-hidden">
+          <!-- Default Playback Speed -->
+          <button id="open-speed-sheet" type="button" class="w-full min-h-[60px] px-gutter-lg py-3 flex items-center justify-between gap-gutter-md text-left hover:bg-soft-blue-surface transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-md bg-soft-blue-tint text-dark-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">speed</span>
+              </div>
+              <div class="min-w-0">
+                <div data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Default Playback Speed</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <span id="speed-value" data-design-text-token="label-md" class="font-label text-label-md text-dark-blue tabular-nums">1.0x</span>
+              <span class="material-symbols-outlined text-[20px] text-secondary-text" aria-hidden="true">chevron_right</span>
+            </div>
+          </button>
+
+          <!-- Auto-pause After Subtitle -->
+          <div class="min-h-[60px] px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-md bg-soft-blue-tint text-dark-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pause_circle</span>
+              </div>
+              <div class="min-w-0">
+                <div data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Auto-pause After Subtitle</div>
+                <div data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Pause at the end of each subtitle line.</div>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Auto-pause After Subtitle" class="settings-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-border-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+              <span class="toggle-knob pointer-events-none inline-block h-6 w-6 translate-x-0 rounded-full bg-card-background shadow-sm transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+
+          <!-- Remember Last Playback Position -->
+          <div class="min-h-[60px] px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-md bg-soft-blue-tint text-dark-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+              </div>
+              <div class="min-w-0">
+                <div data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Remember Playback Position</div>
+                <div data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Resume videos from where you left off.</div>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Remember Last Playback Position" class="settings-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+              <span class="toggle-knob pointer-events-none inline-block h-6 w-6 translate-x-5 rounded-full bg-card-background shadow-sm transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Subtitle Settings -->
+      <section aria-labelledby="subtitle-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="subtitle-heading" data-design-text-token="title-md" class="font-title text-title-md text-primary-text">
+          Subtitle Settings
+        </h2>
+
+        <div class="rounded-lg bg-card-background border border-border-subtle shadow-[0_2px_12px_rgba(38,56,74,0.04)] divide-y divide-border-subtle overflow-hidden">
+          <!-- Default Subtitle Text Size -->
+          <div class="px-gutter-lg py-3 flex flex-col gap-2.5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-md bg-soft-blue-tint text-dark-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">format_size</span>
+              </div>
+              <div data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Default Subtitle Size</div>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 p-1 rounded-md bg-soft-blue-surface border border-border-subtle" role="radiogroup" aria-label="Default Subtitle Text Size">
+              <button type="button" role="radio" aria-checked="false" class="seg-opt font-size-opt min-h-[36px] rounded-sm text-primary-text font-label text-label-sm hover:bg-card-background transition-colors">Small</button>
+              <button type="button" role="radio" aria-checked="true" class="seg-opt font-size-opt min-h-[36px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm transition-colors">Medium</button>
+              <button type="button" role="radio" aria-checked="false" class="seg-opt font-size-opt min-h-[36px] rounded-sm text-primary-text font-label text-label-sm hover:bg-card-background transition-colors">Large</button>
+            </div>
+          </div>
+
+          <!-- Subtitle Display Preferences -->
+          <button id="open-subtitle-style-sheet" type="button" class="w-full min-h-[60px] px-gutter-lg py-3 flex items-center justify-between gap-gutter-md text-left hover:bg-soft-blue-surface transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-md bg-soft-blue-tint text-dark-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">layers</span>
+              </div>
+              <div class="min-w-0">
+                <div data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Subtitle Display</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <span id="subtitle-style-value" data-design-text-token="label-md" class="font-label text-label-md text-dark-blue">Dark Backdrop</span>
+              <span class="material-symbols-outlined text-[20px] text-secondary-text" aria-hidden="true">chevron_right</span>
+            </div>
+          </button>
+
+          <!-- English Subtitles Visibility -->
+          <div class="min-h-[60px] px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-md bg-soft-blue-tint text-dark-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">subtitles</span>
+              </div>
+              <div data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Show English Subtitles</div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Show English Subtitles" class="settings-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+              <span class="toggle-knob pointer-events-none inline-block h-6 w-6 translate-x-5 rounded-full bg-card-background shadow-sm transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+
+          <!-- Persian Subtitles Visibility -->
+          <div class="min-h-[60px] px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-md bg-soft-blue-tint text-dark-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">closed_caption</span>
+              </div>
+              <div data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Show Persian Subtitles</div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Show Persian Subtitles" class="settings-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+              <span class="toggle-knob pointer-events-none inline-block h-6 w-6 translate-x-5 rounded-full bg-card-background shadow-sm transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Translation Settings -->
+      <section aria-labelledby="translation-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="translation-heading" data-design-text-token="title-md" class="font-title text-title-md text-primary-text">
+          Translation Settings
+        </h2>
+
+        <div class="rounded-lg bg-card-background border border-border-subtle shadow-[0_2px_12px_rgba(38,56,74,0.04)] divide-y divide-border-subtle overflow-hidden">
+          <!-- Default Translation Language -->
+          <button id="open-lang-sheet" type="button" class="w-full min-h-[60px] px-gutter-lg py-3 flex items-center justify-between gap-gutter-md text-left hover:bg-soft-blue-surface transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-md bg-soft-blue-tint text-dark-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">translate</span>
+              </div>
+              <div data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Translation Language</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <span id="lang-value" data-design-text-token="label-md" class="font-persian text-label-md text-dark-blue">Persian (فارسی)</span>
+              <span class="material-symbols-outlined text-[20px] text-secondary-text" aria-hidden="true">chevron_right</span>
+            </div>
+          </button>
+
+          <!-- Show Persian Translations -->
+          <div class="min-h-[60px] px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-md bg-soft-blue-tint text-dark-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </div>
+              <div data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Show Persian Translations</div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Show Persian Translations" class="settings-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+              <span class="toggle-knob pointer-events-none inline-block h-6 w-6 translate-x-5 rounded-full bg-card-background shadow-sm transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+        </div>
+
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text px-1 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[15px] text-dark-blue shrink-0" aria-hidden="true">wifi</span>
+          <span>New translations may require an internet connection.</span>
+        </p>
+      </section>
+
+      <!-- 4. Appearance -->
+      <section aria-labelledby="appearance-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="appearance-heading" data-design-text-token="title-md" class="font-title text-title-md text-primary-text">
+          Appearance
+        </h2>
+
+        <div class="rounded-lg bg-card-background border border-border-subtle shadow-[0_2px_12px_rgba(38,56,74,0.04)] p-gutter-lg flex flex-col gap-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-md bg-soft-blue-tint text-dark-blue flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span>
+            </div>
+            <div data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Theme</div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-md bg-soft-blue-surface border border-border-subtle" role="radiogroup" aria-label="App Theme">
+            <button type="button" role="radio" aria-checked="true" class="theme-opt min-h-[36px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm transition-colors">Light</button>
+            <button type="button" role="radio" aria-checked="false" class="theme-opt min-h-[36px] rounded-sm text-primary-text font-label text-label-sm hover:bg-card-background transition-colors">Dark</button>
+            <button type="button" role="radio" aria-checked="false" class="theme-opt min-h-[36px] rounded-sm text-primary-text font-label text-label-sm hover:bg-card-background transition-colors">System</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Storage & Data -->
+      <section aria-labelledby="storage-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="storage-heading" data-design-text-token="title-md" class="font-title text-title-md text-primary-text">
+          Storage &amp; Data
+        </h2>
+
+        <!-- Local Storage Info -->
+        <div class="rounded-lg bg-card-background border border-border-subtle shadow-[0_2px_12px_rgba(38,56,74,0.04)] divide-y divide-border-subtle overflow-hidden">
+          <div class="min-h-[52px] px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] text-dark-blue" aria-hidden="true">video_library</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Local Videos (5)</span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text tabular-nums">245 MB</span>
+          </div>
+
+          <div class="min-h-[52px] px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] text-dark-blue" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Saved Vocabulary (7)</span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text tabular-nums">2 MB</span>
+          </div>
+
+          <div class="min-h-[52px] px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] text-dark-blue" aria-hidden="true">translate</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Cached Translations</span>
+            </div>
+            <span id="cache-size-label" data-design-text-token="label-md" class="font-label text-label-md text-secondary-text tabular-nums">8 MB</span>
+          </div>
+        </div>
+
+        <!-- Separated Destructive / Cache Management Action -->
+        <div class="rounded-lg bg-card-background border border-border-subtle shadow-[0_2px_12px_rgba(38,56,74,0.04)] overflow-hidden">
+          <button id="open-clear-cache" type="button" class="w-full min-h-[56px] px-gutter-lg py-3 flex items-center justify-between gap-gutter-md text-left hover:bg-soft-blue-surface transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-md bg-warning-bg text-warning-text flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete_sweep</span>
+              </div>
+              <div class="min-w-0">
+                <div data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Clear Translation Cache</div>
+                <div data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Your saved vocabulary will stay safe.</div>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="px-3 py-1 rounded-md bg-soft-blue-surface border border-border-subtle text-dark-blue font-label text-label-sm shrink-0">Manage</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. About -->
+      <section aria-labelledby="about-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="about-heading" data-design-text-token="title-md" class="font-title text-title-md text-primary-text">
+          About
+        </h2>
+
+        <div class="rounded-lg bg-card-background border border-border-subtle shadow-[0_2px_12px_rgba(38,56,74,0.04)] divide-y divide-border-subtle overflow-hidden">
+          <button id="open-about-sheet" type="button" class="w-full min-h-[56px] px-gutter-lg py-3 flex items-center justify-between gap-gutter-md text-left hover:bg-soft-blue-surface transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] text-dark-blue" aria-hidden="true">info</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">About LingoClip</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text tabular-nums">v1.0.0</span>
+              <span class="material-symbols-outlined text-[20px] text-secondary-text" aria-hidden="true">chevron_right</span>
+            </div>
+          </button>
+
+          <button type="button" class="w-full min-h-[52px] px-gutter-lg py-3 flex items-center justify-between gap-gutter-md text-left hover:bg-soft-blue-surface transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] text-secondary-text" aria-hidden="true">shield</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Privacy Policy</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-secondary-text" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" class="w-full min-h-[52px] px-gutter-lg py-3 flex items-center justify-between gap-gutter-md text-left hover:bg-soft-blue-surface transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] text-secondary-text" aria-hidden="true">description</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">App Information</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-secondary-text" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Option Picker Bottom Sheet (hidden by default) -->
+    <div id="option-picker-sheet" hidden class="fixed inset-0 z-40 max-w-[430px] mx-auto bg-primary-text/25 flex items-end justify-center p-3">
+      <div role="dialog" aria-modal="true" aria-labelledby="picker-sheet-title" class="w-full rounded-xl bg-card-background border border-border-subtle shadow-[0_16px_40px_rgba(38,56,74,0.2)] p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-border-subtle pb-2.5">
+          <h3 id="picker-sheet-title" data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Select Option</h3>
+          <button id="picker-sheet-close" type="button" aria-label="Close options" class="w-9 h-9 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="picker-sheet-options" class="flex flex-col gap-1.5"></div>
+      </div>
+    </div>
+
+    <!-- Simple About Modal (hidden by default) -->
+    <div id="about-modal" hidden class="fixed inset-0 z-40 max-w-[430px] mx-auto bg-primary-text/25 flex items-end justify-center p-3">
+      <div role="dialog" aria-modal="true" aria-labelledby="about-modal-title" class="w-full rounded-xl bg-card-background border border-border-subtle shadow-[0_16px_40px_rgba(38,56,74,0.2)] p-5 flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-lg bg-soft-blue-tint text-dark-blue flex items-center justify-center">
+          <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_lesson</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h3 id="about-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text">LingoClip</h3>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-blue">Version 1.0.0</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text pt-1 max-w-[30ch]">
+            Learn English naturally from your own videos with interactive subtitles and Persian translations.
+          </p>
+        </div>
+        <button id="about-modal-close" type="button" class="w-full min-h-[48px] mt-1 rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:bg-primary-50 transition-colors">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- Clear Translation Cache Confirmation Dialog (hidden by default) -->
+    <div id="clear-cache-dialog" hidden class="fixed inset-0 z-40 max-w-[430px] mx-auto bg-primary-text/25 flex items-center justify-center p-6" role="dialog" aria-modal="true" aria-labelledby="clear-cache-title">
+      <div class="w-full rounded-lg bg-card-background border border-border-subtle shadow-[0_16px_40px_rgba(38,56,74,0.18)] p-gutter-lg flex flex-col gap-gutter-md">
+        <h3 id="clear-cache-title" data-design-text-token="title-lg" class="font-title text-title-lg text-primary-text">
+          Clear Translation Cache?
+        </h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">
+          Cached translations (8 MB) will be removed. Your saved vocabulary and videos will remain safe.
+        </p>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-1">
+          <button id="cancel-clear-cache" type="button" class="min-h-[48px] px-4 py-2.5 rounded-md bg-soft-blue-surface border border-border-subtle text-primary-text font-label text-label-md hover:bg-soft-blue-tint transition-colors">
+            Cancel
+          </button>
+          <button id="confirm-clear-cache" type="button" class="min-h-[48px] px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:bg-primary-50 transition-colors">
+            Clear Cache
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-[430px] mx-auto bg-card-background border-t border-border-subtle shadow-[0_-4px_16px_rgba(38,56,74,0.05)] px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
+      <div class="grid grid-cols-4 items-center">
+        <a href="#home" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-secondary-text hover:text-primary-text rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+
+        <a href="#videos" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-secondary-text hover:text-primary-text rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">movie</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Videos</span>
+        </a>
+
+        <a href="#words" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-secondary-text hover:text-primary-text rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Words</span>
+        </a>
+
+        <a href="#review" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-secondary-text hover:text-primary-text rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Review</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      // Interactive switches
+      document.querySelectorAll('.settings-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isOn = btn.getAttribute('aria-checked') === 'true';
+          var next = !isOn;
+          btn.setAttribute('aria-checked', next ? 'true' : 'false');
+          var knob = btn.querySelector('.toggle-knob');
+          btn.classList.toggle('bg-light-primary', next);
+          btn.classList.toggle('bg-border-subtle', !next);
+          knob.classList.toggle('translate-x-5', next);
+          knob.classList.toggle('translate-x-0', !next);
+        });
+      });
+
+      // Segmented radio groups (Subtitle Size & Theme)
+      function bindRadioGroup(selector) {
+        var opts = document.querySelectorAll(selector);
+        opts.forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            opts.forEach(function (o) {
+              var active = o === opt;
+              o.setAttribute('aria-checked', active ? 'true' : 'false');
+              o.className = active
+                ? selector.replace('.', '') + ' min-h-[36px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm transition-colors'
+                : selector.replace('.', '') + ' min-h-[36px] rounded-sm text-primary-text font-label text-label-sm hover:bg-card-background transition-colors';
+            });
+          });
+        });
+      }
+      bindRadioGroup('.font-size-opt');
+      bindRadioGroup('.theme-opt');
+
+      // Reusable option picker bottom sheet
+      var sheet = document.getElementById('option-picker-sheet');
+      var sheetTitle = document.getElementById('picker-sheet-title');
+      var sheetOptions = document.getElementById('picker-sheet-options');
+
+      function openPicker(title, options, currentVal, onSelect) {
+        sheetTitle.textContent = title;
+        sheetOptions.innerHTML = '';
+        options.forEach(function (opt) {
+          var isSelected = opt === currentVal;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full min-h-[48px] px-4 rounded-md flex items-center justify-between text-left transition-colors ' +
+            (isSelected ? 'bg-soft-blue-tint text-dark-blue font-title text-title-md' : 'text-primary-text hover:bg-soft-blue-surface font-body text-body-md');
+          btn.innerHTML = '<span>' + opt + '</span>' + (isSelected ? '<span class="material-symbols-outlined text-[20px]">check</span>' : '');
+          btn.addEventListener('click', function () {
+            onSelect(opt);
+            sheet.setAttribute('hidden', '');
+          });
+          sheetOptions.appendChild(btn);
+        });
+        sheet.removeAttribute('hidden');
+      }
+
+      document.getElementById('picker-sheet-close').addEventListener('click', function () {
+        sheet.setAttribute('hidden', '');
+      });
+      sheet.addEventListener('click', function (e) {
+        if (e.target === sheet) sheet.setAttribute('hidden', '');
+      });
+
+      var speedVal = document.getElementById('speed-value');
+      document.getElementById('open-speed-sheet').addEventListener('click', function () {
+        openPicker('Default Playback Speed', ['0.75x', '1.0x', '1.25x', '1.5x'], speedVal.textContent, function (val) {
+          speedVal.textContent = val;
+        });
+      });
+
+      var styleVal = document.getElementById('subtitle-style-value');
+      document.getElementById('open-subtitle-style-sheet').addEventListener('click', function () {
+        openPicker('Subtitle Display', ['Dark Backdrop', 'High Contrast', 'Minimal Outline'], styleVal.textContent, function (val) {
+          styleVal.textContent = val;
+        });
+      });
+
+      var langVal = document.getElementById('lang-value');
+      document.getElementById('open-lang-sheet').addEventListener('click', function () {
+        openPicker('Translation Language', ['Persian (فارسی)'], langVal.textContent, function (val) {
+          langVal.textContent = val;
+        });
+      });
+
+      // About modal
+      var aboutModal = document.getElementById('about-modal');
+      document.getElementById('open-about-sheet').addEventListener('click', function () {
+        aboutModal.removeAttribute('hidden');
+      });
+      document.getElementById('about-modal-close').addEventListener('click', function () {
+        aboutModal.setAttribute('hidden', '');
+      });
+      aboutModal.addEventListener('click', function (e) {
+        if (e.target === aboutModal) aboutModal.setAttribute('hidden', '');
+      });
+
+      // Clear cache dialog
+      var dialog = document.getElementById('clear-cache-dialog');
+      var cacheLabel = document.getElementById('cache-size-label');
+      document.getElementById('open-clear-cache').addEventListener('click', function () {
+        dialog.removeAttribute('hidden');
+      });
+      document.getElementById('cancel-clear-cache').addEventListener('click', function () {
+        dialog.setAttribute('hidden', '');
+      });
+      document.getElementById('confirm-clear-cache').addEventListener('click', function () {
+        cacheLabel.textContent = '0 MB';
+        dialog.setAttribute('hidden', '');
+      });
+    })();
+  </script>
+
+
+</body></html>

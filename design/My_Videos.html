@@ -1,0 +1,556 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>My Videos — LingoClip</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e13f6d6ec1473a09===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'main-background': '#F3F7FC',
+        'card-background': '#FFFFFF',
+        'primary-blue': '#548CC5',
+        'dark-blue': '#28649D',
+        'primary-text': '#26384A',
+        'secondary-text': '#647285',
+        'border-subtle': '#E7EDF3',
+        'success-bg': '#E6F3EB',
+        'success-text': '#347952',
+        'warning-bg': '#FFEEDA',
+        'warning-text': '#604100',
+        'soft-blue-tint': '#E9F1FF',
+        'soft-blue-surface': '#F0F6FC',
+        'primary-90': '#D0E4FF',
+        'primary-50': '#417BB2',
+        'neutral-40': '#4E6074',
+        'light-primary': '#28649D',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F3F7FC',
+        'light-on-surface': '#26384A',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#4E6074',
+        'light-outline': '#E7EDF3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'screen-x': '20px',
+        'section-gap': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-main-background text-primary-text font-body antialiased">
+  <div class="h-[100dvh] w-full max-w-[430px] mx-auto bg-main-background flex flex-col relative overflow-hidden">
+
+    <!-- Android Status Bar Safe Area -->
+    <div class="shrink-0 px-screen-x pt-2 pb-1 flex items-center justify-between text-primary-text select-none" aria-hidden="true">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">9:41</span>
+      <div class="flex items-center gap-1.5 text-[16px]">
+        <span class="material-symbols-outlined text-[15px]">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-[15px]">wifi</span>
+        <span class="material-symbols-outlined text-[16px]">battery_5_bar</span>
+      </div>
+    </div>
+
+    <!-- A. Header Section -->
+    <header class="shrink-0 px-screen-x pt-2 pb-1 flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[26px] text-primary-blue" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">movie</span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-text text-balance">My Videos</h1>
+        </div>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-secondary-text text-pretty">Learn from your favorite videos</p>
+      </div>
+
+      <!-- COMPONENT: button-icon -->
+      <button id="header-search-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search videos" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-card-background text-primary-text border border-border-subtle shadow-[0_2px_8px_rgba(38,56,74,0.05)] hover:bg-soft-blue-surface active:scale-[0.96] transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue shrink-0">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">search</span>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Library -->
+    <main class="flex-1 min-h-0 overflow-y-auto overscroll-y-contain px-screen-x pt-3 pb-[calc(9.5rem+env(safe-area-inset-bottom,0px))] flex flex-col gap-gutter-lg">
+
+      <!-- B. Filter Tabs -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto py-0.5 shrink-0" role="tablist" aria-label="Filter videos by progress">
+        <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-tab min-h-[40px] px-4 py-2 rounded-full bg-light-primary text-light-on-primary shadow-[0_2px_8px_rgba(40,100,157,0.18)] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">All (5)</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-filter="in-progress" class="filter-tab min-h-[40px] px-4 py-2 rounded-full bg-card-background text-primary-text border border-border-subtle hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">In Progress (1)</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-filter="completed" class="filter-tab min-h-[40px] px-4 py-2 rounded-full bg-card-background text-primary-text border border-border-subtle hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Completed (1)</span>
+        </button>
+      </div>
+
+      <!-- C. Search Bar -->
+      <div class="relative">
+        <label for="video-search-input" class="sr-only">Search your videos</label>
+        <span class="material-symbols-outlined text-[20px] text-secondary-text absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input id="video-search-input" type="search" placeholder="Search your videos..." class="w-full min-h-[48px] pl-11 pr-4 py-2.5 rounded-md bg-soft-blue-surface border border-border-subtle text-primary-text placeholder:text-secondary-text font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary-blue focus:bg-card-background transition-colors duration-state-change ease-state-change">
+      </div>
+
+      <!-- D. Video Library List -->
+      <section aria-label="Imported local videos" class="flex flex-col gap-gutter-md">
+
+        <!-- Video 1: English Conversation – Episode 01 -->
+        <article data-video-card data-status="in-progress" data-title="English Conversation – Episode 01" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="relative w-full rounded-lg bg-card-background border border-border-subtle p-gutter-md shadow-[0_2px_10px_rgba(38,56,74,0.04)] flex items-start gap-gutter-md hover:border-primary-blue transition-colors duration-state-change ease-state-change">
+          <!-- Left: 16:9 Thumbnail with Duration Badge -->
+          <a href="#play-ep01" class="relative w-28 aspect-video rounded-md overflow-hidden bg-soft-blue-tint shrink-0 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDebOUNzHGM3W_FSdAhJ3KD0SlWU8zfB6DNwPL5M6Q_dkEzO9fLsIiMg5ryhQrWWuZ1OVtad1EmYxHUziaNobvtWQr4ZwkWo2pV_WLoHvyYBKroznc8zmM2yUUrhGkvQ9G8UlBwaQ8rqabTYWPNQ5eVsfohw6NluGKJHsGEJfm4XB7FkyzIGgLbQqqhfC6iHXZS9JtyDUA1xXswQMRRivIAfcuQuRobrsYfCQ9HQH1xR8_Y481ocmzSQcYfBTDk68o0UduyVA" alt="Two people having a conversation in a cozy indoor cafe" class="w-full h-full object-cover" data-stitch-original-src="9ba39187f6c48c55===../../images/thumb_continue_conversation.jpg">
+            <span data-design-text-token="label-sm" class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-sm bg-primary-text text-light-on-primary font-label text-label-sm tabular-nums">
+              24:10
+            </span>
+          </a>
+
+          <!-- Right: Video Info -->
+          <div class="min-w-0 flex-1 flex flex-col gap-1.5">
+            <div class="flex items-start justify-between gap-1">
+              <a href="#play-ep01" class="min-w-0 flex-1 focus-visible:outline-none">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary-text leading-snug">
+                  English Conversation – Episode 01
+                </h2>
+              </a>
+              <button type="button" aria-label="More options for English Conversation – Episode 01" class="menu-trigger w-10 h-10 -mt-1.5 -mr-1.5 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface hover:text-primary-text transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+
+            <!-- Independent Subtitle Status + Viewing Progress Badges -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <!-- COMPONENT: badge-success -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-success-bg text-success-text">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Subtitle Ready</span>
+              </span>
+              <span data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-soft-blue-tint text-dark-blue font-label text-label-sm">
+                In Progress
+              </span>
+            </div>
+
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">
+              MP4 • Last watched: 12:35
+            </p>
+
+            <!-- Playback Progress -->
+            <div class="flex items-center gap-2 pt-0.5">
+              <div class="flex-1 h-1.5 rounded-full bg-soft-blue-tint overflow-hidden" role="progressbar" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100" aria-label="Playback progress">
+                <div class="h-full w-[52%] rounded-full bg-primary-blue"></div>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums shrink-0">52%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Video 2: Office Conversations – Episode 01 -->
+        <article data-video-card data-status="completed" data-title="Office Conversations – Episode 01" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="relative w-full rounded-lg bg-card-background border border-border-subtle p-gutter-md shadow-[0_2px_10px_rgba(38,56,74,0.04)] flex items-start gap-gutter-md hover:border-primary-blue transition-colors duration-state-change ease-state-change">
+          <a href="#play-office" class="relative w-28 aspect-video rounded-md overflow-hidden bg-soft-blue-tint shrink-0 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlpT-RfSpPmFanermm3oQJPOQW4Lz1qOk5Tng491CrxQWIyOyLZCIYPzAUbO-UaYsGLYBSV9ZiRauCVvcds0aKja1RUuWg_9aMlQ2Qn7gJPB8sw0vpSMX5xbac-fXoZaNepXk7bJeTXdXWnyyW0diUadzub1c7dVjpuoLzDH8oJcmUc9YjFGixtwOG3t0ocgB-KAsbaMjTTmpPeHcaMJx_OBweApB6PDkk48r51Q2cQbhsmbFOoUqXBDtr5wYF" alt="Modern bright office interior thumbnail" class="w-full h-full object-cover" data-stitch-original-src="81f32e3fedf85e67===../../images/thumb_office_episode.jpg">
+            <span data-design-text-token="label-sm" class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-sm bg-primary-text text-light-on-primary font-label text-label-sm tabular-nums">
+              18:45
+            </span>
+          </a>
+
+          <div class="min-w-0 flex-1 flex flex-col gap-1.5">
+            <div class="flex items-start justify-between gap-1">
+              <a href="#play-office" class="min-w-0 flex-1 focus-visible:outline-none">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary-text leading-snug">
+                  Office Conversations – Episode 01
+                </h2>
+              </a>
+              <button type="button" aria-label="More options for Office Conversations – Episode 01" class="menu-trigger w-10 h-10 -mt-1.5 -mr-1.5 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface hover:text-primary-text transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-success-bg text-success-text">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Subtitle Ready</span>
+              </span>
+              <span data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-soft-blue-tint text-dark-blue font-label text-label-sm">
+                Completed
+              </span>
+            </div>
+
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">
+              MP4 • Last watched: Yesterday
+            </p>
+
+            <div class="flex items-center gap-2 pt-0.5">
+              <div class="flex-1 h-1.5 rounded-full bg-soft-blue-tint overflow-hidden" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Playback progress">
+                <div class="h-full w-full rounded-full bg-primary-blue"></div>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums shrink-0">100%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Video 3: BBC Earth – Nature -->
+        <article data-video-card data-status="not-started" data-title="BBC Earth – Nature" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="relative w-full rounded-lg bg-card-background border border-border-subtle p-gutter-md shadow-[0_2px_10px_rgba(38,56,74,0.04)] flex items-start gap-gutter-md hover:border-primary-blue transition-colors duration-state-change ease-state-change">
+          <a href="#play-nature" class="relative w-28 aspect-video rounded-md overflow-hidden bg-soft-blue-tint shrink-0 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdunKBagDVcJZgaZQp7-WDmrlwfXb9CITJ4gdViHgcXNHT9-JpzOnvZJ5aicbm60rBnqggtvT_yvF3ZKMHh3iFAcGqQL_ptPLSoOWiw7IuPrHM_u9UbkmZNhIGvmzPNWhMV6uapTcItdV-3rkuVM5oATOzEZ80msO93vIywEiOCG0ZJsqKHgSSgnhalvAUM-zDU8i1a4pMFq8XZDIETWsd2_saXPBG31_pdQ6Phlm_hbzqXp_sTvF_sTSSfw" alt="Misty green mountain valley and river thumbnail" class="w-full h-full object-cover" data-stitch-original-src="814d226e48491522===../../images/thumb_nature_earth.jpg">
+            <span data-design-text-token="label-sm" class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-sm bg-primary-text text-light-on-primary font-label text-label-sm tabular-nums">
+              12:20
+            </span>
+          </a>
+
+          <div class="min-w-0 flex-1 flex flex-col gap-1.5">
+            <div class="flex items-start justify-between gap-1">
+              <a href="#play-nature" class="min-w-0 flex-1 focus-visible:outline-none">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary-text leading-snug">
+                  BBC Earth – Nature
+                </h2>
+              </a>
+              <button type="button" aria-label="More options for BBC Earth – Nature" class="menu-trigger w-10 h-10 -mt-1.5 -mr-1.5 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface hover:text-primary-text transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-success-bg text-success-text">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Subtitle Ready</span>
+              </span>
+              <span data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-soft-blue-surface border border-border-subtle text-light-on-surface-variant font-label text-label-sm">
+                Not Started
+              </span>
+            </div>
+
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">
+              MP4 • Added 2 days ago
+            </p>
+
+            <div class="flex items-center gap-2 pt-0.5">
+              <div class="flex-1 h-1.5 rounded-full bg-soft-blue-tint overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Playback progress">
+                <div class="h-full w-0 rounded-full bg-primary-blue"></div>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums shrink-0">0%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Video 4: English Conversation (Subtitle Needed) -->
+        <article data-video-card data-status="not-started" data-title="English Conversation" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="relative w-full rounded-lg bg-card-background border border-border-subtle p-gutter-md shadow-[0_2px_10px_rgba(38,56,74,0.04)] flex items-start gap-gutter-md hover:border-primary-blue transition-colors duration-state-change ease-state-change">
+          <a href="#play-conv" class="relative w-28 aspect-video rounded-md overflow-hidden bg-soft-blue-tint shrink-0 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBL_TfZJ7ciik_JCrczbS-jut4uhkK_a9S47zc5-6TJP0krLsv9Loulu9Ha5JTQbHSQ9oOYZpcikbCfhkCu2U0P9LvBdUw1EqRHsu6zQsHhWmLjF4w5qXWsYrdilhA-omvs3Xtve5d-WcV3_qxDhuFYootpaUlU_dPc64EmrBmUg58sZrG_GXAwxOTNF0bS65dfmzuwmAHYDPywLvffmjx4_tLeg0WPOcgI0qo1ZhLA96Tc_z22Us9JojJOWaP92Km1" alt="Friends talking at a sunlit outdoor cafe table" class="w-full h-full object-cover" data-stitch-original-src="0091b821a4f8da95===../../images/thumb_conversation_cafe.jpg">
+            <span data-design-text-token="label-sm" class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-sm bg-primary-text text-light-on-primary font-label text-label-sm tabular-nums">
+              20:15
+            </span>
+          </a>
+
+          <div class="min-w-0 flex-1 flex flex-col gap-1.5">
+            <div class="flex items-start justify-between gap-1">
+              <a href="#play-conv" class="min-w-0 flex-1 focus-visible:outline-none">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary-text leading-snug">
+                  English Conversation
+                </h2>
+              </a>
+              <button type="button" aria-label="More options for English Conversation" class="menu-trigger w-10 h-10 -mt-1.5 -mr-1.5 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface hover:text-primary-text transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <!-- COMPONENT: badge-warning -->
+              <button type="button" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-warning-bg text-warning-text hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue" title="Tap to import an SRT or VTT subtitle file">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warning</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Subtitle Needed</span>
+              </button>
+              <span data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-soft-blue-surface border border-border-subtle text-light-on-surface-variant font-label text-label-sm">
+                Not Started
+              </span>
+            </div>
+
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">
+              MP4 • Added 3 days ago
+            </p>
+
+            <div class="flex items-center gap-2 pt-0.5">
+              <div class="flex-1 h-1.5 rounded-full bg-soft-blue-tint overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Playback progress">
+                <div class="h-full w-0 rounded-full bg-primary-blue"></div>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums shrink-0">0%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Video 5: Travel Vlog -->
+        <article data-video-card data-status="not-started" data-title="Travel Vlog" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="relative w-full rounded-lg bg-card-background border border-border-subtle p-gutter-md shadow-[0_2px_10px_rgba(38,56,74,0.04)] flex items-start gap-gutter-md hover:border-primary-blue transition-colors duration-state-change ease-state-change">
+          <a href="#play-travel" class="relative w-28 aspect-video rounded-md overflow-hidden bg-soft-blue-tint shrink-0 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrADS8GEpxaEp8LqViAJJhCpGWyDhGP3Ep0bM1-b-nj_LAhWBCdnib8DSvm8RTemXJwcyH5zO13pDs_8AIXUN2KlR1hN7xYvvUgk2WGExLWaWW3IcGZMFtmaEIvRLPA1U2GI7L8vzu67L3GH_eoG_oyA29rkuHu1H_akns9sVeHHiWCjHCPGMMDk5DmdnvhPeCc0LIyZ7s_OddxO-I-oVAHsIiHO6u2isxu4HGl_aj6QliMssOQnvXghO2Gh" alt="Scenic alpine mountain lake landscape thumbnail" class="w-full h-full object-cover" data-stitch-original-src="ab9bcac98fb2adf1===../../images/thumb_travel_vlog.jpg">
+            <span data-design-text-token="label-sm" class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-sm bg-primary-text text-light-on-primary font-label text-label-sm tabular-nums">
+              15:30
+            </span>
+          </a>
+
+          <div class="min-w-0 flex-1 flex flex-col gap-1.5">
+            <div class="flex items-start justify-between gap-1">
+              <a href="#play-travel" class="min-w-0 flex-1 focus-visible:outline-none">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary-text leading-snug">
+                  Travel Vlog
+                </h2>
+              </a>
+              <button type="button" aria-label="More options for Travel Vlog" class="menu-trigger w-10 h-10 -mt-1.5 -mr-1.5 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface hover:text-primary-text transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-success-bg text-success-text">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Subtitle Ready</span>
+              </span>
+              <span data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-soft-blue-surface border border-border-subtle text-light-on-surface-variant font-label text-label-sm">
+                Not Started
+              </span>
+            </div>
+
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">
+              MP4 • Added 1 week ago
+            </p>
+
+            <div class="flex items-center gap-2 pt-0.5">
+              <div class="flex-1 h-1.5 rounded-full bg-soft-blue-tint overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Playback progress">
+                <div class="h-full w-0 rounded-full bg-primary-blue"></div>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums shrink-0">0%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Empty Search State (hidden by default) -->
+        <div id="empty-search-state" hidden class="rounded-lg bg-card-background border border-border-subtle p-6 text-center flex flex-col items-center gap-2">
+          <div class="w-12 h-12 rounded-full bg-soft-blue-tint text-dark-blue flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">search_off</span>
+          </div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary-text">No matching videos</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">Try a different title or switch filters.</p>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- 4. Floating Action Button (Add Video) -->
+    <div class="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] inset-x-0 z-20 max-w-[430px] mx-auto px-screen-x flex justify-end pointer-events-none">
+      <button type="button" aria-label="Add Video" title="Add Video" class="pointer-events-auto inline-flex items-center gap-2 h-14 px-5 rounded-full bg-light-primary text-light-on-primary shadow-[0_6px_18px_rgba(40,100,157,0.3)] hover:bg-primary-50 active:scale-[0.96] transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Video</span>
+      </button>
+    </div>
+
+    <!-- Contextual Video Menu Popover (hidden by default, shown on 3-dot tap) -->
+    <div id="video-context-menu" hidden class="fixed inset-0 z-40 max-w-[430px] mx-auto bg-primary-text/20 flex items-end justify-center p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
+      <div class="w-full rounded-lg bg-card-background border border-border-subtle shadow-[0_12px_32px_rgba(38,56,74,0.16)] p-2 flex flex-col gap-1">
+        <div class="px-3 py-2 border-b border-border-subtle flex items-center justify-between">
+          <span id="context-menu-title" data-design-text-token="title-md" class="font-title text-title-md text-primary-text truncate">Video Options</span>
+          <button id="context-menu-close" type="button" aria-label="Close menu" class="w-9 h-9 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <button type="button" class="context-action w-full min-h-[48px] px-3 rounded-md flex items-center gap-3 text-primary-text hover:bg-soft-blue-surface text-left">
+          <span class="material-symbols-outlined text-[20px] text-dark-blue" aria-hidden="true">play_circle</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Play Video</span>
+        </button>
+        <button type="button" class="context-action w-full min-h-[48px] px-3 rounded-md flex items-center gap-3 text-primary-text hover:bg-soft-blue-surface text-left">
+          <span class="material-symbols-outlined text-[20px] text-dark-blue" aria-hidden="true">subtitles</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Select Subtitle</span>
+        </button>
+        <button type="button" class="context-action w-full min-h-[48px] px-3 rounded-md flex items-center gap-3 text-primary-text hover:bg-soft-blue-surface text-left">
+          <span class="material-symbols-outlined text-[20px] text-dark-blue" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Replace Subtitle</span>
+        </button>
+        <button type="button" class="context-action w-full min-h-[48px] px-3 rounded-md flex items-center gap-3 text-primary-text hover:bg-soft-blue-surface text-left">
+          <span class="material-symbols-outlined text-[20px] text-dark-blue" aria-hidden="true">edit</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Rename Video</span>
+        </button>
+        <button type="button" class="context-action w-full min-h-[48px] px-3 rounded-md flex items-center gap-3 text-primary-text hover:bg-soft-blue-surface text-left">
+          <span class="material-symbols-outlined text-[20px] text-secondary-text" aria-hidden="true">delete</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Remove from Library</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 5. Fixed Bottom Navigation Bar (Videos Active) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-[430px] mx-auto bg-card-background border-t border-border-subtle shadow-[0_-4px_16px_rgba(38,56,74,0.05)] px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
+      <div class="grid grid-cols-4 items-center">
+        <a href="#home" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-secondary-text hover:text-primary-text rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+
+        <a href="#videos" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-dark-blue rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full bg-soft-blue-tint flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">movie</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Videos</span>
+        </a>
+
+        <a href="#words" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-secondary-text hover:text-primary-text rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Words</span>
+        </a>
+
+        <a href="#review" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-secondary-text hover:text-primary-text rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Review</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var activeFilter = 'all';
+      var searchInput = document.getElementById('video-search-input');
+      var headerSearchBtn = document.getElementById('header-search-btn');
+      var tabs = document.querySelectorAll('.filter-tab');
+      var cards = document.querySelectorAll('[data-video-card]');
+      var emptyState = document.getElementById('empty-search-state');
+      var contextMenu = document.getElementById('video-context-menu');
+      var contextMenuTitle = document.getElementById('context-menu-title');
+      var contextMenuClose = document.getElementById('context-menu-close');
+
+      function applyFilters() {
+        var query = (searchInput.value || '').trim().toLowerCase();
+        var visibleCount = 0;
+
+        cards.forEach(function (card) {
+          var status = card.getAttribute('data-status');
+          var title = (card.getAttribute('data-title') || '').toLowerCase();
+          var matchesFilter = activeFilter === 'all' || status === activeFilter;
+          var matchesSearch = !query || title.indexOf(query) !== -1;
+
+          if (matchesFilter && matchesSearch) {
+            card.removeAttribute('hidden');
+            visibleCount++;
+          } else {
+            card.setAttribute('hidden', '');
+          }
+        });
+
+        if (visibleCount === 0) {
+          emptyState.removeAttribute('hidden');
+        } else {
+          emptyState.setAttribute('hidden', '');
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeFilter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            var isSelected = t === tab;
+            t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              t.className = 'filter-tab min-h-[40px] px-4 py-2 rounded-full bg-light-primary text-light-on-primary shadow-[0_2px_8px_rgba(40,100,157,0.18)] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue shrink-0';
+            } else {
+              t.className = 'filter-tab min-h-[40px] px-4 py-2 rounded-full bg-card-background text-primary-text border border-border-subtle hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue shrink-0';
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      headerSearchBtn.addEventListener('click', function () {
+        searchInput.focus();
+      });
+
+      document.querySelectorAll('.menu-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          var card = btn.closest('[data-video-card]');
+          contextMenuTitle.textContent = card ? card.getAttribute('data-title') : 'Video Options';
+          contextMenu.removeAttribute('hidden');
+        });
+      });
+
+      contextMenuClose.addEventListener('click', function () {
+        contextMenu.setAttribute('hidden', '');
+      });
+
+      contextMenu.addEventListener('click', function (e) {
+        if (e.target === contextMenu || e.target.closest('.context-action')) {
+          contextMenu.setAttribute('hidden', '');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

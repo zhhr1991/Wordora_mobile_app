@@ -1,0 +1,557 @@
+<!DOCTYPE html><html lang="en" class="h-full"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Video Player (Landscape Fullscreen) — LingoClip</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e13f6d6ec1473a09===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'main-background': '#F3F7FC',
+        'card-background': '#FFFFFF',
+        'primary-blue': '#548CC5',
+        'dark-blue': '#28649D',
+        'primary-text': '#26384A',
+        'secondary-text': '#647285',
+        'border-subtle': '#E7EDF3',
+        'success-bg': '#E6F3EB',
+        'success-text': '#347952',
+        'warning-bg': '#FFEEDA',
+        'warning-text': '#604100',
+        'soft-blue-tint': '#E9F1FF',
+        'soft-blue-surface': '#F0F6FC',
+        'primary-90': '#D0E4FF',
+        'primary-50': '#417BB2',
+        'neutral-40': '#4E6074',
+        'light-primary': '#28649D',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F3F7FC',
+        'light-on-surface': '#26384A',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#4E6074',
+        'light-outline': '#E7EDF3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'screen-x': '20px',
+        'section-gap': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .font-persian {
+      font-family: 'Vazirmatn', 'Nunito', sans-serif;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="h-full bg-primary-text text-light-on-primary font-body antialiased overflow-hidden">
+  <!-- 20:9 Horizontal Landscape Fullscreen Container -->
+  <div class="w-full h-screen bg-primary-text flex flex-row relative overflow-hidden">
+
+    <!-- Left / Main Video Stage (occupies ~64% when panel open, 100% when closed) -->
+    <main class="flex-1 h-full relative bg-primary-text overflow-hidden">
+      <!-- Full-Bleed Café Conversation Video (fills 100% of available landscape height and width) -->
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDebOUNzHGM3W_FSdAhJ3KD0SlWU8zfB6DNwPL5M6Q_dkEzO9fLsIiMg5ryhQrWWuZ1OVtad1EmYxHUziaNobvtWQr4ZwkWo2pV_WLoHvyYBKroznc8zmM2yUUrhGkvQ9G8UlBwaQ8rqabTYWPNQ5eVsfohw6NluGKJHsGEJfm4XB7FkyzIGgLbQqqhfC6iHXZS9JtyDUA1xXswQMRRivIAfcuQuRobrsYfCQ9HQH1xR8_Y481ocmzSQcYfBTDk68o0UduyVA" alt="Two people having an English conversation in a cozy indoor cafe" class="w-full h-full object-cover select-none" data-stitch-original-src="9ba39187f6c48c55===../../images/thumb_continue_conversation.jpg">
+
+      <!-- Top Overlay Header (no system status bar) -->
+      <header class="absolute inset-x-0 top-0 z-20 px-6 pt-4 pb-8 bg-gradient-to-b from-primary-text/80 via-primary-text/40 to-transparent flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" aria-label="Exit landscape fullscreen" class="w-10 h-10 rounded-full bg-primary-text/65 border border-card-background/15 text-light-on-primary flex items-center justify-center hover:bg-primary-text transition-colors shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </button>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary truncate px-2.5 py-0.5 rounded-full bg-primary-text/55">
+            English Conversation – Episode 01
+          </h1>
+          <span id="player-state-pill" data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-primary-text/70 border border-card-background/15 text-light-on-primary font-label text-label-sm shrink-0">
+            Paused • Word Selected
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="select-sentence-btn" type="button" class="min-h-10 px-3.5 py-1.5 rounded-full bg-primary-text/70 border border-card-background/20 text-light-on-primary font-label text-label-sm flex items-center justify-center hover:bg-primary-text transition-colors">
+            <span>Select Sentence</span>
+          </button>
+          <button id="open-sub-settings" type="button" aria-label="Subtitle settings" class="w-10 h-10 rounded-full bg-primary-text/70 border border-card-background/20 text-light-on-primary flex items-center justify-center hover:bg-primary-text transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Bottom-Center Persistent Subtitle Overlay + Compact Horizontal Playback Controls -->
+      <div class="absolute inset-x-0 bottom-0 z-20 px-6 pt-10 pb-5 bg-gradient-to-t from-primary-text/85 via-primary-text/45 to-transparent flex flex-col gap-3">
+        <!-- Persistent Interactive Subtitle Overlay (stays visible even when controls fade) -->
+        <div id="subtitle-overlay-box" class="w-full max-w-[820px] mx-auto rounded-lg bg-primary-text/80 backdrop-blur-sm border border-card-background/15 px-5 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.4)] flex flex-col gap-2">
+          <!-- Independently Tappable English Subtitle Words (LTR) -->
+          <div id="english-subtitle-row" dir="ltr" class="flex flex-wrap items-baseline justify-center gap-x-1.5 gap-y-1 text-center" role="group" aria-label="Interactive English subtitle">
+            <button type="button" class="subtitle-word px-1.5 py-0.5 rounded-sm font-title text-title-lg text-light-on-primary hover:bg-card-background/15 transition-colors">I</button>
+            <button type="button" class="subtitle-word px-1.5 py-0.5 rounded-sm font-title text-title-lg text-light-on-primary hover:bg-card-background/15 transition-colors">felt</button>
+            <button type="button" class="subtitle-word px-1.5 py-0.5 rounded-sm font-title text-title-lg text-light-on-primary hover:bg-card-background/15 transition-colors">completely</button>
+            <button type="button" aria-pressed="true" class="subtitle-word px-2.5 py-0.5 rounded-sm font-headline text-title-lg bg-dark-blue text-light-on-primary border border-primary-blue/60 transition-colors">overwhelmed</button>
+            <button type="button" class="subtitle-word px-1.5 py-0.5 rounded-sm font-title text-title-lg text-light-on-primary hover:bg-card-background/15 transition-colors">by</button>
+            <button type="button" class="subtitle-word px-1.5 py-0.5 rounded-sm font-title text-title-lg text-light-on-primary hover:bg-card-background/15 transition-colors">everything</button>
+            <button type="button" class="subtitle-word px-1.5 py-0.5 rounded-sm font-title text-title-lg text-light-on-primary hover:bg-card-background/15 transition-colors">happening</button>
+            <button type="button" class="subtitle-word px-1.5 py-0.5 rounded-sm font-title text-title-lg text-light-on-primary hover:bg-card-background/15 transition-colors">around</button>
+            <button type="button" class="subtitle-word px-1.5 py-0.5 rounded-sm font-title text-title-lg text-light-on-primary hover:bg-card-background/15 transition-colors">me.</button>
+          </div>
+
+          <!-- Persian Translation Directly Below (RTL) -->
+          <div id="persian-subtitle-row" class="border-t border-card-background/15 pt-1.5">
+            <p dir="rtl" lang="fa" data-design-text-token="title-md" class="font-persian text-title-md text-light-on-primary/90 text-center leading-relaxed">
+              از تمام اتفاقاتی که اطرافم رخ می‌داد کاملاً احساس درماندگی می‌کردم.
+            </p>
+          </div>
+        </div>
+
+        <!-- Horizontal Landscape Playback Controls -->
+        <section id="landscape-controls-bar" aria-label="Landscape playback controls" class="w-full flex flex-col gap-2">
+          <!-- Progress Bar -->
+          <div class="w-full h-1.5 rounded-full bg-card-background/30 overflow-hidden cursor-pointer" role="progressbar" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100" aria-label="Video playback progress">
+            <div class="h-full w-[52%] rounded-full bg-primary-blue"></div>
+          </div>
+
+          <!-- Compact Control Row -->
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+              <button type="button" aria-label="Rewind 10 seconds" class="w-10 h-10 rounded-full text-light-on-primary hover:bg-card-background/15 flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">replay_10</span>
+              </button>
+              <button id="landscape-play-btn" type="button" aria-label="Resume playback" class="w-11 h-11 rounded-full bg-card-background text-dark-blue flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </button>
+              <button type="button" aria-label="Forward 10 seconds" class="w-10 h-10 rounded-full text-light-on-primary hover:bg-card-background/15 flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forward_10</span>
+              </button>
+              <div class="flex items-center gap-1.5 pl-2 text-light-on-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">12:35</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary/70">/</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-light-on-primary/90">24:10</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="speed-btn" type="button" aria-label="Playback speed" class="min-h-9 px-3 py-1 rounded-full bg-card-background/15 border border-card-background/20 text-light-on-primary font-label text-label-sm tabular-nums hover:bg-card-background/25 transition-colors">
+                1.0x
+              </button>
+              <button id="bar-sub-settings-btn" type="button" aria-label="Subtitle settings" class="w-10 h-10 rounded-full text-light-on-primary hover:bg-card-background/15 flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">subtitles</span>
+              </button>
+              <button type="button" aria-label="Exit fullscreen" class="w-10 h-10 rounded-full text-light-on-primary hover:bg-card-background/15 flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fullscreen_exit</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Right-Side Compact Vocabulary Panel (35–38% width in 20:9 landscape, video stays visible on left) -->
+    <aside id="word-side-panel" aria-labelledby="selected-word-heading" class="self-center my-6 mr-6 w-[36%] min-w-[380px] max-w-[720px] h-auto max-h-[calc(100%-48px)] overflow-y-auto rounded-xl bg-card-background text-primary-text border border-border-subtle p-6 flex flex-col gap-5 z-30 shadow-[0_12px_36px_rgba(0,0,0,0.35)]">
+      <div class="flex flex-col gap-4">
+        <!-- Header: Word + Part of Speech + IPA + Close -->
+        <div class="flex items-start justify-between gap-3 border-b border-border-subtle pb-4">
+          <div class="flex flex-col gap-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="selected-word-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-text">
+                overwhelmed
+              </h2>
+              <span id="selected-word-pos" data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-sm bg-soft-blue-tint text-dark-blue font-label text-label-sm">
+                Adjective
+              </span>
+            </div>
+            <span id="selected-word-ipa" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text">
+              /ˌoʊvərˈwelmd/
+            </span>
+          </div>
+
+          <button id="close-word-panel" type="button" aria-label="Close vocabulary panel" class="w-10 h-10 rounded-full text-secondary-text hover:bg-soft-blue-surface hover:text-primary-text flex items-center justify-center transition-colors shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Persian Meaning -->
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Persian Meaning</span>
+          <p id="selected-word-meaning" dir="rtl" lang="fa" data-design-text-token="headline-md" class="font-persian text-headline-md text-primary-text text-right leading-snug">
+            درمانده، مستأصل، تحت فشار
+          </p>
+        </div>
+
+        <!-- Example & Persian Explanation -->
+        <div class="rounded-lg bg-soft-blue-surface border border-border-subtle p-4 flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-blue">Example</span>
+          <p id="selected-word-example-en" dir="ltr" data-design-text-token="title-md" class="font-title text-title-md text-primary-text text-left">
+            &#34;I felt overwhelmed by all the work.&#34;
+          </p>
+          <p id="selected-word-example-fa" dir="rtl" lang="fa" data-design-text-token="body-md" class="font-persian text-body-md text-light-on-surface-variant text-right leading-relaxed border-t border-border-subtle pt-2">
+            به خاطر حجم زیاد کارها احساس می‌کردم تحت فشار هستم.
+          </p>
+        </div>
+
+        <!-- Save Confirmation Banner -->
+        <div id="word-saved-banner" hidden role="status" class="px-3 py-2 rounded-md bg-success-bg text-success-text flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Word saved to your vocabulary!</span>
+        </div>
+      </div>
+
+      <!-- Actions: Save Word + Hear Pronunciation -->
+      <div class="flex flex-col gap-2.5 pt-1">
+        <button id="save-word-btn" type="button" class="w-full min-h-[48px] px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-[0_4px_12px_rgba(40,100,157,0.2)] hover:bg-primary-50 flex items-center justify-center gap-2 transition-colors">
+          <span id="save-word-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark_add</span>
+          <span id="save-word-label" data-design-text-token="label-lg" class="font-label text-label-lg">Save Word</span>
+        </button>
+
+        <button id="hear-word-btn" type="button" class="w-full min-h-[48px] px-4 py-2.5 rounded-md bg-soft-blue-tint text-dark-blue hover:bg-primary-90 flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+          <span id="hear-word-label" data-design-text-token="label-lg" class="font-label text-label-lg">Hear Pronunciation</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right-Side Compact Sentence Panel (hidden by default, replaces word panel when Select Sentence clicked) -->
+    <aside id="sentence-side-panel" aria-labelledby="sentence-panel-heading" hidden class="self-center my-6 mr-6 w-[36%] min-w-[380px] max-w-[720px] h-auto max-h-[calc(100%-48px)] overflow-y-auto rounded-xl bg-card-background text-primary-text border border-border-subtle p-6 flex flex-col gap-5 z-30 shadow-[0_12px_36px_rgba(0,0,0,0.35)]">
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-3 border-b border-border-subtle pb-4">
+          <h2 id="sentence-panel-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-dark-blue">
+            Selected Sentence
+          </h2>
+          <button id="close-sentence-panel" type="button" aria-label="Close sentence panel" class="w-10 h-10 rounded-full text-secondary-text hover:bg-soft-blue-surface hover:text-primary-text flex items-center justify-center transition-colors shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <p dir="ltr" data-design-text-token="title-lg" class="font-title text-title-lg text-primary-text leading-snug">
+          &#34;I felt completely overwhelmed by everything happening around me.&#34;
+        </p>
+
+        <p dir="rtl" lang="fa" data-design-text-token="title-md" class="font-persian text-title-md text-primary-text text-right leading-relaxed border-t border-border-subtle pt-3">
+          از تمام اتفاقاتی که اطرافم رخ می‌داد کاملاً احساس درماندگی می‌کردم.
+        </p>
+
+        <div class="rounded-lg bg-soft-blue-surface border border-border-subtle p-4 flex flex-col gap-2">
+          <p dir="ltr" data-design-text-token="label-md" class="font-label text-label-md text-primary-text leading-relaxed">
+            <span class="text-dark-blue">Learning Note:</span> &#34;Overwhelmed&#34; describes a feeling of having too much to deal with emotionally or mentally.
+          </p>
+          <p dir="rtl" lang="fa" data-design-text-token="label-md" class="font-persian text-label-md text-light-on-surface-variant text-right leading-relaxed border-t border-border-subtle pt-2">
+            این جمله زمانی استفاده می‌شود که فرد احساس می‌کند حجم اتفاقات، مسئولیت‌ها یا احساسات برایش بیش از حد زیاد شده است.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2.5 pt-2">
+        <button id="save-sentence-btn" type="button" class="w-full min-h-[48px] px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-[0_4px_12px_rgba(40,100,157,0.2)] hover:bg-primary-50 flex items-center justify-center gap-2 transition-colors">
+          <span id="save-sentence-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark_add</span>
+          <span id="save-sentence-label" data-design-text-token="label-lg" class="font-label text-label-lg">Save Sentence</span>
+        </button>
+
+        <button id="hear-sentence-btn" type="button" class="w-full min-h-[48px] px-4 py-2.5 rounded-md bg-soft-blue-tint text-dark-blue hover:bg-primary-90 flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Hear Sentence</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Compact Subtitle Settings Overlay (hidden by default) -->
+    <div id="sub-settings-sheet" hidden class="fixed inset-0 z-40 bg-primary-text/55 flex items-center justify-center p-6">
+      <div class="w-full max-w-[440px] rounded-xl bg-card-background text-primary-text border border-border-subtle shadow-[0_16px_40px_rgba(0,0,0,0.35)] p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-border-subtle pb-2">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary-text">Subtitle Settings</h3>
+          <button id="close-sub-settings" type="button" aria-label="Close subtitle settings" class="w-9 h-9 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">English Subtitle</span>
+            <button id="toggle-en-sub" type="button" aria-pressed="true" class="min-w-[56px] px-3 py-1 rounded-full bg-soft-blue-tint text-dark-blue font-label text-label-sm">ON</button>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Persian Translation</span>
+            <button id="toggle-fa-sub" type="button" aria-pressed="true" class="min-w-[56px] px-3 py-1 rounded-full bg-soft-blue-tint text-dark-blue font-label text-label-sm">ON</button>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Interactive Word Selection</span>
+            <button id="toggle-word-select" type="button" aria-pressed="true" class="min-w-[56px] px-3 py-1 rounded-full bg-soft-blue-tint text-dark-blue font-label text-label-sm">ON</button>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Subtitle Font Size</span>
+            <span data-design-text-token="label-sm" class="px-3 py-1 rounded-md bg-soft-blue-surface text-dark-blue font-label text-label-sm">Medium</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Subtitle Background Opacity</span>
+            <span data-design-text-token="label-sm" class="px-3 py-1 rounded-md bg-soft-blue-surface text-dark-blue font-label text-label-sm">85%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var wordPanel = document.getElementById('word-side-panel');
+      var sentencePanel = document.getElementById('sentence-side-panel');
+      var selectSentenceBtn = document.getElementById('select-sentence-btn');
+      var closeWordBtn = document.getElementById('close-word-panel');
+      var closeSentenceBtn = document.getElementById('close-sentence-panel');
+      var wordHeading = document.getElementById('selected-word-heading');
+      var wordPos = document.getElementById('selected-word-pos');
+      var wordIpa = document.getElementById('selected-word-ipa');
+      var wordMeaning = document.getElementById('selected-word-meaning');
+      var wordExEn = document.getElementById('selected-word-example-en');
+      var wordExFa = document.getElementById('selected-word-example-fa');
+      var saveWordBtn = document.getElementById('save-word-btn');
+      var saveWordIcon = document.getElementById('save-word-icon');
+      var saveWordLabel = document.getElementById('save-word-label');
+      var hearWordBtn = document.getElementById('hear-word-btn');
+      var hearWordLabel = document.getElementById('hear-word-label');
+      var savedBanner = document.getElementById('word-saved-banner');
+      var saveSentenceBtn = document.getElementById('save-sentence-btn');
+      var statePill = document.getElementById('player-state-pill');
+      var playBtn = document.getElementById('landscape-play-btn');
+      var speedBtn = document.getElementById('speed-btn');
+      var speeds = ['0.5x', '0.75x', '1.0x', '1.25x', '1.5x', '2.0x'];
+      var speedIdx = 2;
+      var isPlaying = false;
+
+      var wordDict = {
+        i: { word: 'I', pos: 'Pronoun', ipa: '/aɪ/', meaning: 'من', en: '"I need a short break."', fa: 'من به یک استراحت کوتاه نیاز دارم.' },
+        felt: { word: 'felt', pos: 'Verb (Past)', ipa: '/felt/', meaning: 'احساس کردم، حس کرد', en: '"She felt much calmer after talking."', fa: 'او پس از صحبت کردن احساس آرامش بیشتری کرد.' },
+        completely: { word: 'completely', pos: 'Adverb', ipa: '/kəmˈpliːtli/', meaning: 'کاملاً، به طور کامل', en: '"The room was completely quiet."', fa: 'اتاق کاملاً ساکت بود.' },
+        overwhelmed: { word: 'overwhelmed', pos: 'Adjective', ipa: '/ˌoʊvərˈwelmd/', meaning: 'درمانده، مستأصل، تحت فشار', en: '"I felt overwhelmed by all the work."', fa: 'به خاطر حجم زیاد کارها احساس می‌کردم تحت فشار هستم.' },
+        by: { word: 'by', pos: 'Preposition', ipa: '/baɪ/', meaning: 'توسط، به وسیله، از', en: '"He was surprised by the news."', fa: 'او از شنیدن این خبر غافلگیر شد.' },
+        everything: { word: 'everything', pos: 'Pronoun', ipa: '/ˈevriθɪŋ/', meaning: 'همه‌چیز', en: '"Everything will work out fine."', fa: 'همه‌چیز به خوبی پیش خواهد رفت.' },
+        happening: { word: 'happening', pos: 'Verb / Participle', ipa: '/ˈhæpənɪŋ/', meaning: 'در حال رخ دادن، اتفاق افتادن', en: '"What is happening outside?"', fa: 'بیرون چه اتفاقی در حال افتادن است؟' },
+        around: { word: 'around', pos: 'Preposition', ipa: '/əˈraʊnd/', meaning: 'اطراف، دور و بر', en: '"People around me were smiling."', fa: 'افراد اطراف من لبخند می‌زدند.' },
+        me: { word: 'me', pos: 'Pronoun', ipa: '/miː/', meaning: 'من، مرا', en: '"Please tell me what happened."', fa: 'لطفاً به من بگو چه اتفاقی افتاد.' }
+      };
+
+      function clearWordHighlights() {
+        document.querySelectorAll('.subtitle-word').forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+          b.className = 'subtitle-word px-1.5 py-0.5 rounded-sm font-title text-title-lg text-light-on-primary hover:bg-card-background/15 transition-colors';
+        });
+      }
+
+      function resetSaveWordBtn() {
+        saveWordBtn.className = 'w-full min-h-[48px] px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-[0_4px_12px_rgba(40,100,157,0.2)] hover:bg-primary-50 flex items-center justify-center gap-2 transition-colors';
+        if (saveWordIcon) {
+          saveWordIcon.textContent = 'bookmark_add';
+          saveWordIcon.style.fontVariationSettings = '';
+        }
+        if (saveWordLabel) saveWordLabel.textContent = 'Save Word';
+        savedBanner.setAttribute('hidden', '');
+      }
+
+      function setMode(mode) {
+        if (mode === 'normal') {
+          clearWordHighlights();
+          wordPanel.setAttribute('hidden', '');
+          sentencePanel.setAttribute('hidden', '');
+          if (statePill) statePill.textContent = isPlaying ? 'Now Playing' : 'Paused';
+        } else if (mode === 'word') {
+          sentencePanel.setAttribute('hidden', '');
+          wordPanel.removeAttribute('hidden');
+          if (statePill) statePill.textContent = 'Paused • Word Selected';
+        } else if (mode === 'sentence') {
+          clearWordHighlights();
+          wordPanel.setAttribute('hidden', '');
+          sentencePanel.removeAttribute('hidden');
+          if (statePill) statePill.textContent = 'Paused • Sentence Selected';
+        }
+      }
+
+      document.querySelectorAll('.subtitle-word').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isAlready = btn.getAttribute('aria-pressed') === 'true' && !wordPanel.hasAttribute('hidden');
+          if (isAlready) {
+            setMode('normal');
+            return;
+          }
+          clearWordHighlights();
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'subtitle-word px-2.5 py-0.5 rounded-sm font-headline text-title-lg bg-dark-blue text-light-on-primary border border-primary-blue/60 transition-colors';
+          var key = btn.textContent.replace(/[.,!?]/g, '').trim().toLowerCase();
+          var entry = wordDict[key];
+          if (entry) {
+            wordHeading.textContent = entry.word;
+            wordPos.textContent = entry.pos;
+            wordIpa.textContent = entry.ipa;
+            wordMeaning.textContent = entry.meaning;
+            wordExEn.textContent = entry.en;
+            wordExFa.textContent = entry.fa;
+          } else {
+            wordHeading.textContent = key;
+          }
+          resetSaveWordBtn();
+          setMode('word');
+        });
+      });
+
+      if (selectSentenceBtn) {
+        selectSentenceBtn.addEventListener('click', function () {
+          setMode('sentence');
+        });
+      }
+
+      closeWordBtn.addEventListener('click', function () {
+        setMode('normal');
+      });
+
+      closeSentenceBtn.addEventListener('click', function () {
+        setMode('normal');
+      });
+
+      saveWordBtn.addEventListener('click', function () {
+        savedBanner.removeAttribute('hidden');
+        saveWordBtn.className = 'w-full min-h-[48px] px-4 py-2.5 rounded-md bg-success-bg text-success-text border border-success-text/20 flex items-center justify-center gap-2 transition-colors';
+        if (saveWordIcon) {
+          saveWordIcon.textContent = 'check_circle';
+          saveWordIcon.style.fontVariationSettings = "'FILL' 1";
+        }
+        if (saveWordLabel) saveWordLabel.textContent = 'Saved';
+      });
+
+      hearWordBtn.addEventListener('click', function () {
+        if (!hearWordLabel) return;
+        hearWordLabel.textContent = 'Playing Pronunciation...';
+        setTimeout(function () {
+          hearWordLabel.textContent = 'Hear Pronunciation';
+        }, 1200);
+      });
+
+      var centerPlayBtn = document.getElementById('video-center-play');
+      function togglePlayback() {
+        isPlaying = !isPlaying;
+        var iconName = isPlaying ? 'pause' : 'play_arrow';
+        var labelText = isPlaying ? 'Pause playback' : 'Resume playback';
+        var barIcon = playBtn.querySelector('.material-symbols-outlined');
+        if (barIcon) barIcon.textContent = iconName;
+        playBtn.setAttribute('aria-label', labelText);
+        if (centerPlayBtn) {
+          var centerIcon = centerPlayBtn.querySelector('.material-symbols-outlined');
+          if (centerIcon) centerIcon.textContent = iconName;
+          centerPlayBtn.setAttribute('aria-label', labelText);
+        }
+        if (statePill && wordPanel.hasAttribute('hidden') && sentencePanel.hasAttribute('hidden')) {
+          statePill.textContent = isPlaying ? 'Now Playing' : 'Paused';
+        }
+      }
+      playBtn.addEventListener('click', togglePlayback);
+      if (centerPlayBtn) centerPlayBtn.addEventListener('click', togglePlayback);
+
+      saveSentenceBtn.addEventListener('click', function () {
+        var icon = document.getElementById('save-sentence-icon');
+        var label = document.getElementById('save-sentence-label');
+        saveSentenceBtn.className = 'w-full min-h-[48px] px-4 py-2.5 rounded-md bg-success-bg text-success-text border border-success-text/20 flex items-center justify-center gap-2 transition-colors';
+        if (icon) {
+          icon.textContent = 'check_circle';
+          icon.style.fontVariationSettings = "'FILL' 1";
+        }
+        if (label) label.textContent = 'Saved';
+      });
+
+      speedBtn.addEventListener('click', function () {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        speedBtn.textContent = speeds[speedIdx];
+      });
+
+      var subSheet = document.getElementById('sub-settings-sheet');
+      function openSubSettings() { subSheet.removeAttribute('hidden'); }
+      var openSubBtn = document.getElementById('open-sub-settings');
+      if (openSubBtn) openSubBtn.addEventListener('click', openSubSettings);
+      document.getElementById('bar-sub-settings-btn').addEventListener('click', openSubSettings);
+      document.getElementById('close-sub-settings').addEventListener('click', function () {
+        subSheet.setAttribute('hidden', '');
+      });
+      subSheet.addEventListener('click', function (e) {
+        if (e.target === subSheet) subSheet.setAttribute('hidden', '');
+      });
+
+      var enRow = document.getElementById('english-subtitle-row');
+      var faRow = document.getElementById('persian-subtitle-row');
+      function wireToggle(btn, targetEl) {
+        btn.addEventListener('click', function () {
+          var on = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+          btn.textContent = on ? 'OFF' : 'ON';
+          btn.className = on
+            ? 'min-w-[56px] px-3 py-1 rounded-full bg-soft-blue-surface text-secondary-text font-label text-label-sm'
+            : 'min-w-[56px] px-3 py-1 rounded-full bg-soft-blue-tint text-dark-blue font-label text-label-sm';
+          if (targetEl) {
+            if (on) targetEl.setAttribute('hidden', '');
+            else targetEl.removeAttribute('hidden');
+          }
+        });
+      }
+      wireToggle(document.getElementById('toggle-en-sub'), enRow);
+      wireToggle(document.getElementById('toggle-fa-sub'), faRow);
+      wireToggle(document.getElementById('toggle-word-select'), null);
+    })();
+  </script>
+
+
+</body></html>

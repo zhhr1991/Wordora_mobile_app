@@ -1,0 +1,6 @@
+{
+  "name": "LingoClip",
+  "description": "Android-first English learning app with interactive bilingual subtitles, vocabulary collection, review practice, and portrait/landscape video player states.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

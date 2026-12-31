@@ -1,0 +1,942 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>My Vocabulary — LingoClip</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e13f6d6ec1473a09===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'main-background': '#F3F7FC',
+        'card-background': '#FFFFFF',
+        'primary-blue': '#548CC5',
+        'dark-blue': '#28649D',
+        'primary-text': '#26384A',
+        'secondary-text': '#647285',
+        'border-subtle': '#E7EDF3',
+        'success-bg': '#E6F3EB',
+        'success-text': '#347952',
+        'warning-bg': '#FFEEDA',
+        'warning-text': '#604100',
+        'soft-blue-tint': '#E9F1FF',
+        'soft-blue-surface': '#F0F6FC',
+        'primary-90': '#D0E4FF',
+        'primary-50': '#417BB2',
+        'neutral-40': '#4E6074',
+        'light-primary': '#28649D',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F3F7FC',
+        'light-on-surface': '#26384A',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#4E6074',
+        'light-outline': '#E7EDF3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'screen-x': '20px',
+        'section-gap': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .font-persian {
+      font-family: 'Vazirmatn', 'Nunito', sans-serif;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-main-background text-primary-text font-body antialiased">
+  <div class="h-[100dvh] w-full max-w-[430px] mx-auto bg-main-background flex flex-col relative overflow-hidden">
+
+    <!-- Android Status Bar Safe Area -->
+    <div class="shrink-0 px-screen-x pt-2 pb-1 flex items-center justify-between text-primary-text select-none" aria-hidden="true">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">9:41</span>
+      <div class="flex items-center gap-1.5 text-[16px]">
+        <span class="material-symbols-outlined text-[15px]">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-[15px]">wifi</span>
+        <span class="material-symbols-outlined text-[16px]">battery_5_bar</span>
+      </div>
+    </div>
+
+    <!-- A. Header Section -->
+    <header class="shrink-0 px-screen-x pt-2 pb-1 flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-text text-balance">My Vocabulary</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-secondary-text text-pretty">Your personal English collection</p>
+      </div>
+
+      <div class="w-12 h-12 rounded-full bg-soft-blue-tint text-dark-blue flex items-center justify-center shrink-0" aria-hidden="true">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">bookmarks</span>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Vocabulary Space -->
+    <main class="flex-1 min-h-0 overflow-y-auto overscroll-y-contain px-screen-x pt-3 pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))] flex flex-col gap-gutter-lg">
+
+      <!-- B. Vocabulary Statistics -->
+      <section aria-label="Vocabulary summary" class="grid grid-cols-3 gap-gutter-sm items-stretch">
+        <div class="h-full rounded-lg bg-card-background border border-border-subtle p-gutter-md shadow-[0_2px_10px_rgba(38,56,74,0.03)] flex flex-col gap-1.5">
+          <div class="w-8 h-8 rounded-sm bg-soft-blue-tint text-dark-blue flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+          </div>
+          <div class="flex flex-col">
+            <span id="stat-words-count" data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text tabular-nums">4</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Words</span>
+          </div>
+        </div>
+
+        <div class="h-full rounded-lg bg-card-background border border-border-subtle p-gutter-md shadow-[0_2px_10px_rgba(38,56,74,0.03)] flex flex-col gap-1.5">
+          <div class="w-8 h-8 rounded-sm bg-soft-blue-tint text-dark-blue flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble</span>
+          </div>
+          <div class="flex flex-col">
+            <span id="stat-phrases-count" data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text tabular-nums">3</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Phrases</span>
+          </div>
+        </div>
+
+        <div class="h-full rounded-lg bg-card-background border border-border-subtle p-gutter-md shadow-[0_2px_10px_rgba(38,56,74,0.03)] flex flex-col gap-1.5">
+          <div class="w-8 h-8 rounded-sm bg-success-bg text-success-text flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          </div>
+          <div class="flex flex-col">
+            <span id="stat-learned-count" data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text tabular-nums">2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Learned</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. Category Selector -->
+      <div class="grid grid-cols-3 gap-gutter-xs p-1 rounded-lg bg-card-background border border-border-subtle shadow-[0_2px_8px_rgba(38,56,74,0.03)]" role="tablist" aria-label="Vocabulary categories">
+        <button type="button" role="tab" aria-selected="true" data-category="all" class="category-tab min-h-[44px] px-2.5 py-2 rounded-md bg-light-primary text-light-on-primary shadow-[0_2px_6px_rgba(40,100,157,0.18)] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span data-design-text-token="label-md" class="font-label text-label-md">All (<span data-count-all>7</span>)</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-category="word" class="category-tab min-h-[44px] px-2.5 py-2 rounded-md bg-card-background text-primary-text hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Words (<span data-count-word>4</span>)</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-category="phrase" class="category-tab min-h-[44px] px-2.5 py-2 rounded-md bg-card-background text-primary-text hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Phrases (<span data-count-phrase>3</span>)</span>
+        </button>
+      </div>
+
+      <!-- D. Search and Filtering -->
+      <section aria-label="Search and filter vocabulary" class="flex flex-col gap-gutter-sm">
+        <div class="relative">
+          <label for="vocab-search-input" class="sr-only">Search your vocabulary</label>
+          <span class="material-symbols-outlined text-[20px] text-secondary-text absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="vocab-search-input" type="search" placeholder="Search English or Persian meaning..." class="w-full min-h-[48px] pl-11 pr-4 py-2.5 rounded-md bg-soft-blue-surface border border-border-subtle text-primary-text placeholder:text-secondary-text font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary-blue focus:bg-card-background transition-colors duration-state-change ease-state-change">
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="relative flex-1">
+            <label for="video-source-filter" class="sr-only">Filter by source video</label>
+            <select id="video-source-filter" class="w-full min-h-[40px] pl-3 pr-8 py-1.5 rounded-md bg-card-background border border-border-subtle text-primary-text font-label text-label-sm focus:outline-none focus:ring-2 focus:ring-primary-blue">
+              <option value="all">All Videos</option>
+              <option value="English Conversation – Episode 01">English Conversation – Ep 01</option>
+              <option value="Office Conversations – Episode 01">Office Conversations – Ep 01</option>
+              <option value="English Conversation">English Conversation</option>
+              <option value="Travel Vlog">Travel Vlog</option>
+            </select>
+          </div>
+
+          <button id="vocab-sort-btn" type="button" data-sort="recent" aria-label="Sort vocabulary items" class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-md bg-card-background border border-border-subtle text-primary-text hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+            <span class="material-symbols-outlined text-[16px] text-dark-blue" aria-hidden="true">sort</span>
+            <span id="vocab-sort-label" data-design-text-token="label-sm" class="font-label text-label-sm">Recently Added</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. VOCABULARY LIST (All / Words / Phrases) -->
+      <section id="vocab-list" role="tabpanel" aria-label="Saved vocabulary" class="flex flex-col gap-gutter-md">
+
+        <!-- Word Card 1: Overwhelmed -->
+        <article data-vocab-item data-type="word" data-order="0" data-title="Overwhelmed" data-ipa="/ˌoʊvərˈwelmd/" data-pos="adjective" data-learned="false" data-source="English Conversation – Episode 01" data-timestamp="12:35" data-search="overwhelmed adjective مستأصل تحت فشار شدید" class="vocab-card cursor-pointer rounded-lg bg-card-background border border-border-subtle p-gutter-lg shadow-[0_2px_12px_rgba(38,56,74,0.04)] hover:border-primary-blue/50 transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md">
+          <!-- Top Row -->
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Overwhelmed</h2>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-soft-blue-tint text-dark-blue font-label text-label-sm">adjective</span>
+                <span class="learned-badge hidden px-2 py-0.5 rounded-sm bg-success-bg text-success-text font-label text-label-sm inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                  <span>Learned</span>
+                </span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text">/ˌoʊvərˈwelmd/</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" aria-label="Play pronunciation of Overwhelmed" class="audio-btn w-10 h-10 rounded-full flex items-center justify-center text-dark-blue hover:bg-soft-blue-surface transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+              </button>
+              <button type="button" aria-label="More options for Overwhelmed" class="vocab-menu-btn w-10 h-10 -mr-2 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface hover:text-primary-text transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Middle: Persian Meaning + Subtle Separator + Example -->
+          <div class="flex flex-col gap-gutter-sm">
+            <p dir="rtl" lang="fa" data-design-text-token="title-md" class="vocab-meaning font-persian text-title-md text-primary-text text-right leading-relaxed">
+              مستأصل، تحت فشار شدید
+            </p>
+            <div class="border-t border-border-subtle pt-gutter-sm flex flex-col gap-1.5">
+              <p dir="ltr" data-design-text-token="body-md" class="vocab-example-en font-body text-body-md text-primary-text text-left">
+                &#34;I felt overwhelmed by all the work.&#34;
+              </p>
+              <p dir="rtl" lang="fa" data-design-text-token="label-md" class="vocab-example-fa font-persian text-label-md text-secondary-text text-right leading-relaxed">
+                به خاطر حجم زیاد کارها احساس می‌کردم تحت فشار هستم.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottom: Source Video + Timestamp + Bookmark -->
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-border-subtle">
+            <a href="#video-ep01" class="flex items-center gap-1.5 min-w-0 text-dark-blue hover:underline">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">movie</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate">English Conversation – Episode 01</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums shrink-0">• 12:35</span>
+            </a>
+            <button type="button" aria-label="Toggle bookmark" aria-pressed="true" class="bookmark-toggle w-9 h-9 -mr-1 rounded-full flex items-center justify-center text-primary-blue hover:bg-soft-blue-surface transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Word Card 2: Eventually (Learned) -->
+        <article data-vocab-item data-type="word" data-order="1" data-title="Eventually" data-ipa="/ɪˈventʃuəli/" data-pos="adverb" data-learned="true" data-source="Office Conversations – Episode 01" data-timestamp="08:42" data-search="eventually adverb در نهایت سرانجام" class="vocab-card cursor-pointer rounded-lg bg-soft-blue-surface/70 border border-primary-90 p-gutter-lg shadow-[0_2px_12px_rgba(38,56,74,0.03)] hover:border-primary-blue/60 transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Eventually</h2>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-soft-blue-tint text-dark-blue font-label text-label-sm">adverb</span>
+                <span class="learned-badge px-2 py-0.5 rounded-sm bg-success-bg text-success-text font-label text-label-sm inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                  <span>Learned</span>
+                </span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text">/ɪˈventʃuəli/</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" aria-label="Play pronunciation of Eventually" class="audio-btn w-10 h-10 rounded-full flex items-center justify-center text-dark-blue hover:bg-card-background transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+              </button>
+              <button type="button" aria-label="More options for Eventually" class="vocab-menu-btn w-10 h-10 -mr-2 rounded-full flex items-center justify-center text-secondary-text hover:bg-card-background hover:text-primary-text transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <p dir="rtl" lang="fa" data-design-text-token="title-md" class="vocab-meaning font-persian text-title-md text-primary-text text-right leading-relaxed">
+              در نهایت، سرانجام
+            </p>
+            <div class="border-t border-border-subtle pt-gutter-sm flex flex-col gap-1.5">
+              <p dir="ltr" data-design-text-token="body-md" class="vocab-example-en font-body text-body-md text-primary-text text-left">
+                &#34;Eventually, everything worked out.&#34;
+              </p>
+              <p dir="rtl" lang="fa" data-design-text-token="label-md" class="vocab-example-fa font-persian text-label-md text-secondary-text text-right leading-relaxed">
+                در نهایت، همه‌چیز به خوبی پیش رفت.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-border-subtle">
+            <a href="#video-office" class="flex items-center gap-1.5 min-w-0 text-dark-blue hover:underline">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">movie</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate">Office Conversations – Episode 01</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums shrink-0">• 08:42</span>
+            </a>
+            <button type="button" aria-label="Toggle bookmark" aria-pressed="true" class="bookmark-toggle w-9 h-9 -mr-1 rounded-full flex items-center justify-center text-primary-blue hover:bg-card-background transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Phrase Card 1: Take your time -->
+        <article data-vocab-item data-type="phrase" data-order="2" data-title="Take your time" data-learned="false" data-source="English Conversation – Episode 01" data-timestamp="09:14" data-search="take your time عجله نکن با آرامش انجام بده" class="vocab-card cursor-pointer rounded-lg bg-card-background border border-border-subtle p-gutter-lg shadow-[0_2px_12px_rgba(38,56,74,0.04)] hover:border-primary-blue/50 transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Take your time</h2>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-soft-blue-surface border border-border-subtle text-secondary-text font-label text-label-sm">phrase</span>
+              <span class="learned-badge hidden px-2 py-0.5 rounded-sm bg-success-bg text-success-text font-label text-label-sm inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                <span>Learned</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" aria-label="Play pronunciation of Take your time" class="audio-btn w-10 h-10 rounded-full flex items-center justify-center text-dark-blue hover:bg-soft-blue-surface transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+              </button>
+              <button type="button" aria-label="More options for Take your time" class="vocab-menu-btn w-10 h-10 -mr-2 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface hover:text-primary-text transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <p dir="rtl" lang="fa" data-design-text-token="title-md" class="vocab-meaning font-persian text-title-md text-primary-text text-right leading-relaxed">
+              عجله نکن، با آرامش انجام بده
+            </p>
+            <div class="border-t border-border-subtle pt-gutter-sm flex flex-col gap-1.5">
+              <p dir="ltr" data-design-text-token="body-md" class="vocab-example-en font-body text-body-md text-primary-text text-left">
+                &#34;Take your time. We don&#39;t need to hurry.&#34;
+              </p>
+              <p dir="rtl" lang="fa" data-design-text-token="label-md" class="vocab-example-fa font-persian text-label-md text-secondary-text text-right leading-relaxed">
+                عجله نکن. لازم نیست شتاب کنیم.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-border-subtle">
+            <a href="#video-ep01" class="flex items-center gap-1.5 min-w-0 text-dark-blue hover:underline">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">movie</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate">English Conversation – Episode 01</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums shrink-0">• 09:14</span>
+            </a>
+            <button type="button" aria-label="Toggle bookmark" aria-pressed="true" class="bookmark-toggle w-9 h-9 -mr-1 rounded-full flex items-center justify-center text-primary-blue hover:bg-soft-blue-surface transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Word Card 3: Appreciate -->
+        <article data-vocab-item data-type="word" data-order="3" data-title="Appreciate" data-ipa="/əˈpriːʃieɪt/" data-pos="verb" data-learned="false" data-source="English Conversation" data-timestamp="05:18" data-search="appreciate verb قدردانی کردن ارزش چیزی را دانستن" class="vocab-card cursor-pointer rounded-lg bg-card-background border border-border-subtle p-gutter-lg shadow-[0_2px_12px_rgba(38,56,74,0.04)] hover:border-primary-blue/50 transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Appreciate</h2>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-soft-blue-tint text-dark-blue font-label text-label-sm">verb</span>
+                <span class="learned-badge hidden px-2 py-0.5 rounded-sm bg-success-bg text-success-text font-label text-label-sm inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                  <span>Learned</span>
+                </span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text">/əˈpriːʃieɪt/</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" aria-label="Play pronunciation of Appreciate" class="audio-btn w-10 h-10 rounded-full flex items-center justify-center text-dark-blue hover:bg-soft-blue-surface transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+              </button>
+              <button type="button" aria-label="More options for Appreciate" class="vocab-menu-btn w-10 h-10 -mr-2 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface hover:text-primary-text transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <p dir="rtl" lang="fa" data-design-text-token="title-md" class="vocab-meaning font-persian text-title-md text-primary-text text-right leading-relaxed">
+              قدردانی کردن، ارزش چیزی را دانستن
+            </p>
+            <div class="border-t border-border-subtle pt-gutter-sm flex flex-col gap-1.5">
+              <p dir="ltr" data-design-text-token="body-md" class="vocab-example-en font-body text-body-md text-primary-text text-left">
+                &#34;I really appreciate your help.&#34;
+              </p>
+              <p dir="rtl" lang="fa" data-design-text-token="label-md" class="vocab-example-fa font-persian text-label-md text-secondary-text text-right leading-relaxed">
+                من واقعاً از کمک تو قدردانی می‌کنم.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-border-subtle">
+            <a href="#video-conv" class="flex items-center gap-1.5 min-w-0 text-dark-blue hover:underline">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">movie</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate">English Conversation</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums shrink-0">• 05:18</span>
+            </a>
+            <button type="button" aria-label="Toggle bookmark" aria-pressed="true" class="bookmark-toggle w-9 h-9 -mr-1 rounded-full flex items-center justify-center text-primary-blue hover:bg-soft-blue-surface transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Phrase Card 2: That makes sense (Learned) -->
+        <article data-vocab-item data-type="phrase" data-order="4" data-title="That makes sense" data-learned="true" data-source="Office Conversations – Episode 01" data-timestamp="11:05" data-search="that makes sense منطقیه متوجه شدم" class="vocab-card cursor-pointer rounded-lg bg-soft-blue-surface/70 border border-primary-90 p-gutter-lg shadow-[0_2px_12px_rgba(38,56,74,0.03)] hover:border-primary-blue/60 transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">That makes sense</h2>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-card-background border border-border-subtle text-secondary-text font-label text-label-sm">phrase</span>
+              <span class="learned-badge px-2 py-0.5 rounded-sm bg-success-bg text-success-text font-label text-label-sm inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                <span>Learned</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" aria-label="Play pronunciation of That makes sense" class="audio-btn w-10 h-10 rounded-full flex items-center justify-center text-dark-blue hover:bg-card-background transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+              </button>
+              <button type="button" aria-label="More options for That makes sense" class="vocab-menu-btn w-10 h-10 -mr-2 rounded-full flex items-center justify-center text-secondary-text hover:bg-card-background hover:text-primary-text transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <p dir="rtl" lang="fa" data-design-text-token="title-md" class="vocab-meaning font-persian text-title-md text-primary-text text-right leading-relaxed">
+              منطقیه، متوجه شدم
+            </p>
+            <div class="border-t border-border-subtle pt-gutter-sm flex flex-col gap-1.5">
+              <p dir="ltr" data-design-text-token="body-md" class="vocab-example-en font-body text-body-md text-primary-text text-left">
+                &#34;Now that you explain it, that makes sense.&#34;
+              </p>
+              <p dir="rtl" lang="fa" data-design-text-token="label-md" class="vocab-example-fa font-persian text-label-md text-secondary-text text-right leading-relaxed">
+                حالا که توضیح دادی، موضوع برام منطقی شد.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-border-subtle">
+            <a href="#video-office" class="flex items-center gap-1.5 min-w-0 text-dark-blue hover:underline">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">movie</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate">Office Conversations – Episode 01</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums shrink-0">• 11:05</span>
+            </a>
+            <button type="button" aria-label="Toggle bookmark" aria-pressed="true" class="bookmark-toggle w-9 h-9 -mr-1 rounded-full flex items-center justify-center text-primary-blue hover:bg-card-background transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Word Card 4: Curious -->
+        <article data-vocab-item data-type="word" data-order="5" data-title="Curious" data-ipa="/ˈkjʊriəs/" data-pos="adjective" data-learned="false" data-source="Travel Vlog" data-timestamp="03:25" data-search="curious adjective کنجکاو" class="vocab-card cursor-pointer rounded-lg bg-card-background border border-border-subtle p-gutter-lg shadow-[0_2px_12px_rgba(38,56,74,0.04)] hover:border-primary-blue/50 transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Curious</h2>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-soft-blue-tint text-dark-blue font-label text-label-sm">adjective</span>
+                <span class="learned-badge hidden px-2 py-0.5 rounded-sm bg-success-bg text-success-text font-label text-label-sm inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                  <span>Learned</span>
+                </span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text">/ˈkjʊriəs/</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" aria-label="Play pronunciation of Curious" class="audio-btn w-10 h-10 rounded-full flex items-center justify-center text-dark-blue hover:bg-soft-blue-surface transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+              </button>
+              <button type="button" aria-label="More options for Curious" class="vocab-menu-btn w-10 h-10 -mr-2 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface hover:text-primary-text transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <p dir="rtl" lang="fa" data-design-text-token="title-md" class="vocab-meaning font-persian text-title-md text-primary-text text-right leading-relaxed">
+              کنجکاو
+            </p>
+            <div class="border-t border-border-subtle pt-gutter-sm flex flex-col gap-1.5">
+              <p dir="ltr" data-design-text-token="body-md" class="vocab-example-en font-body text-body-md text-primary-text text-left">
+                &#34;I&#39;m curious about how this works.&#34;
+              </p>
+              <p dir="rtl" lang="fa" data-design-text-token="label-md" class="vocab-example-fa font-persian text-label-md text-secondary-text text-right leading-relaxed">
+                کنجکاوم بدانم این چطور کار می‌کند.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-border-subtle">
+            <a href="#video-travel" class="flex items-center gap-1.5 min-w-0 text-dark-blue hover:underline">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">movie</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate">Travel Vlog</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums shrink-0">• 03:25</span>
+            </a>
+            <button type="button" aria-label="Toggle bookmark" aria-pressed="true" class="bookmark-toggle w-9 h-9 -mr-1 rounded-full flex items-center justify-center text-primary-blue hover:bg-soft-blue-surface transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Phrase Card 3: Look forward to -->
+        <article data-vocab-item data-type="phrase" data-order="6" data-title="Look forward to" data-learned="false" data-source="English Conversation" data-timestamp="07:40" data-search="look forward to مشتاق چیزی بودن" class="vocab-card cursor-pointer rounded-lg bg-card-background border border-border-subtle p-gutter-lg shadow-[0_2px_12px_rgba(38,56,74,0.04)] hover:border-primary-blue/50 transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Look forward to</h2>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-soft-blue-surface border border-border-subtle text-secondary-text font-label text-label-sm">phrase</span>
+              <span class="learned-badge hidden px-2 py-0.5 rounded-sm bg-success-bg text-success-text font-label text-label-sm inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                <span>Learned</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" aria-label="Play pronunciation of Look forward to" class="audio-btn w-10 h-10 rounded-full flex items-center justify-center text-dark-blue hover:bg-soft-blue-surface transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+              </button>
+              <button type="button" aria-label="More options for Look forward to" class="vocab-menu-btn w-10 h-10 -mr-2 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface hover:text-primary-text transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <p dir="rtl" lang="fa" data-design-text-token="title-md" class="vocab-meaning font-persian text-title-md text-primary-text text-right leading-relaxed">
+              مشتاق چیزی بودن، انتظار چیزی را با اشتیاق کشیدن
+            </p>
+            <div class="border-t border-border-subtle pt-gutter-sm flex flex-col gap-1.5">
+              <p dir="ltr" data-design-text-token="body-md" class="vocab-example-en font-body text-body-md text-primary-text text-left">
+                &#34;I&#39;m looking forward to seeing you.&#34;
+              </p>
+              <p dir="rtl" lang="fa" data-design-text-token="label-md" class="vocab-example-fa font-persian text-label-md text-secondary-text text-right leading-relaxed">
+                مشتاق دیدنت هستم.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-border-subtle">
+            <a href="#video-conv" class="flex items-center gap-1.5 min-w-0 text-dark-blue hover:underline">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">movie</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate">English Conversation</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums shrink-0">• 07:40</span>
+            </a>
+            <button type="button" aria-label="Toggle bookmark" aria-pressed="true" class="bookmark-toggle w-9 h-9 -mr-1 rounded-full flex items-center justify-center text-primary-blue hover:bg-soft-blue-surface transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+            </button>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- 8. Empty State (hidden by default) -->
+      <div id="vocab-empty-state" hidden class="rounded-lg bg-card-background border border-border-subtle p-6 text-center flex flex-col items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-soft-blue-tint text-dark-blue flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu_book</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h3 id="empty-state-title" data-design-text-token="title-md" class="font-title text-title-md text-primary-text">No saved vocabulary yet</h3>
+          <p id="empty-state-desc" data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">Tap any word or phrase while watching a video to save it here.</p>
+        </div>
+        <a href="#videos" class="mt-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md shadow-[0_2px_8px_rgba(40,100,157,0.2)] hover:bg-primary-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">movie</span>
+          <span>Go to Videos</span>
+        </a>
+      </div>
+
+    </main>
+
+    <!-- Vocabulary Detail Modal / Bottom Sheet (hidden by default) -->
+    <div id="vocab-detail-modal" hidden class="fixed inset-0 z-40 max-w-[430px] mx-auto bg-primary-text/30 flex items-end justify-center p-3">
+      <div role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" class="w-full rounded-xl bg-card-background border border-border-subtle shadow-[0_16px_40px_rgba(38,56,74,0.2)] p-5 flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="detail-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text">Overwhelmed</h2>
+              <span id="detail-modal-pos" data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-soft-blue-tint text-dark-blue font-label text-label-sm">adjective</span>
+              <span id="detail-modal-learned" class="hidden px-2 py-0.5 rounded-sm bg-success-bg text-success-text font-label text-label-sm inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                <span>Learned</span>
+              </span>
+            </div>
+            <span id="detail-modal-ipa" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text">/ˌoʊvərˈwelmd/</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="detail-modal-audio" type="button" aria-label="Play pronunciation" class="w-10 h-10 rounded-full flex items-center justify-center text-dark-blue hover:bg-soft-blue-surface transition-colors">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">volume_up</span>
+            </button>
+            <button id="detail-modal-close" type="button" aria-label="Close detail view" class="w-10 h-10 -mr-1 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface transition-colors">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-md bg-soft-blue-surface p-3.5 flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Persian Meaning</span>
+          <p id="detail-modal-meaning" dir="rtl" lang="fa" data-design-text-token="title-md" class="font-persian text-title-md text-primary-text text-right leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-col gap-1.5 border-t border-border-subtle pt-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Context Example</span>
+          <p id="detail-modal-example-en" dir="ltr" data-design-text-token="body-md" class="font-body text-body-md text-primary-text text-left"></p>
+          <p id="detail-modal-example-fa" dir="rtl" lang="fa" data-design-text-token="label-md" class="font-persian text-label-md text-secondary-text text-right leading-relaxed"></p>
+        </div>
+
+        <div class="flex items-center gap-1.5 text-dark-blue border-t border-border-subtle pt-3">
+          <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">movie</span>
+          <span id="detail-modal-source" data-design-text-token="label-sm" class="font-label text-label-sm truncate"></span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button id="detail-modal-toggle-learned" type="button" class="min-h-[48px] px-4 rounded-md bg-soft-blue-tint text-dark-blue font-label text-label-md flex items-center justify-center gap-2 hover:bg-primary-90 transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span id="detail-modal-learned-btn-text">Mark as Learned</span>
+          </button>
+          <button id="detail-modal-done" type="button" class="min-h-[48px] px-4 rounded-md bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center hover:bg-primary-50 transition-colors">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contextual Vocabulary Menu Popover (hidden by default) -->
+    <div id="vocab-context-menu" hidden class="fixed inset-0 z-40 max-w-[430px] mx-auto bg-primary-text/20 flex items-end justify-center p-4">
+      <div class="w-full rounded-lg bg-card-background border border-border-subtle shadow-[0_12px_32px_rgba(38,56,74,0.16)] p-2 flex flex-col gap-1">
+        <div class="px-3 py-2 border-b border-border-subtle flex items-center justify-between">
+          <span id="vocab-menu-title" data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Vocabulary Options</span>
+          <button id="vocab-menu-close" type="button" aria-label="Close menu" class="w-8 h-8 rounded-full flex items-center justify-center text-secondary-text hover:bg-soft-blue-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <button id="action-edit-vocab" type="button" class="vocab-context-action w-full min-h-[48px] px-3 rounded-md flex items-center gap-3 text-primary-text hover:bg-soft-blue-surface text-left">
+          <span class="material-symbols-outlined text-[20px] text-dark-blue" aria-hidden="true">edit</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Edit</span>
+        </button>
+        <button id="action-toggle-learned" type="button" class="vocab-context-action w-full min-h-[48px] px-3 rounded-md flex items-center gap-3 text-primary-text hover:bg-soft-blue-surface text-left">
+          <span class="material-symbols-outlined text-[20px] text-success-text" aria-hidden="true">check_circle</span>
+          <span id="action-learned-label" data-design-text-token="body-md" class="font-body text-body-md">Mark as Learned</span>
+        </button>
+        <button id="action-delete-vocab" type="button" class="vocab-context-action w-full min-h-[48px] px-3 rounded-md flex items-center gap-3 text-primary-text hover:bg-soft-blue-surface text-left">
+          <span class="material-symbols-outlined text-[20px] text-secondary-text" aria-hidden="true">delete</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Delete</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 9. Fixed Bottom Navigation Bar (Words Active) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-[430px] mx-auto bg-card-background border-t border-border-subtle shadow-[0_-4px_16px_rgba(38,56,74,0.05)] px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
+      <div class="grid grid-cols-4 items-center">
+        <a href="#home" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-secondary-text hover:text-primary-text rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+
+        <a href="#videos" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-secondary-text hover:text-primary-text rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">movie</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Videos</span>
+        </a>
+
+        <a href="#words" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-dark-blue rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full bg-soft-blue-tint flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Words</span>
+        </a>
+
+        <a href="#review" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-secondary-text hover:text-primary-text rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <span class="px-3.5 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Review</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var activeCategory = 'all';
+      var sortMode = 'recent';
+      var activeCard = null;
+
+      var vocabList = document.getElementById('vocab-list');
+      var tabs = document.querySelectorAll('.category-tab');
+      var searchInput = document.getElementById('vocab-search-input');
+      var sourceFilter = document.getElementById('video-source-filter');
+      var sortBtn = document.getElementById('vocab-sort-btn');
+      var sortLabel = document.getElementById('vocab-sort-label');
+      var emptyState = document.getElementById('vocab-empty-state');
+      var emptyTitle = document.getElementById('empty-state-title');
+      var emptyDesc = document.getElementById('empty-state-desc');
+
+      var detailModal = document.getElementById('vocab-detail-modal');
+      var detailTitle = document.getElementById('detail-modal-title');
+      var detailPos = document.getElementById('detail-modal-pos');
+      var detailIpa = document.getElementById('detail-modal-ipa');
+      var detailLearned = document.getElementById('detail-modal-learned');
+      var detailMeaning = document.getElementById('detail-modal-meaning');
+      var detailExEn = document.getElementById('detail-modal-example-en');
+      var detailExFa = document.getElementById('detail-modal-example-fa');
+      var detailSource = document.getElementById('detail-modal-source');
+      var detailLearnedBtnText = document.getElementById('detail-modal-learned-btn-text');
+
+      var contextMenu = document.getElementById('vocab-context-menu');
+      var contextMenuTitle = document.getElementById('vocab-menu-title');
+      var actionLearnedLabel = document.getElementById('action-learned-label');
+
+      var emptyCopy = {
+        all: ['No saved vocabulary yet', 'Tap any word or phrase while watching a video to save it here.'],
+        word: ['No saved words yet', 'Tap any word while watching a video and save it here.'],
+        phrase: ['No saved phrases yet', 'Save useful English expressions while watching your videos.']
+      };
+
+      function updateCounts() {
+        var items = Array.prototype.slice.call(vocabList.querySelectorAll('[data-vocab-item]'));
+        var words = items.filter(function (el) { return el.getAttribute('data-type') === 'word'; }).length;
+        var phrases = items.filter(function (el) { return el.getAttribute('data-type') === 'phrase'; }).length;
+        var learned = items.filter(function (el) { return el.getAttribute('data-learned') === 'true'; }).length;
+
+        document.querySelectorAll('[data-count-all]').forEach(function (el) { el.textContent = items.length; });
+        document.querySelectorAll('[data-count-word]').forEach(function (el) { el.textContent = words; });
+        document.querySelectorAll('[data-count-phrase]').forEach(function (el) { el.textContent = phrases; });
+
+        var statWords = document.getElementById('stat-words-count');
+        var statPhrases = document.getElementById('stat-phrases-count');
+        var statLearned = document.getElementById('stat-learned-count');
+        if (statWords) statWords.textContent = words;
+        if (statPhrases) statPhrases.textContent = phrases;
+        if (statLearned) statLearned.textContent = learned;
+      }
+
+      function applyLearnedState(card, isLearned) {
+        card.setAttribute('data-learned', isLearned ? 'true' : 'false');
+        var badge = card.querySelector('.learned-badge');
+        if (badge) {
+          badge.classList.toggle('hidden', !isLearned);
+        }
+        if (isLearned) {
+          card.classList.remove('bg-card-background', 'border-border-subtle');
+          card.classList.add('bg-soft-blue-surface/70', 'border-primary-90');
+        } else {
+          card.classList.remove('bg-soft-blue-surface/70', 'border-primary-90');
+          card.classList.add('bg-card-background', 'border-border-subtle');
+        }
+        updateCounts();
+      }
+
+      function sortItems() {
+        var items = Array.prototype.slice.call(vocabList.querySelectorAll('[data-vocab-item]'));
+        items.sort(function (a, b) {
+          if (sortMode === 'alpha') {
+            return (a.getAttribute('data-title') || '').localeCompare(b.getAttribute('data-title') || '');
+          }
+          return Number(a.getAttribute('data-order')) - Number(b.getAttribute('data-order'));
+        });
+        items.forEach(function (item) {
+          vocabList.appendChild(item);
+        });
+      }
+
+      function filterVocabulary() {
+        var query = (searchInput.value || '').trim().toLowerCase();
+        var selectedSource = sourceFilter.value;
+        var items = vocabList.querySelectorAll('[data-vocab-item]');
+        var visible = 0;
+
+        items.forEach(function (item) {
+          var type = item.getAttribute('data-type');
+          var text = (item.getAttribute('data-search') || '').toLowerCase() + ' ' + item.textContent.toLowerCase();
+          var source = item.getAttribute('data-source');
+
+          var matchCategory = activeCategory === 'all' || type === activeCategory;
+          var matchQuery = !query || text.indexOf(query) !== -1;
+          var matchSource = selectedSource === 'all' || source === selectedSource;
+
+          if (matchCategory && matchQuery && matchSource) {
+            item.removeAttribute('hidden');
+            visible++;
+          } else {
+            item.setAttribute('hidden', '');
+          }
+        });
+
+        if (visible === 0) {
+          emptyTitle.textContent = emptyCopy[activeCategory][0];
+          emptyDesc.textContent = emptyCopy[activeCategory][1];
+          emptyState.removeAttribute('hidden');
+        } else {
+          emptyState.setAttribute('hidden', '');
+        }
+      }
+
+      function openDetailModal(card) {
+        activeCard = card;
+        var isWord = card.getAttribute('data-type') === 'word';
+        var isLearned = card.getAttribute('data-learned') === 'true';
+        var title = card.getAttribute('data-title') || '';
+        var pos = card.getAttribute('data-pos') || 'phrase';
+        var ipa = card.getAttribute('data-ipa') || '';
+        var source = card.getAttribute('data-source') || '';
+        var timestamp = card.getAttribute('data-timestamp') || '';
+
+        detailTitle.textContent = title;
+        detailPos.textContent = pos;
+        detailIpa.textContent = ipa;
+        detailIpa.classList.toggle('hidden', !isWord || !ipa);
+        detailLearned.classList.toggle('hidden', !isLearned);
+        detailMeaning.textContent = (card.querySelector('.vocab-meaning') || {}).textContent || '';
+        detailExEn.textContent = (card.querySelector('.vocab-example-en') || {}).textContent || '';
+        detailExFa.textContent = (card.querySelector('.vocab-example-fa') || {}).textContent || '';
+        detailSource.textContent = timestamp ? source + ' • ' + timestamp : source;
+        detailLearnedBtnText.textContent = isLearned ? 'Learned' : 'Mark as Learned';
+
+        detailModal.removeAttribute('hidden');
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeCategory = tab.getAttribute('data-category');
+          tabs.forEach(function (t) {
+            var isSelected = t === tab;
+            t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              t.className = 'category-tab min-h-[44px] px-2.5 py-2 rounded-md bg-light-primary text-light-on-primary shadow-[0_2px_6px_rgba(40,100,157,0.18)] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue';
+            } else {
+              t.className = 'category-tab min-h-[44px] px-2.5 py-2 rounded-md bg-card-background text-primary-text hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue';
+            }
+          });
+          filterVocabulary();
+        });
+      });
+
+      sortBtn.addEventListener('click', function () {
+        sortMode = sortMode === 'recent' ? 'alpha' : 'recent';
+        sortBtn.setAttribute('data-sort', sortMode);
+        sortLabel.textContent = sortMode === 'recent' ? 'Recently Added' : 'Alphabetical';
+        sortItems();
+      });
+
+      searchInput.addEventListener('input', filterVocabulary);
+      sourceFilter.addEventListener('change', filterVocabulary);
+
+      vocabList.addEventListener('click', function (e) {
+        var card = e.target.closest('.vocab-card');
+        if (!card) return;
+
+        if (e.target.closest('.bookmark-toggle')) {
+          var btn = e.target.closest('.bookmark-toggle');
+          var pressed = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+          var icon = btn.querySelector('.material-symbols-outlined');
+          icon.style.fontVariationSettings = pressed ? "'FILL' 0" : "'FILL' 1";
+          btn.classList.toggle('text-primary-blue', !pressed);
+          btn.classList.toggle('text-secondary-text', pressed);
+          return;
+        }
+
+        if (e.target.closest('.vocab-menu-btn')) {
+          activeCard = card;
+          var isLearned = card.getAttribute('data-learned') === 'true';
+          contextMenuTitle.textContent = card.getAttribute('data-title') || 'Vocabulary Options';
+          actionLearnedLabel.textContent = isLearned ? 'Unmark as Learned' : 'Mark as Learned';
+          contextMenu.removeAttribute('hidden');
+          return;
+        }
+
+        if (e.target.closest('.audio-btn') || e.target.closest('a')) {
+          return;
+        }
+
+        openDetailModal(card);
+      });
+
+      document.getElementById('detail-modal-close').addEventListener('click', function () {
+        detailModal.setAttribute('hidden', '');
+      });
+      document.getElementById('detail-modal-done').addEventListener('click', function () {
+        detailModal.setAttribute('hidden', '');
+      });
+      document.getElementById('detail-modal-toggle-learned').addEventListener('click', function () {
+        if (!activeCard) return;
+        var nextState = activeCard.getAttribute('data-learned') !== 'true';
+        applyLearnedState(activeCard, nextState);
+        detailLearned.classList.toggle('hidden', !nextState);
+        detailLearnedBtnText.textContent = nextState ? 'Learned' : 'Mark as Learned';
+      });
+      detailModal.addEventListener('click', function (e) {
+        if (e.target === detailModal) detailModal.setAttribute('hidden', '');
+      });
+
+      document.getElementById('vocab-menu-close').addEventListener('click', function () {
+        contextMenu.setAttribute('hidden', '');
+      });
+
+      document.getElementById('action-toggle-learned').addEventListener('click', function () {
+        if (activeCard) {
+          var nextState = activeCard.getAttribute('data-learned') !== 'true';
+          applyLearnedState(activeCard, nextState);
+        }
+        contextMenu.setAttribute('hidden', '');
+      });
+
+      document.getElementById('action-delete-vocab').addEventListener('click', function () {
+        if (activeCard && activeCard.parentNode) {
+          activeCard.parentNode.removeChild(activeCard);
+          activeCard = null;
+          updateCounts();
+          filterVocabulary();
+        }
+        contextMenu.setAttribute('hidden', '');
+      });
+
+      document.getElementById('action-edit-vocab').addEventListener('click', function () {
+        contextMenu.setAttribute('hidden', '');
+        if (activeCard) openDetailModal(activeCard);
+      });
+
+      contextMenu.addEventListener('click', function (e) {
+        if (e.target === contextMenu) {
+          contextMenu.setAttribute('hidden', '');
+        }
+      });
+
+      updateCounts();
+    })();
+  </script>
+
+
+</body></html>
