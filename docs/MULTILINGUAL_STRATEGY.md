@@ -1,4 +1,4 @@
-# LingoClip — Multilingual Architecture Strategy (Stage 1)
+# Wordora — Multilingual Architecture Strategy (Stage 1)
 
 **Status:** Proposal for Review & Approval  
 **Initial Release (v1.0):** App Language = `en` (English) • Learning Language = `en` (English) • Translation Language = `fa` (Persian)  
@@ -8,7 +8,7 @@
 
 ## 1. Three Independent Language Axes
 
-LingoClip **must never** conflate or hardcode these three concepts:
+Wordora **must never** conflate or hardcode these three concepts:
 
 | Concept | Definition | Stored In | v1.0 Default | Example Future |
 |---|---|---|---|---|
@@ -72,7 +72,7 @@ data class LanguageInfo(
 
 ## 4. Bidirectional Layout (RTL & LTR) Rules
 
-Because LingoClip mixes **LTR learning content** (e.g., English) with **RTL translations** (e.g., Persian, Arabic) inside the same card:
+Because Wordora mixes **LTR learning content** (e.g., English) with **RTL translations** (e.g., Persian, Arabic) inside the same card:
 
 - **App-level direction**: Keep `android:supportsRtl="true"`. Always use `start`/`end` padding and `Icons.AutoMirrored.*` icons (already adopted).
 - **Per-field direction**: Generalize the existing `PersianText` composable into a reusable `LocalizedText(text, languageCode, style, color, textAlign)` composable that reads `languageInfo.direction` to apply `LayoutDirection.Rtl` or `LayoutDirection.Ltr` **per text block** — not globally!

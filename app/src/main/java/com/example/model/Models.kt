@@ -1,6 +1,8 @@
 package com.example.model
 
 import androidx.annotation.DrawableRes
+import com.example.core.SupportedLanguages
+import com.example.data.local.media.OcrCueDraft
 
 enum class SubtitleStatus(val label: String) {
     READY("Subtitle Ready"),
@@ -16,21 +18,32 @@ enum class ViewingProgress(val label: String) {
 data class VideoItem(
     val id: String,
     val title: String,
-    val durationLabel: String,
-    val lastWatchedLabel: String,
-    val metaLabel: String,
+    val contentUri: String = "",
+    val fileName: String = "",
+    val mimeType: String = "video/mp4",
+    val fileSizeBytes: Long = 0L,
+    val durationMs: Long = 0L,
+    val durationLabel: String = "00:00",
+    val lastWatchedLabel: String = "Not watched",
+    val metaLabel: String = "MP4",
     val format: String = "MP4",
-    val subtitleStatus: SubtitleStatus,
-    val viewingProgress: ViewingProgress,
-    val progressPercent: Int,
-    @DrawableRes val thumbnailRes: Int,
+    val learningLanguage: String = "en",
+    val subtitleStatus: SubtitleStatus = SubtitleStatus.NEEDED,
+    val viewingProgress: ViewingProgress = ViewingProgress.NOT_STARTED,
+    val progressPercent: Int = 0,
+    val positionMs: Long = 0L,
+    val playbackSpeed: Float = 1.0f,
+    val thumbnailPath: String? = null,
+    @DrawableRes val thumbnailRes: Int = 0,
     val currentTimeLabel: String = "00:00",
+    val isAccessible: Boolean = true,
     val isContinueLearning: Boolean = false,
 )
 
 enum class VocabCategory(val label: String) {
     WORD("word"),
     PHRASE("phrase"),
+    SENTENCE("sentence"),
 }
 
 enum class VocabFilterTab(val label: String) {
@@ -48,66 +61,126 @@ data class VocabItem(
     val id: String,
     val term: String,
     val category: VocabCategory,
-    val partOfSpeech: String,
-    val ipa: String,
-    val persianMeaning: String,
-    val exampleEn: String,
-    val exampleFa: String,
-    val sourceVideoTitle: String,
-    val timestampLabel: String,
+    val partOfSpeech: String = "",
+    val ipa: String = "",
+    val persianMeaning: String = "",
+    val explanation: String = "",
+    val exampleEn: String = "",
+    val exampleFa: String = "",
+    val notes: String = "",
+    val sourceVideoId: String? = null,
+    val sourceVideoTitle: String = "Manual Entry",
+    val sourceTimestampMs: Long? = null,
+    val timestampLabel: String = "00:00",
+    val sourceLanguage: String = "en",
+    val targetLanguage: String = "fa",
     val isLearned: Boolean = false,
     val isBookmarked: Boolean = true,
+    val srsStatus: String = "NEW", // NEW, LEARNING, LEARNED, NEEDS_PRACTICE
+    val easeFactor: Float = 2.5f,
+    val intervalDays: Int = 0,
+    val repetitionCount: Int = 0,
+    val nextReviewAt: Long = 0L,
+    val createdAt: Long = 0L,
     val addedOrder: Int = 0,
 )
 
-data class WordDictionaryEntry(
+data class WordSelectionEntry(
     val key: String,
     val word: String,
-    val partOfSpeech: String,
-    val ipa: String,
-    val persianMeaning: String,
-    val exampleEn: String,
-    val exampleFa: String,
+    val partOfSpeech: String = "",
+    val ipa: String = "",
+    val persianMeaning: String = "",
+    val exampleEn: String = "",
+    val exampleFa: String = "",
+    val existingVocabId: String? = null,
 )
 
 data class SubtitleCue(
     val id: String,
     val index: Int,
-    val timestamp: String,
+    val startMs: Long = 0L,
+    val endMs: Long = 0L,
+    val timestamp: String = "00:00",
     val englishText: String,
-    val persianText: String,
-    val explanationEn: String,
-    val explanationFa: String,
+    val persianText: String = "",
+    val explanationEn: String = "",
+    val explanationFa: String = "",
 ) {
     val words: List<String>
-        get() = englishText.split(" ").filter { it.isNotBlank() }
+        get() = englishText.split(Regex("\\s+")).filter { it.isNotBlank() }
 }
+
+data class AttachedTrackSummary(
+    val subtitleFileId: String,
+    val originalFileName: String,
+    val format: String, // SRT, VTT, OCR
+    val languageCode: String,
+    val cueCount: Int,
+    val trackRole: String, // PRIMARY_LEARNING, SECONDARY_TRANSLATION
+    val timingOffsetMs: Long,
+)
+
+data class EmbeddedSubtitleTrack(
+    val groupIndex: Int,
+    val trackIndex: Int,
+    val label: String,
+    val language: String,
+    val mimeType: String,
+    val isSelected: Boolean,
+    val isBitmapFormat: Boolean,
+)
+
+data class OcrSessionState(
+    val isOpen: Boolean = false,
+    val isRunning: Boolean = false,
+    val videoId: String? = null,
+    val videoTitle: String = "",
+    val currentFrame: Int = 0,
+    val totalFrames: Int = 0,
+    val detectedCount: Int = 0,
+    val drafts: List<OcrCueDraft> = emptyList(),
+    val errorMessage: String? = null,
+)
+
+data class VocabEditorDraft(
+    val id: String? = null,
+    val term: String = "",
+    val category: VocabCategory = VocabCategory.WORD,
+    val partOfSpeech: String = "",
+    val ipa: String = "",
+    val meaning: String = "",
+    val explanation: String = "",
+    val exampleEn: String = "",
+    val exampleFa: String = "",
+    val notes: String = "",
+    val sourceVideoId: String? = null,
+    val sourceVideoTitle: String? = null,
+    val sourceTimestampMs: Long? = null,
+)
 
 enum class PracticeMode(
     val title: String,
-    val badge: String,
     val description: String,
 ) {
     FLASHCARDS(
         title = "Flashcards",
-        badge = "12 cards",
         description = "Flip cards to recall meanings and examples.",
     ),
     QUICK_QUIZ(
         title = "Quick Quiz",
-        badge = "4 choices",
-        description = "Choose the correct Persian meaning.",
+        description = "Choose the correct translation meaning.",
     ),
     PRACTICE_AGAIN(
         title = "Practice Again",
-        badge = "5 items",
-        description = "Focus on words you found difficult.",
+        description = "Focus on items you marked hard or missed.",
     ),
 }
 
 data class ReviewDeckItem(
-    val id: String,
+    val vocabId: String,
     val term: String,
+    val category: VocabCategory,
     val partOfSpeech: String,
     val ipa: String,
     val persianMeaning: String,
@@ -118,11 +191,14 @@ data class ReviewDeckItem(
 data class PracticeSessionState(
     val isOpen: Boolean = false,
     val mode: PracticeMode = PracticeMode.FLASHCARDS,
+    val deck: List<ReviewDeckItem> = emptyList(),
     val currentStep: Int = 0,
     val isAnswerRevealed: Boolean = false,
     val isCompleted: Boolean = false,
     val selectedQuizOption: String? = null,
+    val isLastAnswerCorrect: Boolean? = null,
     val itemsReviewedInSession: Int = 0,
+    val correctCount: Int = 0,
 )
 
 enum class SubtitleTextSize(val label: String) {
@@ -139,13 +215,14 @@ enum class SubtitleBackdropStyle(val label: String) {
 
 enum class AppThemeMode(val label: String) {
     LIGHT("Light"),
-    DARK("Dark"),
-    SYSTEM("System"),
 }
 
 data class AppSettings(
     val themeMode: AppThemeMode = AppThemeMode.LIGHT,
-    val translationLanguage: String = "Persian (فارسی)",
+    val appLanguageCode: String = "en",
+    val learningLanguageCode: String = "en",
+    val translationLanguageCode: String = "fa",
+    val translationLanguage: String = "fa",
     val showEnglishSubtitles: Boolean = true,
     val showPersianTranslation: Boolean = true,
     val showPersianSubtitles: Boolean = true,
@@ -155,7 +232,22 @@ data class AppSettings(
     val defaultPlaybackSpeed: String = "1.0x",
     val subtitleTextSize: SubtitleTextSize = SubtitleTextSize.MEDIUM,
     val subtitleBackdropStyle: SubtitleBackdropStyle = SubtitleBackdropStyle.DARK_BACKDROP,
-    val cachedTranslationsMb: Int = 8,
+    val dailyReviewGoal: Int = 15,
+) {
+    val appLanguageDisplay: String
+        get() = SupportedLanguages.infoFor(appLanguageCode).displayLabel
+
+    val learningLanguageDisplay: String
+        get() = SupportedLanguages.infoFor(learningLanguageCode).displayLabel
+
+    val translationLanguageDisplay: String
+        get() = SupportedLanguages.infoFor(translationLanguageCode).displayLabel
+}
+
+data class StorageStats(
+    val videosBytes: Long = 0L,
+    val thumbnailsCacheBytes: Long = 0L,
+    val subtitlesBytes: Long = 0L,
 )
 
 /**

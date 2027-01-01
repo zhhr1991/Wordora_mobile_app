@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -31,7 +30,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -49,7 +47,10 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Replay10
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.outlined.ClosedCaptionOff
+import androidx.compose.material.icons.outlined.DocumentScanner
+import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Subtitles
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -68,7 +69,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -83,23 +83,27 @@ import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.example.data.MockSubtitles
+import com.example.data.local.datastore.UserPreferencesDataSource
+import com.example.data.local.media.VideoMetadataHelper
+import com.example.domain.usecase.SentenceTokenizer
+import com.example.model.EmbeddedSubtitleTrack
 import com.example.model.PlayerUiState
 import com.example.model.SubtitleBackdropStyle
 import com.example.model.SubtitleCue
 import com.example.model.SubtitleTextSize
-import com.example.state.LingoClipUiState
-import com.example.ui.components.LingoBadgeTag
-import com.example.ui.components.PersianText
+import com.example.state.WordoraUiState
+import com.example.ui.components.LocalizedText
 import com.example.ui.components.PlayerMoreOptionsSheet
 import com.example.ui.components.PlayerSubtitleSettingsSheet
+import com.example.ui.components.RealVideoSurface
 import com.example.ui.components.SentenceDetailPanel
-import com.example.ui.components.VideoThumbnailImage
 import com.example.ui.components.WordDetailPanel
+import com.example.ui.components.WordoraBadgeTag
+import com.example.ui.components.WordoraPrimaryButton
+import com.example.ui.components.WordoraTonalButton
 import com.example.ui.theme.BorderSubtle
 import com.example.ui.theme.CardBackground
 import com.example.ui.theme.DarkBlue
-import com.example.ui.theme.LingoSpacing
 import com.example.ui.theme.MainBackground
 import com.example.ui.theme.OnDarkSurface
 import com.example.ui.theme.PersianBodyStyle
@@ -111,13 +115,12 @@ import com.example.ui.theme.PrimaryText
 import com.example.ui.theme.SecondaryText
 import com.example.ui.theme.SoftBlueSurface
 import com.example.ui.theme.SoftBlueTint
-import com.example.ui.theme.SuccessBg
-import com.example.ui.theme.SuccessText
+import com.example.ui.theme.WordoraSpacing
 import kotlinx.coroutines.delay
 
 @Composable
 fun VideoPlayerScreen(
-    state: LingoClipUiState,
+    state: WordoraUiState,
     onBack: () -> Unit,
     onOpenSettings: () -> Unit,
     onSetPlayerState: (PlayerUiState) -> Unit,
@@ -131,15 +134,29 @@ fun VideoPlayerScreen(
     onSelectWord: (String) -> Unit,
     onSelectCurrentSentence: () -> Unit,
     onCloseDetailPanel: () -> Unit,
-    onToggleSaveWord: () -> Unit,
-    onToggleSaveSentence: () -> Unit,
-    onPronounceWord: () -> Unit,
+    onQuickSaveWord: () -> Unit,
+    onEditWord: () -> Unit,
+    onQuickSaveSentence: () -> Unit,
+    onEditSentence: () -> Unit,
+    onPronounceWord: (String) -> Unit,
     onClearPronounceWord: () -> Unit,
-    onPronounceSentence: () -> Unit,
+    onPronounceSentence: (String) -> Unit,
     onClearPronounceSentence: () -> Unit,
     onToggleEnglishSubtitles: () -> Unit,
     onTogglePersianTranslation: () -> Unit,
     onTogglePauseOnWord: () -> Unit,
+    onProgress: (Long, Long) -> Unit,
+    onSeekConsumed: () -> Unit,
+    onPersistPosition: () -> Unit,
+    onPlayerError: (String) -> Unit,
+    onEmbeddedTracksChanged: (List<EmbeddedSubtitleTrack>) -> Unit,
+    onSelectEmbeddedTrack: (EmbeddedSubtitleTrack?) -> Unit,
+    onEmbeddedCueText: (String) -> Unit,
+    onAdjustTimingOffset: (String, Long) -> Unit,
+    onImportPrimarySubtitle: (String) -> Unit,
+    onImportTranslationSubtitle: (String) -> Unit,
+    onStartOcr: (String) -> Unit,
+    onRelinkVideo: (String) -> Unit,
     onShowNotice: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -147,6 +164,7 @@ fun VideoPlayerScreen(
     val view = LocalView.current
     val activity = remember(context) { context.findActivity() }
 
+    val video = state.activeVideo
     var showSubtitleSheet by remember { mutableStateOf(false) }
     var showMoreSheet by remember { mutableStateOf(false) }
 
@@ -154,16 +172,15 @@ fun VideoPlayerScreen(
         state.playerUiState == PlayerUiState.LANDSCAPE_CLEAN_FULLSCREEN
     val isFullscreen = isLandscape || state.playerUiState == PlayerUiState.PORTRAIT_FULLSCREEN
 
-    // Auto-clear pronunciation preview states
     LaunchedEffect(state.isPronouncingWord) {
         if (state.isPronouncingWord) {
-            delay(900)
+            delay(1000)
             onClearPronounceWord()
         }
     }
     LaunchedEffect(state.isPronouncingSentence) {
         if (state.isPronouncingSentence) {
-            delay(900)
+            delay(1000)
             onClearPronounceSentence()
         }
     }
@@ -195,9 +212,10 @@ fun VideoPlayerScreen(
         onDispose { }
     }
 
-    // Restore orientation and light system bars when leaving VideoPlayerScreen
+    // Restore orientation, light system bars, and persist position when leaving player
     DisposableEffect(activity, view) {
         onDispose {
+            onPersistPosition()
             activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
             activity?.window?.let { window ->
                 val controller = WindowCompat.getInsetsController(window, view)
@@ -208,12 +226,78 @@ fun VideoPlayerScreen(
         }
     }
 
-    // Back navigation: exit fullscreen first, then pop player screen
     BackHandler {
         if (isFullscreen) {
             onSetPlayerState(PlayerUiState.NORMAL_PLAYBACK)
         } else {
+            onPersistPosition()
             onBack()
+        }
+    }
+
+    if (video == null) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = modifier.fillMaxSize().background(MainBackground),
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.padding(24.dp),
+            ) {
+                Text("No video selected", style = MaterialTheme.typography.titleLarge, color = PrimaryText)
+                WordoraPrimaryButton(text = "Go Back", onClick = onBack)
+            }
+        }
+        return
+    }
+
+    val speedFloat = remember(state.playbackSpeed) {
+        UserPreferencesDataSource.parseSpeed(state.playbackSpeed)
+    }
+
+    val videoStageContent: @Composable () -> Unit = {
+        if (state.playbackError != null || !video.isAccessible) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.fillMaxSize().background(PlayerScrim).padding(16.dp),
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(Icons.Outlined.Warning, contentDescription = null, tint = OnDarkSurface, modifier = Modifier.size(32.dp))
+                    Text(
+                        text = state.playbackError ?: "This video file is no longer accessible.",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = OnDarkSurface,
+                        textAlign = TextAlign.Center,
+                    )
+                    WordoraPrimaryButton(
+                        text = "Re-link Video",
+                        leadingIcon = Icons.Outlined.Link,
+                        onClick = { onRelinkVideo(video.id) },
+                    )
+                }
+            }
+        } else {
+            RealVideoSurface(
+                contentUri = video.contentUri,
+                isPlaying = state.isPlaying,
+                playbackSpeed = speedFloat,
+                pendingSeekMs = state.pendingSeekMs,
+                selectedEmbeddedTrack = state.selectedEmbeddedTrack,
+                onSeekConsumed = onSeekConsumed,
+                onProgress = onProgress,
+                onEmbeddedTracksChanged = onEmbeddedTracksChanged,
+                onEmbeddedCueText = onEmbeddedCueText,
+                onError = onPlayerError,
+                onPauseRequestedByLifecycle = {
+                    if (state.isPlaying) onTogglePlayPause()
+                    onPersistPosition()
+                },
+                modifier = Modifier.fillMaxSize(),
+            )
         }
     }
 
@@ -223,7 +307,16 @@ fun VideoPlayerScreen(
         PlayerUiState.SENTENCE_SELECTED -> {
             PortraitPlayerContent(
                 state = state,
-                onBack = onBack,
+                videoTitle = video.title,
+                videoMeta = video.metaLabel,
+                videoDurationLabel = VideoMetadataHelper.formatDuration(
+                    state.currentDurationMs.takeIf { it > 0L } ?: video.durationMs,
+                ),
+                videoSurface = videoStageContent,
+                onBack = {
+                    onPersistPosition()
+                    onBack()
+                },
                 onOpenSubtitleSheet = { showSubtitleSheet = true },
                 onOpenMoreSheet = { showMoreSheet = true },
                 onSetPlayerState = onSetPlayerState,
@@ -236,10 +329,14 @@ fun VideoPlayerScreen(
                 onSelectWord = onSelectWord,
                 onSelectCurrentSentence = onSelectCurrentSentence,
                 onCloseDetailPanel = onCloseDetailPanel,
-                onToggleSaveWord = onToggleSaveWord,
-                onToggleSaveSentence = onToggleSaveSentence,
-                onPronounceWord = onPronounceWord,
-                onPronounceSentence = onPronounceSentence,
+                onQuickSaveWord = onQuickSaveWord,
+                onEditWord = onEditWord,
+                onQuickSaveSentence = onQuickSaveSentence,
+                onEditSentence = onEditSentence,
+                onPronounceWord = { state.selectedWordEntry?.let { onPronounceWord(it.word) } },
+                onPronounceSentence = { state.activeCue?.let { onPronounceSentence(it.englishText) } },
+                onImportSubtitle = { onImportPrimarySubtitle(video.id) },
+                onStartOcr = { onStartOcr(video.id) },
                 modifier = modifier,
             )
         }
@@ -247,6 +344,11 @@ fun VideoPlayerScreen(
         PlayerUiState.PORTRAIT_FULLSCREEN -> {
             PortraitFullscreenContent(
                 state = state,
+                videoTitle = video.title,
+                videoDurationLabel = VideoMetadataHelper.formatDuration(
+                    state.currentDurationMs.takeIf { it > 0L } ?: video.durationMs,
+                ),
+                videoSurface = videoStageContent,
                 onExitFullscreen = { onSetPlayerState(PlayerUiState.NORMAL_PLAYBACK) },
                 onSwitchToLandscape = { onSetPlayerState(PlayerUiState.LANDSCAPE_CLEAN_FULLSCREEN) },
                 onOpenSubtitleSheet = { showSubtitleSheet = true },
@@ -266,14 +368,20 @@ fun VideoPlayerScreen(
         PlayerUiState.LANDSCAPE_WORD_PANEL -> {
             LandscapeWordPanelContent(
                 state = state,
+                videoTitle = video.title,
+                videoDurationLabel = VideoMetadataHelper.formatDuration(
+                    state.currentDurationMs.takeIf { it > 0L } ?: video.durationMs,
+                ),
+                videoSurface = videoStageContent,
                 onExitToNormal = { onSetPlayerState(PlayerUiState.NORMAL_PLAYBACK) },
                 onSwitchToClean = { onSetPlayerState(PlayerUiState.LANDSCAPE_CLEAN_FULLSCREEN) },
                 onTogglePlayPause = onTogglePlayPause,
                 onSeekToPercent = onSeekToPercent,
                 onSelectWord = onSelectWord,
                 onClosePanel = onCloseDetailPanel,
-                onToggleSaveWord = onToggleSaveWord,
-                onPronounceWord = onPronounceWord,
+                onQuickSaveWord = onQuickSaveWord,
+                onEditWord = onEditWord,
+                onPronounceWord = { state.selectedWordEntry?.let { onPronounceWord(it.word) } },
                 modifier = modifier,
             )
         }
@@ -281,6 +389,11 @@ fun VideoPlayerScreen(
         PlayerUiState.LANDSCAPE_CLEAN_FULLSCREEN -> {
             LandscapeCleanFullscreenContent(
                 state = state,
+                videoTitle = video.title,
+                videoDurationLabel = VideoMetadataHelper.formatDuration(
+                    state.currentDurationMs.takeIf { it > 0L } ?: video.durationMs,
+                ),
+                videoSurface = videoStageContent,
                 onExitToNormal = { onSetPlayerState(PlayerUiState.NORMAL_PLAYBACK) },
                 onSwitchToPanel = { onSetPlayerState(PlayerUiState.LANDSCAPE_WORD_PANEL) },
                 onToggleControls = onToggleFullscreenControls,
@@ -300,15 +413,26 @@ fun VideoPlayerScreen(
         PlayerSubtitleSettingsSheet(
             settings = state.settings,
             subtitlesEnabled = state.subtitlesEnabled,
+            attachedTracks = state.attachedTracks,
+            embeddedTracks = state.embeddedTracks,
+            selectedEmbeddedTrack = state.selectedEmbeddedTrack,
             onToggleEnglish = onToggleEnglishSubtitles,
             onTogglePersian = onTogglePersianTranslation,
             onTogglePauseOnWord = onTogglePauseOnWord,
+            onSelectEmbeddedTrack = onSelectEmbeddedTrack,
+            onAdjustTimingOffset = onAdjustTimingOffset,
+            onImportPrimarySubtitle = { onImportPrimarySubtitle(video.id) },
+            onImportTranslationSubtitle = { onImportTranslationSubtitle(video.id) },
+            onStartOcr = { onStartOcr(video.id) },
             onDismiss = { showSubtitleSheet = false },
         )
     }
 
     if (showMoreSheet) {
         PlayerMoreOptionsSheet(
+            video = video,
+            onImportSubtitle = { onImportPrimarySubtitle(video.id) },
+            onStartOcr = { onStartOcr(video.id) },
             onAction = onShowNotice,
             onOpenSettings = onOpenSettings,
             onDismiss = { showMoreSheet = false },
@@ -319,7 +443,11 @@ fun VideoPlayerScreen(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PortraitPlayerContent(
-    state: LingoClipUiState,
+    state: WordoraUiState,
+    videoTitle: String,
+    videoMeta: String,
+    videoDurationLabel: String,
+    videoSurface: @Composable () -> Unit,
     onBack: () -> Unit,
     onOpenSubtitleSheet: () -> Unit,
     onOpenMoreSheet: () -> Unit,
@@ -333,17 +461,21 @@ private fun PortraitPlayerContent(
     onSelectWord: (String) -> Unit,
     onSelectCurrentSentence: () -> Unit,
     onCloseDetailPanel: () -> Unit,
-    onToggleSaveWord: () -> Unit,
-    onToggleSaveSentence: () -> Unit,
+    onQuickSaveWord: () -> Unit,
+    onEditWord: () -> Unit,
+    onQuickSaveSentence: () -> Unit,
+    onEditSentence: () -> Unit,
     onPronounceWord: () -> Unit,
     onPronounceSentence: () -> Unit,
+    onImportSubtitle: () -> Unit,
+    onStartOcr: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val activeCue = state.activeCue
-    val video = state.activeVideo
     val isSentenceSelected = state.playerUiState == PlayerUiState.SENTENCE_SELECTED
     val wordFontSize = subtitleEnglishSize(state.settings.subtitleTextSize)
     val persianFontSize = subtitlePersianSize(state.settings.subtitleTextSize)
+    val currentTimeLabel = VideoMetadataHelper.formatDuration(state.currentPositionMs)
 
     Column(
         modifier = modifier
@@ -361,56 +493,35 @@ private fun PortraitPlayerContent(
                 .background(CardBackground)
                 .padding(horizontal = 8.dp, vertical = 6.dp),
         ) {
-            IconButton(
-                onClick = onBack,
-                modifier = Modifier.testTag("player_back_btn"),
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
-                    tint = PrimaryText,
-                )
+            IconButton(onClick = onBack, modifier = Modifier.testTag("player_back_btn")) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = PrimaryText)
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = video.title,
+                    text = videoTitle,
                     style = MaterialTheme.typography.titleMedium,
                     color = PrimaryText,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "${video.metaLabel} • Demo preview",
+                    text = videoMeta,
                     style = MaterialTheme.typography.labelSmall,
                     color = SecondaryText,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            IconButton(
-                onClick = onOpenSubtitleSheet,
-                modifier = Modifier.testTag("player_subtitle_settings_btn"),
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.Tune,
-                    contentDescription = "Subtitle settings",
-                    tint = PrimaryText,
-                )
+            IconButton(onClick = onOpenSubtitleSheet, modifier = Modifier.testTag("player_subtitle_settings_btn")) {
+                Icon(Icons.Filled.Tune, contentDescription = "Subtitle settings", tint = PrimaryText)
             }
-            IconButton(
-                onClick = onOpenMoreSheet,
-                modifier = Modifier.testTag("player_more_btn"),
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.MoreVert,
-                    contentDescription = "More options",
-                    tint = PrimaryText,
-                )
+            IconButton(onClick = onOpenMoreSheet, modifier = Modifier.testTag("player_more_btn")) {
+                Icon(Icons.Filled.MoreVert, contentDescription = "More options", tint = PrimaryText)
             }
         }
         HorizontalDivider(color = BorderSubtle)
 
-        // 16:9 Portrait Video Canvas
+        // 16:9 Portrait Video Canvas (Real Media3 Player)
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -422,105 +533,55 @@ private fun PortraitPlayerContent(
                     onClick = onTogglePlayPause,
                 ),
         ) {
-            VideoThumbnailImage(
-                drawableRes = video.thumbnailRes,
-                contentDescription = video.title,
-                modifier = Modifier.fillMaxSize(),
-            )
-            // Soft dark scrim for legible controls and overlay badge
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(
-                                PlayerScrim.copy(alpha = 0.45f),
-                                PlayerScrim.copy(alpha = 0.25f),
-                                PlayerScrim.copy(alpha = 0.72f),
+            videoSurface()
+
+            if (state.playbackError == null) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                colors = listOf(
+                                    Color.Transparent,
+                                    Color.Transparent,
+                                    PlayerScrim.copy(alpha = 0.65f),
+                                ),
                             ),
                         ),
-                    ),
-            )
-
-            // State indicator pill top-left
-            Surface(
-                shape = RoundedCornerShape(8.dp),
-                color = PlayerScrim.copy(alpha = 0.72f),
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(12.dp),
-            ) {
-                Text(
-                    text = state.playerUiState.label,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = OnDarkSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                 )
-            }
 
-            // Center Play/Pause button
-            Surface(
-                onClick = onTogglePlayPause,
-                shape = CircleShape,
-                color = PlayerScrim.copy(alpha = 0.65f),
-                border = BorderStroke(1.dp, OnDarkSurface.copy(alpha = 0.35f)),
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .size(56.dp)
-                    .testTag("player_center_play_btn"),
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = if (state.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                        contentDescription = if (state.isPlaying) "Pause" else "Play",
-                        tint = OnDarkSurface,
-                        modifier = Modifier.size(30.dp),
-                    )
-                }
-            }
-
-            // Bottom timestamp + slider
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
-            ) {
-                Text(
-                    text = formatMockTime(state.playerProgressPercent),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = OnDarkSurface,
-                )
-                Slider(
-                    value = state.playerProgressPercent.toFloat(),
-                    onValueChange = { onSeekToPercent(it.toInt()) },
-                    valueRange = 0f..100f,
-                    colors = SliderDefaults.colors(
-                        thumbColor = OnDarkSurface,
-                        activeTrackColor = PrimaryBlue,
-                        inactiveTrackColor = OnDarkSurface.copy(alpha = 0.35f),
-                    ),
+                // Bottom timestamp + slider
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier
-                        .weight(1f)
-                        .height(24.dp),
-                )
-                Text(
-                    text = video.durationLabel,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = OnDarkSurface.copy(alpha = 0.9f),
-                )
-                IconButton(
-                    onClick = { onSetPlayerState(PlayerUiState.PORTRAIT_FULLSCREEN) },
-                    modifier = Modifier.testTag("player_canvas_fullscreen_btn"),
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
                 ) {
-                    Icon(
-                        imageVector = Icons.Filled.Fullscreen,
-                        contentDescription = "Enter portrait fullscreen",
-                        tint = OnDarkSurface,
-                        modifier = Modifier.size(22.dp),
+                    Text(text = currentTimeLabel, style = MaterialTheme.typography.labelSmall, color = OnDarkSurface)
+                    Slider(
+                        value = state.playerProgressPercent.toFloat(),
+                        onValueChange = { onSeekToPercent(it.toInt()) },
+                        valueRange = 0f..100f,
+                        colors = SliderDefaults.colors(
+                            thumbColor = OnDarkSurface,
+                            activeTrackColor = PrimaryBlue,
+                            inactiveTrackColor = OnDarkSurface.copy(alpha = 0.35f),
+                        ),
+                        modifier = Modifier.weight(1f).height(24.dp),
                     )
+                    Text(
+                        text = videoDurationLabel,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = OnDarkSurface.copy(alpha = 0.9f),
+                    )
+                    IconButton(
+                        onClick = { onSetPlayerState(PlayerUiState.PORTRAIT_FULLSCREEN) },
+                        modifier = Modifier.testTag("player_canvas_fullscreen_btn"),
+                    ) {
+                        Icon(Icons.Filled.Fullscreen, contentDescription = "Portrait fullscreen", tint = OnDarkSurface, modifier = Modifier.size(22.dp))
+                    }
                 }
             }
         }
@@ -539,15 +600,8 @@ private fun PortraitPlayerContent(
                     .padding(horizontal = 8.dp, vertical = 4.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(
-                        onClick = { onSeekBySeconds(-10) },
-                        modifier = Modifier.testTag("player_replay_10_btn"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Replay10,
-                            contentDescription = "Rewind 10 seconds",
-                            tint = PrimaryText,
-                        )
+                    IconButton(onClick = { onSeekBySeconds(-10) }, modifier = Modifier.testTag("player_replay_10_btn")) {
+                        Icon(Icons.Filled.Replay10, contentDescription = "Rewind 10 seconds", tint = PrimaryText)
                     }
                     Surface(
                         onClick = onTogglePlayPause,
@@ -567,51 +621,25 @@ private fun PortraitPlayerContent(
                             )
                         }
                     }
-                    IconButton(
-                        onClick = { onSeekBySeconds(10) },
-                        modifier = Modifier.testTag("player_forward_10_btn"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Forward10,
-                            contentDescription = "Forward 10 seconds",
-                            tint = PrimaryText,
-                        )
+                    IconButton(onClick = { onSeekBySeconds(10) }, modifier = Modifier.testTag("player_forward_10_btn")) {
+                        Icon(Icons.Filled.Forward10, contentDescription = "Forward 10 seconds", tint = PrimaryText)
                     }
                 }
 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(2.dp),
-                ) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                     Surface(
                         onClick = onCycleSpeed,
                         shape = RoundedCornerShape(8.dp),
                         color = SoftBlueTint,
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .testTag("player_speed_btn"),
+                        modifier = Modifier.minimumInteractiveComponentSize().testTag("player_speed_btn"),
                     ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                        ) {
-                            Text(
-                                text = state.playbackSpeed,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = DarkBlue,
-                            )
+                        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
+                            Text(text = state.playbackSpeed, style = MaterialTheme.typography.labelMedium, color = DarkBlue)
                         }
                     }
-                    IconButton(
-                        onClick = onToggleSubtitles,
-                        modifier = Modifier.testTag("player_cc_toggle_btn"),
-                    ) {
+                    IconButton(onClick = onToggleSubtitles, modifier = Modifier.testTag("player_cc_toggle_btn")) {
                         Icon(
-                            imageVector = if (state.subtitlesEnabled) {
-                                Icons.Filled.ClosedCaption
-                            } else {
-                                Icons.Outlined.ClosedCaptionOff
-                            },
+                            imageVector = if (state.subtitlesEnabled) Icons.Filled.ClosedCaption else Icons.Outlined.ClosedCaptionOff,
                             contentDescription = "Toggle subtitles",
                             tint = if (state.subtitlesEnabled) DarkBlue else SecondaryText,
                         )
@@ -620,33 +648,64 @@ private fun PortraitPlayerContent(
                         onClick = { onSetPlayerState(PlayerUiState.LANDSCAPE_CLEAN_FULLSCREEN) },
                         modifier = Modifier.testTag("player_landscape_btn"),
                     ) {
-                        Icon(
-                            imageVector = Icons.Filled.Fullscreen,
-                            contentDescription = "Enter landscape fullscreen",
-                            tint = PrimaryText,
-                        )
+                        Icon(Icons.Filled.Fullscreen, contentDescription = "Landscape fullscreen", tint = PrimaryText)
                     }
                 }
             }
         }
         HorizontalDivider(color = BorderSubtle)
 
-        // Scrollable Interactive Subtitle, Detail Panel & Timeline
+        // Scrollable Interactive Subtitle, Detail Panels & Timeline
         Column(
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = LingoSpacing.ScreenX, vertical = 14.dp),
+                .padding(horizontal = WordoraSpacing.ScreenX, vertical = 14.dp),
         ) {
-            // Subtle Demo State Switcher for instant inspection of all 6 player states
             PlayerStateSwitcherRow(
                 currentState = state.playerUiState,
                 onSelectState = onSetPlayerState,
             )
 
-            // Interactive Bilingual Subtitle Card
-            if (state.subtitlesEnabled) {
+            if (activeCue == null) {
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = SoftBlueSurface,
+                    border = BorderStroke(1.dp, BorderSubtle),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier.padding(16.dp),
+                    ) {
+                        Text(
+                            text = "No subtitle track attached yet",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = PrimaryText,
+                        )
+                        Text(
+                            text = "Import an external .srt / .vtt file, switch to an embedded track in Settings, or extract burned-in Latin text with offline OCR.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = SecondaryText,
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                            WordoraPrimaryButton(
+                                text = "Import SRT/VTT",
+                                leadingIcon = Icons.Outlined.Subtitles,
+                                onClick = onImportSubtitle,
+                                modifier = Modifier.weight(1f),
+                            )
+                            WordoraTonalButton(
+                                text = "Run OCR",
+                                leadingIcon = Icons.Outlined.DocumentScanner,
+                                onClick = onStartOcr,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                }
+            } else if (state.subtitlesEnabled) {
                 Surface(
                     shape = RoundedCornerShape(16.dp),
                     color = if (isSentenceSelected) SoftBlueTint else CardBackground,
@@ -667,7 +726,7 @@ private fun PortraitPlayerContent(
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Text(
-                                text = "Tap any word for meaning",
+                                text = "Tap any word to look up or save",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = SecondaryText,
                             )
@@ -676,9 +735,7 @@ private fun PortraitPlayerContent(
                                 shape = RoundedCornerShape(8.dp),
                                 color = if (isSentenceSelected) DarkBlue else SoftBlueSurface,
                                 border = if (isSentenceSelected) null else BorderStroke(1.dp, BorderSubtle),
-                                modifier = Modifier
-                                    .minimumInteractiveComponentSize()
-                                    .testTag("select_sentence_btn"),
+                                modifier = Modifier.minimumInteractiveComponentSize().testTag("select_sentence_btn"),
                             ) {
                                 Text(
                                     text = if (isSentenceSelected) "Sentence Selected" else "Select Sentence",
@@ -689,14 +746,14 @@ private fun PortraitPlayerContent(
                             }
                         }
 
-                        if (state.settings.showEnglishSubtitles) {
+                        if (state.settings.showEnglishSubtitles && activeCue.englishText.isNotBlank()) {
                             FlowRow(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 verticalArrangement = Arrangement.spacedBy(6.dp),
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 activeCue.words.forEach { rawWord ->
-                                    val clean = rawWord.trim { it in ".,!?;:\"'()" }.lowercase()
+                                    val clean = SentenceTokenizer.normalizeToken(rawWord)
                                     val isWordActive = (state.playerUiState == PlayerUiState.WORD_SELECTED) &&
                                         state.selectedWordEntry?.key == clean
                                     Surface(
@@ -707,13 +764,8 @@ private fun PortraitPlayerContent(
                                             isSentenceSelected -> CardBackground
                                             else -> SoftBlueSurface
                                         },
-                                        border = BorderStroke(
-                                            1.dp,
-                                            if (isWordActive) DarkBlue else BorderSubtle,
-                                        ),
-                                        modifier = Modifier
-                                            .minimumInteractiveComponentSize()
-                                            .testTag("subtitle_word_$clean"),
+                                        border = BorderStroke(1.dp, if (isWordActive) DarkBlue else BorderSubtle),
+                                        modifier = Modifier.minimumInteractiveComponentSize().testTag("subtitle_word_$clean"),
                                     ) {
                                         Text(
                                             text = rawWord,
@@ -727,10 +779,11 @@ private fun PortraitPlayerContent(
                             }
                         }
 
-                        if (state.settings.showPersianTranslation) {
+                        if (state.settings.showPersianTranslation && activeCue.persianText.isNotBlank()) {
                             HorizontalDivider(color = if (isSentenceSelected) Primary90 else BorderSubtle)
-                            PersianText(
+                            LocalizedText(
                                 text = activeCue.persianText,
+                                languageCode = state.settings.translationLanguageCode,
                                 style = PersianBodyStyle.copy(fontSize = persianFontSize),
                                 color = PrimaryText,
                             )
@@ -749,11 +802,7 @@ private fun PortraitPlayerContent(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         modifier = Modifier.padding(14.dp),
                     ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Subtitles,
-                            contentDescription = null,
-                            tint = SecondaryText,
-                        )
+                        Icon(Icons.Outlined.Subtitles, contentDescription = null, tint = SecondaryText)
                         Text(
                             text = "Subtitles are hidden. Tap CC above to show them again.",
                             style = MaterialTheme.typography.bodyMedium,
@@ -768,10 +817,13 @@ private fun PortraitPlayerContent(
                 state.selectedWordEntry?.let { entry ->
                     WordDetailPanel(
                         entry = entry,
-                        isSaved = state.savedWordKeys.contains(entry.key),
+                        isSaved = entry.existingVocabId != null,
                         showSavedBanner = state.playerWordSavedBanner,
                         isPronouncing = state.isPronouncingWord,
-                        onSaveClick = onToggleSaveWord,
+                        translationLanguageCode = state.settings.translationLanguageCode,
+                        translationLanguageName = state.settings.translationLanguageDisplay,
+                        onSaveClick = onQuickSaveWord,
+                        onEditClick = onEditWord,
                         onPronounceClick = onPronounceWord,
                         onCloseClick = onCloseDetailPanel,
                     )
@@ -779,62 +831,69 @@ private fun PortraitPlayerContent(
             }
 
             // State 3: Sentence Detail Panel
-            AnimatedVisibility(visible = state.playerUiState == PlayerUiState.SENTENCE_SELECTED) {
-                SentenceDetailPanel(
-                    cue = activeCue,
-                    isSaved = state.savedSentenceIds.contains(activeCue.id),
-                    showSavedBanner = state.playerSentenceSavedBanner,
-                    isPronouncing = state.isPronouncingSentence,
-                    onSaveClick = onToggleSaveSentence,
-                    onPronounceClick = onPronounceSentence,
-                    onCloseClick = onCloseDetailPanel,
-                )
+            AnimatedVisibility(visible = state.playerUiState == PlayerUiState.SENTENCE_SELECTED && activeCue != null) {
+                activeCue?.let { cue ->
+                    val isSaved = state.vocabItems.any { it.term.equals(cue.englishText.trim(), ignoreCase = true) }
+                    SentenceDetailPanel(
+                        cue = cue,
+                        isSaved = isSaved,
+                        showSavedBanner = state.playerSentenceSavedBanner,
+                        isPronouncing = state.isPronouncingSentence,
+                        translationLanguageCode = state.settings.translationLanguageCode,
+                        onSaveClick = onQuickSaveSentence,
+                        onEditClick = onEditSentence,
+                        onPronounceClick = onPronounceSentence,
+                        onCloseClick = onCloseDetailPanel,
+                    )
+                }
             }
 
-            // Subtitle Timeline
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = "Subtitle Timeline",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = PrimaryText,
-                )
-                MockSubtitles.cues.forEachIndexed { idx, cue ->
-                    val isActive = idx == state.activeCueIndex
-                    Surface(
-                        onClick = { onSelectCue(idx) },
-                        shape = RoundedCornerShape(12.dp),
-                        color = if (isActive) SoftBlueTint else CardBackground,
-                        border = BorderStroke(1.dp, if (isActive) PrimaryBlue else BorderSubtle),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("timeline_cue_$idx"),
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.Top,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            modifier = Modifier.padding(12.dp),
+            // Subtitle Timeline (external/OCR cues)
+            if (state.cues.isNotEmpty()) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = "Subtitle Timeline (${state.cues.size})",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = PrimaryText,
+                    )
+                    state.cues.take(80).forEachIndexed { idx, cue ->
+                        val isActive = idx == state.activeCueIndex
+                        Surface(
+                            onClick = { onSelectCue(idx) },
+                            shape = RoundedCornerShape(12.dp),
+                            color = if (isActive) SoftBlueTint else CardBackground,
+                            border = BorderStroke(1.dp, if (isActive) PrimaryBlue else BorderSubtle),
+                            modifier = Modifier.fillMaxWidth().testTag("timeline_cue_$idx"),
                         ) {
-                            LingoBadgeTag(
-                                text = cue.timestamp,
-                                containerColor = if (isActive) DarkBlue else SoftBlueSurface,
-                                contentColor = if (isActive) Color.White else SecondaryText,
-                            )
-                            Column(
-                                verticalArrangement = Arrangement.spacedBy(4.dp),
-                                modifier = Modifier.weight(1f),
+                            Row(
+                                verticalAlignment = Alignment.Top,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                modifier = Modifier.padding(12.dp),
                             ) {
-                                Text(
-                                    text = cue.englishText,
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium,
-                                    ),
-                                    color = PrimaryText,
+                                WordoraBadgeTag(
+                                    text = cue.timestamp,
+                                    containerColor = if (isActive) DarkBlue else SoftBlueSurface,
+                                    contentColor = if (isActive) Color.White else SecondaryText,
                                 )
-                                PersianText(
-                                    text = cue.persianText,
-                                    style = PersianLabelStyle,
-                                    color = SecondaryText,
-                                )
+                                Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.weight(1f)) {
+                                    if (cue.englishText.isNotBlank()) {
+                                        Text(
+                                            text = cue.englishText,
+                                            style = MaterialTheme.typography.bodyMedium.copy(
+                                                fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium,
+                                            ),
+                                            color = PrimaryText,
+                                        )
+                                    }
+                                    if (cue.persianText.isNotBlank()) {
+                                        LocalizedText(
+                                            text = cue.persianText,
+                                            languageCode = state.settings.translationLanguageCode,
+                                            style = PersianLabelStyle,
+                                            color = SecondaryText,
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
@@ -847,7 +906,10 @@ private fun PortraitPlayerContent(
 
 @Composable
 private fun PortraitFullscreenContent(
-    state: LingoClipUiState,
+    state: WordoraUiState,
+    videoTitle: String,
+    videoDurationLabel: String,
+    videoSurface: @Composable () -> Unit,
     onExitFullscreen: () -> Unit,
     onSwitchToLandscape: () -> Unit,
     onOpenSubtitleSheet: () -> Unit,
@@ -862,7 +924,7 @@ private fun PortraitFullscreenContent(
     onSetPlayerState: (PlayerUiState) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val video = state.activeVideo
+    val currentTimeLabel = VideoMetadataHelper.formatDuration(state.currentPositionMs)
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -873,18 +935,14 @@ private fun PortraitFullscreenContent(
                 onClick = onToggleControls,
             ),
     ) {
-        VideoThumbnailImage(
-            drawableRes = video.thumbnailRes,
-            contentDescription = video.title,
-            modifier = Modifier.fillMaxSize(),
-        )
+        videoSurface()
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            PlayerScrim.copy(alpha = if (state.controlsVisibleInFullscreen) 0.65f else 0.15f),
+                            PlayerScrim.copy(alpha = if (state.controlsVisibleInFullscreen) 0.65f else 0.12f),
                             Color.Transparent,
                             PlayerScrim.copy(alpha = 0.85f),
                         ),
@@ -892,90 +950,50 @@ private fun PortraitFullscreenContent(
                 ),
         )
 
-        // Tap-revealed top controls
         AnimatedVisibility(
             visible = state.controlsVisibleInFullscreen,
             enter = fadeIn(),
             exit = fadeOut(),
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth(),
+            modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth(),
         ) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 16.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 16.dp),
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        IconButton(
-                            onClick = onExitFullscreen,
-                            modifier = Modifier.testTag("portrait_fs_exit_btn"),
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Exit fullscreen",
-                                tint = OnDarkSurface,
-                            )
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                        IconButton(onClick = onExitFullscreen, modifier = Modifier.testTag("portrait_fs_exit_btn")) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Exit fullscreen", tint = OnDarkSurface)
                         }
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = video.title,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = OnDarkSurface,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                text = "Portrait Fullscreen • Tap video to hide controls",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = OnDarkSurface.copy(alpha = 0.8f),
-                                maxLines = 1,
-                            )
+                            Text(videoTitle, style = MaterialTheme.typography.titleMedium, color = OnDarkSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text("Portrait Fullscreen • Tap video to toggle controls", style = MaterialTheme.typography.labelSmall, color = OnDarkSurface.copy(alpha = 0.8f), maxLines = 1)
                         }
                     }
                     IconButton(onClick = onOpenSubtitleSheet) {
-                        Icon(
-                            imageVector = Icons.Filled.Tune,
-                            contentDescription = "Subtitle settings",
-                            tint = OnDarkSurface,
-                        )
+                        Icon(Icons.Filled.Tune, contentDescription = "Subtitle settings", tint = OnDarkSurface)
                     }
                 }
-                PlayerStateSwitcherRow(
-                    currentState = state.playerUiState,
-                    onSelectState = onSetPlayerState,
-                    darkSurface = true,
-                )
+                PlayerStateSwitcherRow(currentState = state.playerUiState, onSelectState = onSetPlayerState, darkSurface = true)
             }
         }
 
-        // Tap-revealed center controls
         AnimatedVisibility(
             visible = state.controlsVisibleInFullscreen,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier.align(Alignment.Center),
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(24.dp),
-            ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                 Surface(
                     onClick = { onSeekBySeconds(-10) },
                     shape = CircleShape,
                     color = PlayerScrim.copy(alpha = 0.65f),
-                    modifier = Modifier
-                        .minimumInteractiveComponentSize()
-                        .size(48.dp),
+                    modifier = Modifier.minimumInteractiveComponentSize().size(48.dp),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(Icons.Filled.Replay10, contentDescription = "Rewind 10 seconds", tint = OnDarkSurface)
@@ -985,9 +1003,7 @@ private fun PortraitFullscreenContent(
                     onClick = onTogglePlayPause,
                     shape = CircleShape,
                     color = DarkBlue,
-                    modifier = Modifier
-                        .size(64.dp)
-                        .testTag("portrait_fs_play_btn"),
+                    modifier = Modifier.size(64.dp).testTag("portrait_fs_play_btn"),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
@@ -1002,9 +1018,7 @@ private fun PortraitFullscreenContent(
                     onClick = { onSeekBySeconds(10) },
                     shape = CircleShape,
                     color = PlayerScrim.copy(alpha = 0.65f),
-                    modifier = Modifier
-                        .minimumInteractiveComponentSize()
-                        .size(48.dp),
+                    modifier = Modifier.minimumInteractiveComponentSize().size(48.dp),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(Icons.Filled.Forward10, contentDescription = "Forward 10 seconds", tint = OnDarkSurface)
@@ -1013,86 +1027,45 @@ private fun PortraitFullscreenContent(
             }
         }
 
-        // Always-visible bilingual subtitle overlay + optional bottom scrubber
         Column(
             verticalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 20.dp),
+            modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 16.dp, vertical = 20.dp),
         ) {
-            if (state.subtitlesEnabled) {
-                OverlaySubtitleBox(
-                    cue = state.activeCue,
-                    selectedWordKey = state.selectedWordEntry?.key,
-                    showEnglish = state.settings.showEnglishSubtitles,
-                    showPersian = state.settings.showPersianTranslation,
-                    textSize = state.settings.subtitleTextSize,
-                    backdropStyle = state.settings.subtitleBackdropStyle,
-                    onSelectWord = onSelectWord,
-                )
+            state.activeCue?.let { cue ->
+                if (state.subtitlesEnabled) {
+                    OverlaySubtitleBox(
+                        cue = cue,
+                        selectedWordKey = state.selectedWordEntry?.key,
+                        showEnglish = state.settings.showEnglishSubtitles,
+                        showPersian = state.settings.showPersianTranslation,
+                        translationLanguageCode = state.settings.translationLanguageCode,
+                        textSize = state.settings.subtitleTextSize,
+                        backdropStyle = state.settings.subtitleBackdropStyle,
+                        onSelectWord = onSelectWord,
+                    )
+                }
             }
-
-            AnimatedVisibility(
-                visible = state.controlsVisibleInFullscreen,
-                enter = fadeIn(),
-                exit = fadeOut(),
-            ) {
+            AnimatedVisibility(visible = state.controlsVisibleInFullscreen, enter = fadeIn(), exit = fadeOut()) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Text(
-                            text = formatMockTime(state.playerProgressPercent),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = OnDarkSurface,
-                        )
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(currentTimeLabel, style = MaterialTheme.typography.labelSmall, color = OnDarkSurface)
                         Slider(
                             value = state.playerProgressPercent.toFloat(),
                             onValueChange = { onSeekToPercent(it.toInt()) },
                             valueRange = 0f..100f,
-                            colors = SliderDefaults.colors(
-                                thumbColor = OnDarkSurface,
-                                activeTrackColor = PrimaryBlue,
-                                inactiveTrackColor = OnDarkSurface.copy(alpha = 0.35f),
-                            ),
+                            colors = SliderDefaults.colors(thumbColor = OnDarkSurface, activeTrackColor = PrimaryBlue, inactiveTrackColor = OnDarkSurface.copy(alpha = 0.35f)),
                             modifier = Modifier.weight(1f),
                         )
-                        Text(
-                            text = video.durationLabel,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = OnDarkSurface.copy(alpha = 0.85f),
-                        )
+                        Text(videoDurationLabel, style = MaterialTheme.typography.labelSmall, color = OnDarkSurface.copy(alpha = 0.85f))
                     }
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            OverlayPillButton(
-                                label = "Select Sentence",
-                                onClick = onSelectCurrentSentence,
-                            )
-                            OverlayPillButton(
-                                label = state.playbackSpeed,
-                                onClick = onCycleSpeed,
-                            )
-                            OverlayPillButton(
-                                label = if (state.subtitlesEnabled) "CC On" else "CC Off",
-                                onClick = onToggleSubtitles,
-                            )
+                            OverlayPillButton(label = "Select Sentence", onClick = onSelectCurrentSentence)
+                            OverlayPillButton(label = state.playbackSpeed, onClick = onCycleSpeed)
+                            OverlayPillButton(label = if (state.subtitlesEnabled) "CC On" else "CC Off", onClick = onToggleSubtitles)
                         }
-                        IconButton(
-                            onClick = onSwitchToLandscape,
-                            modifier = Modifier.testTag("portrait_fs_to_landscape_btn"),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.Fullscreen,
-                                contentDescription = "Switch to landscape",
-                                tint = OnDarkSurface,
-                            )
+                        IconButton(onClick = onSwitchToLandscape, modifier = Modifier.testTag("portrait_fs_to_landscape_btn")) {
+                            Icon(Icons.Filled.Fullscreen, contentDescription = "Switch to landscape", tint = OnDarkSurface)
                         }
                     }
                 }
@@ -1103,24 +1076,26 @@ private fun PortraitFullscreenContent(
 
 @Composable
 private fun LandscapeWordPanelContent(
-    state: LingoClipUiState,
+    state: WordoraUiState,
+    videoTitle: String,
+    videoDurationLabel: String,
+    videoSurface: @Composable () -> Unit,
     onExitToNormal: () -> Unit,
     onSwitchToClean: () -> Unit,
     onTogglePlayPause: () -> Unit,
     onSeekToPercent: (Int) -> Unit,
     onSelectWord: (String) -> Unit,
     onClosePanel: () -> Unit,
-    onToggleSaveWord: () -> Unit,
+    onQuickSaveWord: () -> Unit,
+    onEditWord: () -> Unit,
     onPronounceWord: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val video = state.activeVideo
-    val entry = state.selectedWordEntry ?: MockSubtitles.lookupWord("overwhelmed")
+    val currentTimeLabel = VideoMetadataHelper.formatDuration(state.currentPositionMs)
+    val entry = state.selectedWordEntry
 
     Row(
-        modifier = modifier
-            .fillMaxSize()
-            .background(PlayerScrim),
+        modifier = modifier.fillMaxSize().background(PlayerScrim),
     ) {
         // Left video stage (~64%)
         Box(
@@ -1133,109 +1108,59 @@ private fun LandscapeWordPanelContent(
                     onClick = onTogglePlayPause,
                 ),
         ) {
-            VideoThumbnailImage(
-                drawableRes = video.thumbnailRes,
-                contentDescription = video.title,
-                modifier = Modifier.fillMaxSize(),
-            )
+            videoSurface()
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
                         Brush.verticalGradient(
-                            colors = listOf(
-                                PlayerScrim.copy(alpha = 0.55f),
-                                Color.Transparent,
-                                PlayerScrim.copy(alpha = 0.88f),
-                            ),
+                            colors = listOf(PlayerScrim.copy(alpha = 0.55f), Color.Transparent, PlayerScrim.copy(alpha = 0.85f)),
                         ),
                     ),
             )
 
-            // Discreet top bar for switching back to clean landscape or portrait
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    IconButton(
-                        onClick = onExitToNormal,
-                        modifier = Modifier.testTag("landscape_panel_exit_btn"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.FullscreenExit,
-                            contentDescription = "Exit landscape",
-                            tint = OnDarkSurface,
-                        )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    IconButton(onClick = onExitToNormal, modifier = Modifier.testTag("landscape_panel_exit_btn")) {
+                        Icon(Icons.Filled.FullscreenExit, contentDescription = "Exit landscape", tint = OnDarkSurface)
                     }
-                    Text(
-                        text = video.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = OnDarkSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    Text(videoTitle, style = MaterialTheme.typography.titleMedium, color = OnDarkSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                OverlayPillButton(
-                    label = "Clean View",
-                    onClick = onSwitchToClean,
-                    testTag = "landscape_to_clean_btn",
-                )
+                OverlayPillButton(label = "Clean View", onClick = onSwitchToClean, testTag = "landscape_to_clean_btn")
             }
 
-            // Bottom interactive bilingual subtitle + slim progress
             Column(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
             ) {
-                if (state.subtitlesEnabled) {
-                    OverlaySubtitleBox(
-                        cue = state.activeCue,
-                        selectedWordKey = entry.key,
-                        showEnglish = state.settings.showEnglishSubtitles,
-                        showPersian = state.settings.showPersianTranslation,
-                        textSize = state.settings.subtitleTextSize,
-                        backdropStyle = state.settings.subtitleBackdropStyle,
-                        onSelectWord = onSelectWord,
-                    )
+                state.activeCue?.let { cue ->
+                    if (state.subtitlesEnabled) {
+                        OverlaySubtitleBox(
+                            cue = cue,
+                            selectedWordKey = entry?.key,
+                            showEnglish = state.settings.showEnglishSubtitles,
+                            showPersian = state.settings.showPersianTranslation,
+                            translationLanguageCode = state.settings.translationLanguageCode,
+                            textSize = state.settings.subtitleTextSize,
+                            backdropStyle = state.settings.subtitleBackdropStyle,
+                            onSelectWord = onSelectWord,
+                        )
+                    }
                 }
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = formatMockTime(state.playerProgressPercent),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = OnDarkSurface,
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(currentTimeLabel, style = MaterialTheme.typography.labelSmall, color = OnDarkSurface)
                     Slider(
                         value = state.playerProgressPercent.toFloat(),
                         onValueChange = { onSeekToPercent(it.toInt()) },
                         valueRange = 0f..100f,
-                        colors = SliderDefaults.colors(
-                            thumbColor = OnDarkSurface,
-                            activeTrackColor = PrimaryBlue,
-                            inactiveTrackColor = OnDarkSurface.copy(alpha = 0.35f),
-                        ),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(20.dp),
+                        colors = SliderDefaults.colors(thumbColor = OnDarkSurface, activeTrackColor = PrimaryBlue, inactiveTrackColor = OnDarkSurface.copy(alpha = 0.35f)),
+                        modifier = Modifier.weight(1f).height(20.dp),
                     )
-                    Text(
-                        text = video.durationLabel,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = OnDarkSurface.copy(alpha = 0.85f),
-                    )
+                    Text(videoDurationLabel, style = MaterialTheme.typography.labelSmall, color = OnDarkSurface.copy(alpha = 0.85f))
                 }
             }
         }
@@ -1249,21 +1174,33 @@ private fun LandscapeWordPanelContent(
                 .background(PlayerScrim.copy(alpha = 0.94f))
                 .padding(12.dp),
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState()),
-            ) {
-                WordDetailPanel(
-                    entry = entry,
-                    isSaved = state.savedWordKeys.contains(entry.key),
-                    showSavedBanner = state.playerWordSavedBanner,
-                    isPronouncing = state.isPronouncingWord,
-                    onSaveClick = onToggleSaveWord,
-                    onPronounceClick = onPronounceWord,
-                    onCloseClick = onClosePanel,
-                    compactStackedActions = true,
-                )
+            Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+                if (entry != null) {
+                    WordDetailPanel(
+                        entry = entry,
+                        isSaved = entry.existingVocabId != null,
+                        showSavedBanner = state.playerWordSavedBanner,
+                        isPronouncing = state.isPronouncingWord,
+                        translationLanguageCode = state.settings.translationLanguageCode,
+                        translationLanguageName = state.settings.translationLanguageDisplay,
+                        onSaveClick = onQuickSaveWord,
+                        onEditClick = onEditWord,
+                        onPronounceClick = onPronounceWord,
+                        onCloseClick = onClosePanel,
+                        compactStackedActions = true,
+                    )
+                } else {
+                    Surface(shape = RoundedCornerShape(16.dp), color = CardBackground, modifier = Modifier.fillMaxWidth()) {
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.padding(16.dp),
+                        ) {
+                            Text("Word Panel", style = MaterialTheme.typography.titleMedium, color = PrimaryText)
+                            Text("Tap any word in the subtitle to inspect, edit, or save it here.", style = MaterialTheme.typography.bodyMedium, color = SecondaryText)
+                            WordoraTonalButton(text = "Clean View", onClick = onSwitchToClean, modifier = Modifier.fillMaxWidth())
+                        }
+                    }
+                }
             }
         }
     }
@@ -1271,7 +1208,10 @@ private fun LandscapeWordPanelContent(
 
 @Composable
 private fun LandscapeCleanFullscreenContent(
-    state: LingoClipUiState,
+    state: WordoraUiState,
+    videoTitle: String,
+    videoDurationLabel: String,
+    videoSurface: @Composable () -> Unit,
     onExitToNormal: () -> Unit,
     onSwitchToPanel: () -> Unit,
     onToggleControls: () -> Unit,
@@ -1284,7 +1224,7 @@ private fun LandscapeCleanFullscreenContent(
     onSetPlayerState: (PlayerUiState) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val video = state.activeVideo
+    val currentTimeLabel = VideoMetadataHelper.formatDuration(state.currentPositionMs)
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -1295,103 +1235,60 @@ private fun LandscapeCleanFullscreenContent(
                 onClick = onToggleControls,
             ),
     ) {
-        VideoThumbnailImage(
-            drawableRes = video.thumbnailRes,
-            contentDescription = video.title,
-            modifier = Modifier.fillMaxSize(),
-        )
+        videoSurface()
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(
-                            PlayerScrim.copy(alpha = if (state.controlsVisibleInFullscreen) 0.6f else 0.08f),
-                            Color.Transparent,
-                            PlayerScrim.copy(alpha = 0.84f),
-                        ),
+                        colors = listOf(PlayerScrim.copy(alpha = if (state.controlsVisibleInFullscreen) 0.6f else 0.08f), Color.Transparent, PlayerScrim.copy(alpha = 0.84f)),
                     ),
                 ),
         )
 
-        // Tap-revealed top controls
         AnimatedVisibility(
             visible = state.controlsVisibleInFullscreen,
             enter = fadeIn(),
             exit = fadeOut(),
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth(),
+            modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth(),
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.weight(1f),
-                ) {
-                    IconButton(
-                        onClick = onExitToNormal,
-                        modifier = Modifier.testTag("landscape_clean_exit_btn"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Exit fullscreen",
-                            tint = OnDarkSurface,
-                        )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f)) {
+                    IconButton(onClick = onExitToNormal, modifier = Modifier.testTag("landscape_clean_exit_btn")) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Exit fullscreen", tint = OnDarkSurface)
                     }
-                    Text(
-                        text = "${video.title} • Tap word for panel",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = OnDarkSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    Text("$videoTitle • Tap word for panel", style = MaterialTheme.typography.titleMedium, color = OnDarkSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OverlayPillButton(
-                        label = "Word Panel",
-                        onClick = onSwitchToPanel,
-                        testTag = "landscape_clean_panel_btn",
-                    )
-                    OverlayPillButton(
-                        label = "Portrait FS",
-                        onClick = { onSetPlayerState(PlayerUiState.PORTRAIT_FULLSCREEN) },
-                    )
+                    OverlayPillButton(label = "Word Panel", onClick = onSwitchToPanel, testTag = "landscape_clean_panel_btn")
+                    OverlayPillButton(label = "Portrait FS", onClick = { onSetPlayerState(PlayerUiState.PORTRAIT_FULLSCREEN) })
                 }
             }
         }
 
-        // Bottom always-visible subtitles + tap-revealed horizontal control bar
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp, vertical = 14.dp),
+            modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 24.dp, vertical = 14.dp),
         ) {
-            if (state.subtitlesEnabled) {
-                OverlaySubtitleBox(
-                    cue = state.activeCue,
-                    selectedWordKey = state.selectedWordEntry?.key,
-                    showEnglish = state.settings.showEnglishSubtitles,
-                    showPersian = state.settings.showPersianTranslation,
-                    textSize = state.settings.subtitleTextSize,
-                    backdropStyle = state.settings.subtitleBackdropStyle,
-                    onSelectWord = onSelectWord,
-                )
+            state.activeCue?.let { cue ->
+                if (state.subtitlesEnabled) {
+                    OverlaySubtitleBox(
+                        cue = cue,
+                        selectedWordKey = state.selectedWordEntry?.key,
+                        showEnglish = state.settings.showEnglishSubtitles,
+                        showPersian = state.settings.showPersianTranslation,
+                        translationLanguageCode = state.settings.translationLanguageCode,
+                        textSize = state.settings.subtitleTextSize,
+                        backdropStyle = state.settings.subtitleBackdropStyle,
+                        onSelectWord = onSelectWord,
+                    )
+                }
             }
-
-            AnimatedVisibility(
-                visible = state.controlsVisibleInFullscreen,
-                enter = fadeIn(),
-                exit = fadeOut(),
-            ) {
+            AnimatedVisibility(visible = state.controlsVisibleInFullscreen, enter = fadeIn(), exit = fadeOut()) {
                 Surface(
                     shape = RoundedCornerShape(14.dp),
                     color = PlayerScrim.copy(alpha = 0.78f),
@@ -1407,44 +1304,22 @@ private fun LandscapeCleanFullscreenContent(
                             Icon(Icons.Filled.Replay10, contentDescription = "Rewind 10s", tint = OnDarkSurface)
                         }
                         IconButton(onClick = onTogglePlayPause) {
-                            Icon(
-                                imageVector = if (state.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                                contentDescription = if (state.isPlaying) "Pause" else "Play",
-                                tint = OnDarkSurface,
-                            )
+                            Icon(if (state.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow, contentDescription = if (state.isPlaying) "Pause" else "Play", tint = OnDarkSurface)
                         }
                         IconButton(onClick = { onSeekBySeconds(10) }) {
                             Icon(Icons.Filled.Forward10, contentDescription = "Forward 10s", tint = OnDarkSurface)
                         }
-                        Text(
-                            text = formatMockTime(state.playerProgressPercent),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = OnDarkSurface,
-                        )
+                        Text(currentTimeLabel, style = MaterialTheme.typography.labelSmall, color = OnDarkSurface)
                         Slider(
                             value = state.playerProgressPercent.toFloat(),
                             onValueChange = { onSeekToPercent(it.toInt()) },
                             valueRange = 0f..100f,
-                            colors = SliderDefaults.colors(
-                                thumbColor = OnDarkSurface,
-                                activeTrackColor = PrimaryBlue,
-                                inactiveTrackColor = OnDarkSurface.copy(alpha = 0.35f),
-                            ),
+                            colors = SliderDefaults.colors(thumbColor = OnDarkSurface, activeTrackColor = PrimaryBlue, inactiveTrackColor = OnDarkSurface.copy(alpha = 0.35f)),
                             modifier = Modifier.weight(1f),
                         )
-                        Text(
-                            text = video.durationLabel,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = OnDarkSurface.copy(alpha = 0.85f),
-                        )
-                        OverlayPillButton(
-                            label = "Sentence",
-                            onClick = onSelectCurrentSentence,
-                        )
-                        OverlayPillButton(
-                            label = state.playbackSpeed,
-                            onClick = onCycleSpeed,
-                        )
+                        Text(videoDurationLabel, style = MaterialTheme.typography.labelSmall, color = OnDarkSurface.copy(alpha = 0.85f))
+                        OverlayPillButton(label = "Sentence", onClick = onSelectCurrentSentence)
+                        OverlayPillButton(label = state.playbackSpeed, onClick = onCycleSpeed)
                         IconButton(onClick = onExitToNormal) {
                             Icon(Icons.Filled.FullscreenExit, contentDescription = "Exit fullscreen", tint = OnDarkSurface)
                         }
@@ -1462,6 +1337,7 @@ private fun OverlaySubtitleBox(
     selectedWordKey: String?,
     showEnglish: Boolean,
     showPersian: Boolean,
+    translationLanguageCode: String,
     textSize: SubtitleTextSize,
     backdropStyle: SubtitleBackdropStyle,
     onSelectWord: (String) -> Unit,
@@ -1486,14 +1362,14 @@ private fun OverlaySubtitleBox(
             verticalArrangement = Arrangement.spacedBy(6.dp),
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
         ) {
-            if (showEnglish) {
+            if (showEnglish && cue.englishText.isNotBlank()) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     cue.words.forEach { rawWord ->
-                        val clean = rawWord.trim { it in ".,!?;:\"'()" }.lowercase()
+                        val clean = SentenceTokenizer.normalizeToken(rawWord)
                         val active = clean == selectedWordKey
                         Surface(
                             onClick = { onSelectWord(rawWord) },
@@ -1512,9 +1388,10 @@ private fun OverlaySubtitleBox(
                     }
                 }
             }
-            if (showPersian) {
-                PersianText(
+            if (showPersian && cue.persianText.isNotBlank()) {
+                LocalizedText(
                     text = cue.persianText,
+                    languageCode = translationLanguageCode,
                     style = PersianBodyStyle.copy(fontSize = subtitlePersianSize(textSize)),
                     color = OnDarkSurface.copy(alpha = 0.94f),
                     textAlign = TextAlign.Center,
@@ -1532,9 +1409,7 @@ private fun PlayerStateSwitcherRow(
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState()),
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
     ) {
         PlayerUiState.entries.forEach { playerState ->
             val selected = currentState == playerState
@@ -1569,19 +1444,9 @@ private fun PlayerStateSwitcherRow(
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                 ) {
                     if (selected) {
-                        Icon(
-                            imageVector = Icons.Filled.CheckCircle,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(13.dp),
-                        )
+                        Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = Color.White, modifier = Modifier.size(13.dp))
                     }
-                    Text(
-                        text = playerState.shortLabel,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = fgColor,
-                        maxLines = 1,
-                    )
+                    Text(text = playerState.shortLabel, style = MaterialTheme.typography.labelSmall, color = fgColor, maxLines = 1)
                 }
             }
         }
@@ -1599,16 +1464,9 @@ private fun OverlayPillButton(
         shape = RoundedCornerShape(8.dp),
         color = PlayerScrim.copy(alpha = 0.72f),
         border = BorderStroke(1.dp, OnDarkSurface.copy(alpha = 0.28f)),
-        modifier = Modifier
-            .minimumInteractiveComponentSize()
-            .testTag(testTag),
+        modifier = Modifier.minimumInteractiveComponentSize().testTag(testTag),
     ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = OnDarkSurface,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-        )
+        Text(text = label, style = MaterialTheme.typography.labelSmall, color = OnDarkSurface, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
     }
 }
 
@@ -1622,13 +1480,6 @@ private fun subtitlePersianSize(size: SubtitleTextSize): TextUnit = when (size) 
     SubtitleTextSize.SMALL -> 13.sp
     SubtitleTextSize.MEDIUM -> 15.sp
     SubtitleTextSize.LARGE -> 17.sp
-}
-
-private fun formatMockTime(progressPercent: Int): String {
-    val totalSeconds = (progressPercent.coerceIn(0, 100) * 1450) / 100
-    val minutes = totalSeconds / 60
-    val seconds = totalSeconds % 60
-    return "%02d:%02d".format(minutes, seconds)
 }
 
 private tailrec fun Context.findActivity(): Activity? = when (this) {

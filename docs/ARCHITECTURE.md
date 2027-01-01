@@ -1,4 +1,4 @@
-# LingoClip — Architecture Blueprint (Stage 1)
+# Wordora — Architecture Blueprint (Stage 1)
 
 **Status:** Proposal for Review & Approval  
 **Architecture Style:** Clean Architecture + MVVM + Repository Pattern + Use Case Pattern + Unidirectional Data Flow (UDF)
@@ -23,19 +23,19 @@
 
 ## 2. Proposed Project Structure
 
-Adapted from the requested structure and aligned to LingoClip's needs:
+Adapted from the requested structure and aligned to Wordora's needs:
 
 ```text
-com.lingoclip                         (production namespace target; see Section 6 note)
+com.wordora                         (production namespace target; see Section 6 note)
 │
-├── LingoClipApplication.kt           # @HiltAndroidApp entry point
+├── WordoraApplication.kt           # @HiltAndroidApp entry point
 ├── MainActivity.kt                   # Single Activity, edge-to-edge, NavHost host
 │
 ├── core
 │   ├── common                        # AppResult, AppError, DispatcherProvider, LanguageCode, extensions
 │   ├── designsystem                  # Color, Type (script-aware), Shape, Theme, shared UI kit
-│   ├── navigation                    # @Serializable Routes, BottomNavTab, LingoClipNavHost
-│   ├── database                      # Room LingoClipDatabase, entities, DAOs, migrations
+│   ├── navigation                    # @Serializable Routes, BottomNavTab, WordoraNavHost
+│   ├── database                      # Room WordoraDatabase, entities, DAOs, migrations
 │   ├── datastore                     # DataStore Preferences wrapper & keys
 │   ├── network                       # OkHttp/Retrofit factory (future stage), NetworkMonitor
 │   ├── security                      # SafeLogger, FileValidator, UriPermissionHelper
@@ -144,7 +144,7 @@ com.lingoclip                         (production namespace target; see Section 
 
 | Interface (in `domain/repository`) | Offline Implementation (v1) | Future Online Implementation (v2+) |
 |---|---|---|
-| `TranslationService` | `LocalTranslationCacheService` (queries Room `translations` table & bundled demo/user-added entries) | `RemoteTranslationService` calling **LingoClip backend proxy** (API keys stay on server, never in APK) |
+| `TranslationService` | `LocalTranslationCacheService` (queries Room `translations` table & bundled demo/user-added entries) | `RemoteTranslationService` calling **Wordora backend proxy** (API keys stay on server, never in APK) |
 | `PronunciationService` | `AndroidTtsPronunciationService` (on-device `TextToSpeech` fallback) | `RemoteAudioPronunciationService` with local disk cache |
 | `VideoRepository` | `LocalVideoRepository` (Room + SAF persistable URIs) | Same local store + optional metadata sync |
 | `VocabularyRepository` | `LocalVocabularyRepository` (Room, SSOT) | Adds optional `CloudSyncCoordinator` (`dirty` / `updatedAt` timestamps) |
@@ -186,7 +186,7 @@ Key user-authored tables (`videos`, `vocabulary_items`, `translations`, `review_
 
 Currently, the AI Studio template uses:
 - `namespace = "com.example"`
-- `applicationId = "com.aistudio.lingoclip.vrmkqp"`
+- `applicationId = "com.aistudio.wordora.vrmkqp"`
 
 **Conflict & Recommendation:** Do **not** rename `namespace` or `applicationId` inside the AI Studio preview environment abruptly, as doing so can break platform preview compatibility. Instead:
-- Organize new Stage 2+ packages cleanly under `com.example` OR plan a single dedicated one-time package rename (`com.example` → `com.lingoclip.app`) in Stage 2/8 when moving to the permanent Google Play Store repository. This decision is flagged in `DEVELOPMENT_ROADMAP.md` for your explicit approval.
+- Organize new Stage 2+ packages cleanly under `com.example` OR plan a single dedicated one-time package rename (`com.example` → `com.wordora.app`) in Stage 2/8 when moving to the permanent Google Play Store repository. This decision is flagged in `DEVELOPMENT_ROADMAP.md` for your explicit approval.

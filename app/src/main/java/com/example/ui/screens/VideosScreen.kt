@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -29,14 +28,16 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.DocumentScanner
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material.icons.outlined.Subtitles
-import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -63,46 +64,53 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.model.SubtitleStatus
 import com.example.model.VideoItem
 import com.example.model.ViewingProgress
-import com.example.state.LingoClipUiState
-import com.example.ui.components.LingoCircleIconButton
-import com.example.ui.components.LingoProgressBar
-import com.example.ui.components.LingoSearchField
+import com.example.state.WordoraUiState
 import com.example.ui.components.SubtitleStatusBadge
 import com.example.ui.components.VideoThumbnailImage
 import com.example.ui.components.ViewingProgressBadge
+import com.example.ui.components.WordoraBadgeTag
+import com.example.ui.components.WordoraCircleIconButton
+import com.example.ui.components.WordoraPrimaryButton
+import com.example.ui.components.WordoraProgressBar
+import com.example.ui.components.WordoraSearchField
 import com.example.ui.theme.BorderSubtle
 import com.example.ui.theme.CardBackground
 import com.example.ui.theme.DarkBlue
-import com.example.ui.theme.LingoSpacing
 import com.example.ui.theme.MainBackground
 import com.example.ui.theme.PrimaryBlue
 import com.example.ui.theme.PrimaryText
 import com.example.ui.theme.SecondaryText
-import com.example.ui.theme.SoftBlueSurface
 import com.example.ui.theme.SoftBlueTint
+import com.example.ui.theme.WarningBg
+import com.example.ui.theme.WarningText
+import com.example.ui.theme.WordoraSpacing
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun VideosScreen(
-    state: LingoClipUiState,
+    state: WordoraUiState,
     onSelectFilter: (ViewingProgress?) -> Unit,
     onSearchChange: (String) -> Unit,
     onOpenVideo: (String) -> Unit,
-    onAttachSubtitle: (String) -> Unit,
+    onImportSubtitleClick: (videoId: String) -> Unit,
+    onStartOcrClick: (videoId: String) -> Unit,
+    onRelinkVideoClick: (videoId: String) -> Unit,
     onRenameVideo: (String, String) -> Unit,
     onRemoveVideo: (String) -> Unit,
     onAddVideoClick: () -> Unit,
-    onShowNotice: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var menuVideo by remember { mutableStateOf<VideoItem?>(null) }
     var renameTarget by remember { mutableStateOf<VideoItem?>(null) }
     var renameText by remember { mutableStateOf("") }
+    var removeTarget by remember { mutableStateOf<VideoItem?>(null) }
     val searchFocusRequester = remember { FocusRequester() }
 
     val inProgressCount = state.videos.count { it.viewingProgress == ViewingProgress.IN_PROGRESS }
@@ -122,7 +130,7 @@ fun VideosScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = LingoSpacing.ScreenX, vertical = 12.dp),
+                    .padding(horizontal = WordoraSpacing.ScreenX, vertical = 12.dp),
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Row(
@@ -147,7 +155,7 @@ fun VideosScreen(
                         color = SecondaryText,
                     )
                 }
-                LingoCircleIconButton(
+                WordoraCircleIconButton(
                     icon = Icons.Outlined.Search,
                     contentDescription = "Search videos",
                     onClick = { searchFocusRequester.requestFocus() },
@@ -155,11 +163,10 @@ fun VideosScreen(
                 )
             }
 
-            // Scrollable library with generous bottom padding so FAB never obscures cards
             LazyColumn(
                 contentPadding = PaddingValues(
-                    start = LingoSpacing.ScreenX,
-                    end = LingoSpacing.ScreenX,
+                    start = WordoraSpacing.ScreenX,
+                    end = WordoraSpacing.ScreenX,
                     top = 4.dp,
                     bottom = 104.dp,
                 ),
@@ -195,7 +202,7 @@ fun VideosScreen(
                 }
 
                 item {
-                    LingoSearchField(
+                    WordoraSearchField(
                         value = state.videoSearchQuery,
                         onValueChange = onSearchChange,
                         placeholder = stringResource(R.string.videos_search_hint),
@@ -214,7 +221,7 @@ fun VideosScreen(
                         ) {
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
                                 modifier = Modifier.padding(24.dp),
                             ) {
                                 Box(
@@ -225,21 +232,35 @@ fun VideosScreen(
                                         .background(SoftBlueTint),
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Outlined.SearchOff,
+                                        imageVector = if (state.videos.isEmpty()) Icons.Filled.Movie else Icons.Outlined.SearchOff,
                                         contentDescription = null,
                                         tint = DarkBlue,
                                     )
                                 }
                                 Text(
-                                    text = stringResource(R.string.videos_empty_title),
+                                    text = if (state.videos.isEmpty()) "No videos in your library" else stringResource(R.string.videos_empty_title),
                                     style = MaterialTheme.typography.titleMedium,
                                     color = PrimaryText,
+                                    textAlign = TextAlign.Center,
                                 )
                                 Text(
-                                    text = stringResource(R.string.videos_empty_desc),
+                                    text = if (state.videos.isEmpty()) {
+                                        "Tap Add Video to pick local video files from your device using Android's system file picker."
+                                    } else {
+                                        stringResource(R.string.videos_empty_desc)
+                                    },
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = SecondaryText,
+                                    textAlign = TextAlign.Center,
                                 )
+                                if (state.videos.isEmpty()) {
+                                    WordoraPrimaryButton(
+                                        text = "Add Video",
+                                        leadingIcon = Icons.Filled.Add,
+                                        onClick = onAddVideoClick,
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
+                                }
                             }
                         }
                     }
@@ -247,10 +268,15 @@ fun VideosScreen(
                     items(filtered, key = { it.id }) { video ->
                         VideoLibraryCard(
                             video = video,
-                            onClick = { onOpenVideo(video.id) },
-                            onSubtitleNeededClick = {
-                                onShowNotice("Demo mode: SRT/VTT subtitle picker will be connected next.")
+                            onClick = {
+                                if (video.isAccessible) {
+                                    onOpenVideo(video.id)
+                                } else {
+                                    onRelinkVideoClick(video.id)
+                                }
                             },
+                            onSubtitleNeededClick = { onImportSubtitleClick(video.id) },
+                            onRelinkClick = { onRelinkVideoClick(video.id) },
                             onMenuClick = { menuVideo = video },
                         )
                     }
@@ -258,7 +284,6 @@ fun VideosScreen(
             }
         }
 
-        // Floating Action Button positioned cleanly above bottom navigation
         ExtendedFloatingActionButton(
             onClick = onAddVideoClick,
             containerColor = DarkBlue,
@@ -273,12 +298,12 @@ fun VideosScreen(
             },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(end = LingoSpacing.ScreenX, bottom = 16.dp)
+                .padding(end = WordoraSpacing.ScreenX, bottom = 16.dp)
                 .testTag("add_video_fab"),
         )
     }
 
-    // Contextual Video Options Bottom Sheet
+    // Contextual Video Options Sheet
     menuVideo?.let { video ->
         ModalBottomSheet(
             onDismissRequest = { menuVideo = null },
@@ -318,13 +343,19 @@ fun VideosScreen(
                     menuVideo = null
                     onOpenVideo(video.id)
                 }
-                VideoMenuOptionRow(Icons.Outlined.Subtitles, "Select Subtitle") {
-                    menuVideo = null
-                    onAttachSubtitle(video.id)
+                if (!video.isAccessible) {
+                    VideoMenuOptionRow(Icons.Outlined.Link, "Re-link Missing Video", WarningText) {
+                        menuVideo = null
+                        onRelinkVideoClick(video.id)
+                    }
                 }
-                VideoMenuOptionRow(Icons.Outlined.SwapHoriz, "Replace Subtitle") {
+                VideoMenuOptionRow(Icons.Outlined.Subtitles, "Import SRT / VTT Subtitle") {
                     menuVideo = null
-                    onShowNotice("Demo mode: Replace subtitle picker will be connected next.")
+                    onImportSubtitleClick(video.id)
+                }
+                VideoMenuOptionRow(Icons.Outlined.DocumentScanner, "Extract Hardcoded Subtitles (OCR)") {
+                    menuVideo = null
+                    onStartOcrClick(video.id)
                 }
                 VideoMenuOptionRow(Icons.Outlined.Edit, "Rename Video") {
                     renameTarget = video
@@ -336,14 +367,13 @@ fun VideosScreen(
                     label = "Remove from Library",
                     iconTint = SecondaryText,
                 ) {
+                    removeTarget = video
                     menuVideo = null
-                    onRemoveVideo(video.id)
                 }
             }
         }
     }
 
-    // Rename dialog
     renameTarget?.let { video ->
         AlertDialog(
             onDismissRequest = { renameTarget = null },
@@ -370,6 +400,36 @@ fun VideosScreen(
             },
             dismissButton = {
                 TextButton(onClick = { renameTarget = null }) {
+                    Text("Cancel", color = SecondaryText)
+                }
+            },
+        )
+    }
+
+    removeTarget?.let { video ->
+        AlertDialog(
+            onDismissRequest = { removeTarget = null },
+            containerColor = CardBackground,
+            title = { Text("Remove from Library?", style = MaterialTheme.typography.titleLarge) },
+            text = {
+                Text(
+                    text = "This only removes \"${video.title}\" from Wordora. Your original video file on the device will NOT be deleted.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = SecondaryText,
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onRemoveVideo(video.id)
+                        removeTarget = null
+                    },
+                ) {
+                    Text("Remove", color = DarkBlue)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { removeTarget = null }) {
                     Text("Cancel", color = SecondaryText)
                 }
             },
@@ -414,13 +474,14 @@ private fun VideoLibraryCard(
     video: VideoItem,
     onClick: () -> Unit,
     onSubtitleNeededClick: () -> Unit,
+    onRelinkClick: () -> Unit,
     onMenuClick: () -> Unit,
 ) {
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
         color = CardBackground,
-        border = BorderStroke(1.dp, BorderSubtle),
+        border = BorderStroke(1.dp, if (video.isAccessible) BorderSubtle else WarningText.copy(alpha = 0.4f)),
         shadowElevation = 1.dp,
         modifier = Modifier
             .fillMaxWidth()
@@ -439,7 +500,7 @@ private fun VideoLibraryCard(
                     .background(SoftBlueTint),
             ) {
                 VideoThumbnailImage(
-                    drawableRes = video.thumbnailRes,
+                    thumbnailPath = video.thumbnailPath,
                     contentDescription = video.title,
                     modifier = Modifier.fillMaxSize(),
                 )
@@ -491,15 +552,22 @@ private fun VideoLibraryCard(
                     }
                 }
 
-                // Separate subtitle status + viewing progress badges
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
+                    if (!video.isAccessible) {
+                        WordoraBadgeTag(
+                            text = "Missing File — Re-link",
+                            containerColor = WarningBg,
+                            contentColor = WarningText,
+                            leadingIcon = Icons.Filled.Warning,
+                        )
+                    }
                     SubtitleStatusBadge(
                         status = video.subtitleStatus,
                         showIcon = true,
-                        onClick = if (video.subtitleStatus == com.example.model.SubtitleStatus.NEEDED) {
+                        onClick = if (video.subtitleStatus == SubtitleStatus.NEEDED) {
                             onSubtitleNeededClick
                         } else {
                             null
@@ -514,20 +582,26 @@ private fun VideoLibraryCard(
                     color = SecondaryText,
                 )
 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    LingoProgressBar(
-                        progressPercent = video.progressPercent,
-                        height = 6.dp,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Text(
-                        text = "${video.progressPercent}%",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = SecondaryText,
-                    )
+                if (!video.isAccessible) {
+                    TextButton(onClick = onRelinkClick) {
+                        Text("Re-link file", color = DarkBlue, style = MaterialTheme.typography.labelSmall)
+                    }
+                } else {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        WordoraProgressBar(
+                            progressPercent = video.progressPercent,
+                            height = 6.dp,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Text(
+                            text = "${video.progressPercent}%",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = SecondaryText,
+                        )
+                    }
                 }
             }
         }

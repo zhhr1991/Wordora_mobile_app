@@ -1,4 +1,4 @@
-# LingoClip — Security Requirements & Baseline (Stage 1)
+# Wordora — Security Requirements & Baseline (Stage 1)
 
 **Status:** Security Baseline & Checklist (Stage 1 — No code/manifest changes made yet)  
 **Important Note:** Having rules documented here does not make the app secure by itself. Every control below must be **implemented, verified, and re-tested** in the stage where the feature is built and before any public release.
@@ -41,7 +41,7 @@
 - [ ] **No sensitive data logging**: Do not call `Log.d`/`println` with subtitle content, vocabulary, user URIs, or future auth tokens. Wrap logging behind a `SafeLogger` that is a no-op in `release` builds.
 - [ ] **Parameterized SQL only**: Use Room `@Query` bindings (`:param`) for all queries. Never build raw SQL strings by concatenating user search input.
 - [ ] **Explicit Auto Backup & Device Transfer Rules** (fix current template TODOs in Stage 2):
-  - **Include**: `database/lingoclip.db` (videos metadata, vocabulary, review history) and `datastore/user_preferences.preferences_pb` (language & playback settings).
+  - **Include**: `database/wordora.db` (videos metadata, vocabulary, review history) and `datastore/user_preferences.preferences_pb` (language & playback settings).
   - **Exclude**: `cache/` (generated thumbnails, temp translation caches), `no_backup/` (device-specific SAF URI tokens if stored separately, future session tokens).
   - Note: Persisted SAF URIs may become invalid after restoring to a **new device**; design recovery UI ("Re-link video file") instead of crashing on `SecurityException`.
 - [ ] **Encryption evaluation**:
@@ -53,7 +53,7 @@
 ## 4. Network Security (Future Online Stage Readiness)
 
 - [ ] **HTTPS-only enforcement**: Add `app/src/main/res/xml/network_security_config.xml` setting `cleartextTrafficPermitted="false"` globally before enabling `INTERNET`.
-- [ ] **No API keys inside the APK**: Translation provider keys (or any future external API credentials) must **never** be hardcoded, stored in `strings.xml`, or bundled in `BuildConfig` for public Play Store releases. Route future requests through a **secure LingoClip backend proxy**.
+- [ ] **No API keys inside the APK**: Translation provider keys (or any future external API credentials) must **never** be hardcoded, stored in `strings.xml`, or bundled in `BuildConfig` for public Play Store releases. Route future requests through a **secure Wordora backend proxy**.
 - [ ] **Timeouts & bounded retries**: Configure OkHttp with explicit `connectTimeout(15s)`, `readTimeout(20s)`, `writeTimeout(15s)` and limited exponential backoff only for idempotent `GET`/lookup requests on transient 5xx/network errors.
 - [ ] **Safe HTTP logging**: Scope `okhttp3:logging-interceptor` strictly to `debugImplementation` and set `Level.NONE` in `release` builds; redact `Authorization` headers even in debug.
 - [ ] **Response validation**: Parse responses strictly with `kotlinx.serialization` (`ignoreUnknownKeys = true`), validate non-blank fields, cap max response payload size, and never interpret remote text as HTML/JS or code.

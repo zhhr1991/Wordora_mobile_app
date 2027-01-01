@@ -1,4 +1,4 @@
-# LingoClip — Step-by-Step Development Roadmap (Stage 1)
+# Wordora — Step-by-Step Development Roadmap (Stage 1)
 
 **Status:** Awaiting Approval before starting Stage 2  
 **Guiding Rule:** Each stage must build cleanly (`compile_applet`), pass its unit/Robolectric tests, preserve all previously approved UI layouts and behaviors, and respect fixed product decisions (100% free, no ads/IAP, no AI, offline-first).
@@ -38,9 +38,9 @@
 - Remove unused excluded SDKs (`firebase-ai`, `firebase-appcheck-*`, `google-services`, `secrets` if moving outside AI Studio preview; keep AI Studio compatibility if still previewing here).
 - Add Kotlinx Serialization (and Hilt if confirmed compatible with Kotlin `2.4.21`, else manual `AppContainer`).
 - Enable `datastore-preferences` and implement `UserPreferencesDataSource` (unifying `showPersian*` duplicate toggles into `showTranslationSubtitle`).
-- Configure `backup_rules.xml`, `data_extraction_rules.xml`, `locales_config.xml`, `Theme.LingoClip`, and `SafeLogger`.
+- Configure `backup_rules.xml`, `data_extraction_rules.xml`, `locales_config.xml`, `Theme.Wordora`, and `SafeLogger`.
 - Introduce `core/`, `domain/`, `data/`, `feature/` package layout (single module `:app`).
-- Split monolithic `LingoClipViewModel` into per-feature ViewModels and split oversized screens (>500 lines) while keeping visual output identical.
+- Split monolithic `WordoraViewModel` into per-feature ViewModels and split oversized screens (>500 lines) while keeping visual output identical.
 - Refactor `Models.kt` to language-aware domain models (`LanguageCode`, `LocalizedText`, etc.).
 - Migrate Navigation Compose to `@Serializable` type-safe routes.
 - Move remaining hardcoded UI strings and `contentDescription` literals to `res/values/strings.xml`.
@@ -48,7 +48,7 @@
 - **Exit Gate:** App compiles, looks identical to approved Stitch design, settings persist across restarts, ViewModel & Navigation unit tests pass.
 
 ### Stage 3 — Room Database & Offline Repositories
-- Implement Room `LingoClipDatabase` (schema v1 from `docs/DATABASE_DESIGN.md`) with `exportSchema = true`.
+- Implement Room `WordoraDatabase` (schema v1 from `docs/DATABASE_DESIGN.md`) with `exportSchema = true`.
 - Implement DAOs, foreign keys, unique indexes, and mappers.
 - Implement offline-first `VideoRepository`, `SubtitleRepository`, `VocabularyRepository`, `ReviewRepository`, `SettingsRepository`.
 - Add optional first-run sample seed data (toggleable / removable for clean production install).
@@ -88,7 +88,7 @@
 - **Exit Gate:** App works identically in Airplane Mode; online lookups cache locally and degrade gracefully on timeout/errors.
 
 ### Stage 8 — Security Hardening, QA & Google Play Store Release
-- Switch to final production `applicationId` (e.g., `com.lingoclip.app`) in standalone release repo before first Play upload.
+- Switch to final production `applicationId` (e.g., `com.wordora.app`) in standalone release repo before first Play upload.
 - Enable `isMinifyEnabled = true` and `isShrinkResources = true` with tuned `proguard-rules.pro`.
 - Verify zero secrets, zero debug interceptors, zero prohibited permissions in merged `release` manifest.
 - Run full regression suite, device compatibility QA (API 24 to latest), memory/ANR profiling, and generate signed release `.aab` via Play App Signing.
@@ -100,7 +100,7 @@
 
 Please confirm your preferences on these **5 decisions** before I modify any code:
 
-1. **Package & `applicationId` timing**: Should we keep `namespace = "com.example"` and `applicationId = "com.aistudio.lingoclip.vrmkqp"` while iterating inside AI Studio (and rename to `com.lingoclip.app` at release), or rename immediately?
+1. **Package & `applicationId` timing**: Should we keep `namespace = "com.example"` and `applicationId = "com.aistudio.wordora.vrmkqp"` while iterating inside AI Studio (and rename to `com.wordora.app` at release), or rename immediately?
 2. **Firebase/AI template cleanup**: Should Stage 2 remove `firebase-ai`, `firebase-appcheck-*`, `google-services`, and `secrets` from `app/build.gradle.kts` now? *(Note: `metadata.json`'s platform key must remain untouched while hosted inside AI Studio.)*
 3. **JSON & Serialization library**: Do you approve standardizing on **Kotlinx Serialization** and removing unused **Moshi** dependencies?
 4. **Dependency Injection**: Do you approve **Hilt (via KSP)** with fallback to a lightweight manual **`AppContainer`** if Hilt lags behind Kotlin `2.4.21` compatibility?

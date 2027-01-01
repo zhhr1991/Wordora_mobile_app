@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">LingoClip</string>
+    <string name="app_name">Wordora</string>
     <string name="home_greeting">Good morning!</string>
     <string name="home_subtitle">Ready to learn today?</string>
     <string name="home_continue_learning">Continue Learning</string>
@@ -15,16 +15,18 @@
     <string name="nav_words">Words</string>
     <string name="nav_review">Review</string>
     <string name="videos_title">My Videos</string>
-    <string name="videos_subtitle">Learn from your favorite videos</string>
+    <string name="videos_subtitle">Learn from your own videos offline</string>
     <string name="videos_add_fab">Add Video</string>
     <string name="videos_search_hint">Search your videos…</string>
-    <string name="videos_empty_title">No matching videos</string>
-    <string name="videos_empty_desc">Try a different title or switch filters.</string>
+    <string name="videos_empty_title">No videos yet</string>
+    <string name="videos_empty_desc">Import a local video from your device using the button below to start learning.</string>
+    <string name="videos_no_match_title">No matching videos</string>
+    <string name="videos_no_match_desc">Try a different title or switch filters.</string>
     <string name="vocab_title">My Vocabulary</string>
-    <string name="vocab_subtitle">Your personal English collection</string>
-    <string name="vocab_search_hint">Search English or Persian meaning…</string>
+    <string name="vocab_subtitle">Your personal offline collection</string>
+    <string name="vocab_search_hint">Search word or meaning…</string>
     <string name="vocab_empty_title">No saved vocabulary yet</string>
-    <string name="vocab_empty_desc">Tap any word or phrase while watching a video to save it here.</string>
+    <string name="vocab_empty_desc">Tap any word or sentence while watching a video, or add one manually.</string>
     <string name="vocab_go_to_videos">Go to Videos</string>
     <string name="review_title">Review &amp; Practice</string>
     <string name="review_subtitle">A little practice goes a long way.</string>
@@ -33,19 +35,18 @@
     <string name="review_practice_modes">Practice Modes</string>
     <string name="review_tap_to_start">Tap to start</string>
     <string name="review_empty_title">Nothing to review yet</string>
-    <string name="review_empty_desc">Save words and phrases while watching videos to practice them here.</string>
+    <string name="review_empty_desc">Save words, phrases, or sentences from your videos to practice them here.</string>
     <string name="settings_title">Settings</string>
     <string name="settings_subtitle">Make learning work for you</string>
-    <string name="settings_offline_note">New translations may require an internet connection.</string>
-    <string name="settings_clear_cache_title">Clear Translation Cache?</string>
-    <string name="settings_clear_cache_msg">Cached translations (8 MB) will be removed. Your saved vocabulary and videos will remain safe.</string>
+    <string name="settings_offline_note">Wordora works fully offline. All videos, subtitles, and vocabulary stay on your device.</string>
+    <string name="settings_clear_cache_title">Clear App Cache?</string>
+    <string name="settings_clear_cache_msg">Cached thumbnails and temporary files will be removed. Your videos, subtitles, and saved vocabulary will stay safe.</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_clear_cache">Clear Cache</string>
     <string name="action_close">Close</string>
     <string name="action_done">Done</string>
-    <string name="mock_file_import_notice">Demo mode: Local file import will be connected in the next phase.</string>
-    <string name="mock_audio_notice">Demo pronunciation playback preview.</string>
-    <string name="mock_subtitle_import_notice">Demo mode: SRT/VTT subtitle picker will be connected in the next phase.</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
     <string name="player_current_subtitle">Current Subtitle</string>
     <string name="player_tap_word">Tap any word</string>
     <string name="player_select_sentence">Select Sentence</string>
@@ -59,4 +60,6 @@
     <string name="player_subtitle_settings">Subtitle Settings</string>
     <string name="player_word_saved_banner">Word saved to your vocabulary!</string>
     <string name="player_sentence_saved_banner">Sentence saved to your vocabulary!</string>
+    <string name="about_wordora_title">Wordora</string>
+    <string name="about_wordora_desc">Learn languages naturally from your own local videos with interactive subtitles, offline OCR extraction, vocabulary review, and Persian translations. Completely free and offline-first.</string>
 </resources>

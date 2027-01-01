@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "LingoClip"
+rootProject.name = "Wordora"
 
 include(":app")

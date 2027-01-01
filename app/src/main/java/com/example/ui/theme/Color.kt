@@ -2,7 +2,7 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// LingoClip Design System Color Tokens (sourced from Google Stitch exports)
+// Wordora Design System Color Tokens (sourced from Google Stitch exports)
 val MainBackground = Color(0xFFF3F7FC)
 val CardBackground = Color(0xFFFFFFFF)
 val PrimaryBlue = Color(0xFF548CC5)

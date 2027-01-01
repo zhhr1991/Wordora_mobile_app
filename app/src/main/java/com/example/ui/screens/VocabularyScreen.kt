@@ -23,8 +23,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.Bookmarks
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Movie
@@ -59,23 +59,24 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.model.VocabCategory
 import com.example.model.VocabFilterTab
 import com.example.model.VocabItem
-import com.example.state.LingoClipUiState
-import com.example.ui.components.LingoBadgeTag
-import com.example.ui.components.LingoPrimaryButton
-import com.example.ui.components.LingoSearchField
-import com.example.ui.components.LingoTonalButton
-import com.example.ui.components.PersianText
+import com.example.state.WordoraUiState
+import com.example.ui.components.LocalizedText
+import com.example.ui.components.WordoraBadgeTag
+import com.example.ui.components.WordoraCircleIconButton
+import com.example.ui.components.WordoraPrimaryButton
+import com.example.ui.components.WordoraSearchField
+import com.example.ui.components.WordoraTonalButton
 import com.example.ui.theme.BorderSubtle
 import com.example.ui.theme.CardBackground
 import com.example.ui.theme.DarkBlue
 import com.example.ui.theme.IpaTextStyle
-import com.example.ui.theme.LingoSpacing
 import com.example.ui.theme.MainBackground
 import com.example.ui.theme.PersianLabelStyle
 import com.example.ui.theme.PersianTitleStyle
@@ -87,20 +88,23 @@ import com.example.ui.theme.SoftBlueSurface
 import com.example.ui.theme.SoftBlueTint
 import com.example.ui.theme.SuccessBg
 import com.example.ui.theme.SuccessText
+import com.example.ui.theme.WordoraSpacing
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun VocabularyScreen(
-    state: LingoClipUiState,
+    state: WordoraUiState,
     onSelectCategory: (VocabFilterTab) -> Unit,
     onSearchChange: (String) -> Unit,
     onSelectSource: (String) -> Unit,
     onToggleSort: () -> Unit,
+    onAddManualItem: () -> Unit,
+    onEditItem: (VocabItem) -> Unit,
+    onSpeakItem: (String) -> Unit,
     onToggleLearned: (String) -> Unit,
     onToggleBookmark: (String) -> Unit,
     onDeleteItem: (String) -> Unit,
     onGoToVideos: () -> Unit,
-    onShowNotice: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var detailItem by remember { mutableStateOf<VocabItem?>(null) }
@@ -108,11 +112,12 @@ fun VocabularyScreen(
     var sourceDropdownExpanded by remember { mutableStateOf(false) }
 
     val wordsCount = state.vocabItems.count { it.category == VocabCategory.WORD }
-    val phrasesCount = state.vocabItems.count { it.category == VocabCategory.PHRASE }
+    val phrasesCount = state.vocabItems.count {
+        it.category == VocabCategory.PHRASE || it.category == VocabCategory.SENTENCE
+    }
     val learnedCount = state.vocabItems.count { it.isLearned }
     val filtered = state.filteredVocab
 
-    // Keep detail modal synced if learned state toggles while open
     val currentDetail = detailItem?.let { target ->
         state.vocabItems.firstOrNull { it.id == target.id }
     }
@@ -123,13 +128,13 @@ fun VocabularyScreen(
             .background(MainBackground)
             .statusBarsPadding(),
     ) {
-        // Header
+        // Header with quick Add button
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = LingoSpacing.ScreenX, vertical = 12.dp),
+                .padding(horizontal = WordoraSpacing.ScreenX, vertical = 12.dp),
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -143,26 +148,21 @@ fun VocabularyScreen(
                     color = SecondaryText,
                 )
             }
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(CircleShape)
-                    .background(SoftBlueTint),
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.Bookmarks,
-                    contentDescription = null,
-                    tint = DarkBlue,
-                    modifier = Modifier.size(22.dp),
-                )
-            }
+            WordoraCircleIconButton(
+                icon = Icons.Filled.Add,
+                contentDescription = "Add vocabulary entry",
+                containerColor = SoftBlueTint,
+                contentColor = DarkBlue,
+                borderColor = null,
+                onClick = onAddManualItem,
+                testTag = "vocab_add_btn",
+            )
         }
 
         LazyColumn(
             contentPadding = PaddingValues(
-                start = LingoSpacing.ScreenX,
-                end = LingoSpacing.ScreenX,
+                start = WordoraSpacing.ScreenX,
+                end = WordoraSpacing.ScreenX,
                 top = 4.dp,
                 bottom = 28.dp,
             ),
@@ -202,7 +202,7 @@ fun VocabularyScreen(
                 }
             }
 
-            // Segmented categories: All, Words, Phrases
+            // Segmented categories
             item {
                 Surface(
                     shape = RoundedCornerShape(16.dp),
@@ -251,7 +251,7 @@ fun VocabularyScreen(
             // Search + Source filter + Sort
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    LingoSearchField(
+                    WordoraSearchField(
                         value = state.vocabSearchQuery,
                         onValueChange = onSearchChange,
                         placeholder = stringResource(R.string.vocab_search_hint),
@@ -373,18 +373,29 @@ fun VocabularyScreen(
                                 text = stringResource(R.string.vocab_empty_title),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = PrimaryText,
+                                textAlign = TextAlign.Center,
                             )
                             Text(
                                 text = stringResource(R.string.vocab_empty_desc),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = SecondaryText,
+                                textAlign = TextAlign.Center,
                             )
-                            LingoPrimaryButton(
-                                text = stringResource(R.string.vocab_go_to_videos),
-                                leadingIcon = Icons.Filled.Movie,
-                                onClick = onGoToVideos,
-                                testTag = "vocab_empty_go_videos_btn",
-                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                                WordoraTonalButton(
+                                    text = "Add Manually",
+                                    leadingIcon = Icons.Filled.Add,
+                                    onClick = onAddManualItem,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                WordoraPrimaryButton(
+                                    text = stringResource(R.string.vocab_go_to_videos),
+                                    leadingIcon = Icons.Filled.Movie,
+                                    onClick = onGoToVideos,
+                                    testTag = "vocab_empty_go_videos_btn",
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
                         }
                     }
                 }
@@ -393,9 +404,7 @@ fun VocabularyScreen(
                     VocabCard(
                         item = item,
                         onCardClick = { detailItem = item },
-                        onAudioClick = {
-                            onShowNotice("Demo mode: Pronunciation preview for \"${item.term}\".")
-                        },
+                        onAudioClick = { onSpeakItem(item.term) },
                         onMenuClick = { menuItem = item },
                         onBookmarkClick = { onToggleBookmark(item.id) },
                     )
@@ -413,7 +422,7 @@ fun VocabularyScreen(
             shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
         ) {
             Column(
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp)
@@ -437,9 +446,11 @@ fun VocabularyScreen(
                                 style = MaterialTheme.typography.headlineMedium,
                                 color = PrimaryText,
                             )
-                            LingoBadgeTag(text = item.partOfSpeech)
+                            if (item.partOfSpeech.isNotBlank()) {
+                                WordoraBadgeTag(text = item.partOfSpeech)
+                            }
                             if (item.isLearned) {
-                                LingoBadgeTag(
+                                WordoraBadgeTag(
                                     text = "Learned",
                                     containerColor = SuccessBg,
                                     contentColor = SuccessText,
@@ -456,11 +467,7 @@ fun VocabularyScreen(
                         }
                     }
                     Row {
-                        IconButton(
-                            onClick = {
-                                onShowNotice("Demo mode: Pronunciation preview for \"${item.term}\".")
-                            },
-                        ) {
+                        IconButton(onClick = { onSpeakItem(item.term) }) {
                             Icon(Icons.Filled.VolumeUp, contentDescription = "Play pronunciation", tint = DarkBlue)
                         }
                         IconButton(onClick = { detailItem = null }) {
@@ -479,34 +486,58 @@ fun VocabularyScreen(
                         modifier = Modifier.padding(14.dp),
                     ) {
                         Text(
-                            text = "Persian Meaning",
+                            text = "${state.settings.translationLanguageDisplay} Meaning",
                             style = MaterialTheme.typography.labelSmall,
                             color = SecondaryText,
                         )
-                        PersianText(
-                            text = item.persianMeaning,
-                            style = PersianTitleStyle,
-                            color = PrimaryText,
-                        )
+                        if (item.persianMeaning.isNotBlank()) {
+                            LocalizedText(
+                                text = item.persianMeaning,
+                                languageCode = item.targetLanguage,
+                                style = PersianTitleStyle,
+                                color = PrimaryText,
+                            )
+                        } else {
+                            Text(
+                                text = "No meaning saved yet — tap Edit to add one.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = SecondaryText,
+                            )
+                        }
                     }
                 }
 
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    HorizontalDivider(color = BorderSubtle)
+                if (item.exampleEn.isNotBlank() || item.exampleFa.isNotBlank()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        HorizontalDivider(color = BorderSubtle)
+                        Text(
+                            text = "Context Example",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = SecondaryText,
+                            modifier = Modifier.padding(top = 4.dp),
+                        )
+                        if (item.exampleEn.isNotBlank()) {
+                            Text(
+                                text = item.exampleEn,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = PrimaryText,
+                            )
+                        }
+                        if (item.exampleFa.isNotBlank()) {
+                            LocalizedText(
+                                text = item.exampleFa,
+                                languageCode = item.targetLanguage,
+                                style = PersianLabelStyle,
+                                color = SecondaryText,
+                            )
+                        }
+                    }
+                }
+
+                if (item.notes.isNotBlank()) {
                     Text(
-                        text = "Context Example",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = SecondaryText,
-                        modifier = Modifier.padding(top = 4.dp),
-                    )
-                    Text(
-                        text = item.exampleEn,
+                        text = "Notes: ${item.notes}",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = PrimaryText,
-                    )
-                    PersianText(
-                        text = item.exampleFa,
-                        style = PersianLabelStyle,
                         color = SecondaryText,
                     )
                 }
@@ -525,23 +556,32 @@ fun VocabularyScreen(
                 }
 
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    LingoTonalButton(
+                    WordoraTonalButton(
+                        text = "Edit",
+                        leadingIcon = Icons.Outlined.Edit,
+                        onClick = {
+                            detailItem = null
+                            onEditItem(item)
+                        },
+                        modifier = Modifier.weight(0.9f),
+                    )
+                    WordoraTonalButton(
                         text = if (item.isLearned) "Learned" else "Mark Learned",
                         leadingIcon = Icons.Filled.CheckCircle,
                         containerColor = if (item.isLearned) SuccessBg else SoftBlueTint,
                         contentColor = if (item.isLearned) SuccessText else DarkBlue,
                         onClick = { onToggleLearned(item.id) },
                         testTag = "detail_toggle_learned_btn",
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1.1f),
                     )
-                    LingoPrimaryButton(
+                    WordoraPrimaryButton(
                         text = stringResource(R.string.action_done),
                         onClick = { detailItem = null },
                         testTag = "detail_done_btn",
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(0.9f),
                     )
                 }
             }
@@ -574,6 +614,9 @@ fun VocabularyScreen(
                         text = item.term,
                         style = MaterialTheme.typography.titleMedium,
                         color = PrimaryText,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
                     )
                     IconButton(onClick = { menuItem = null }) {
                         Icon(Icons.Outlined.Close, contentDescription = "Close menu", tint = SecondaryText)
@@ -581,9 +624,9 @@ fun VocabularyScreen(
                 }
                 HorizontalDivider(color = BorderSubtle, modifier = Modifier.padding(bottom = 6.dp))
 
-                VocabMenuRow(Icons.Outlined.Edit, "View / Edit Details", DarkBlue) {
-                    detailItem = item
+                VocabMenuRow(Icons.Outlined.Edit, "Edit Entry", DarkBlue) {
                     menuItem = null
+                    onEditItem(item)
                 }
                 VocabMenuRow(
                     Icons.Filled.CheckCircle,
@@ -687,18 +730,15 @@ private fun VocabCard(
                             style = MaterialTheme.typography.titleLarge,
                             color = PrimaryText,
                         )
-                        if (item.category == VocabCategory.WORD) {
-                            LingoBadgeTag(text = item.partOfSpeech)
-                        } else {
-                            LingoBadgeTag(
-                                text = item.partOfSpeech,
-                                containerColor = if (item.isLearned) CardBackground else SoftBlueSurface,
-                                contentColor = SecondaryText,
-                                borderColor = BorderSubtle,
-                            )
-                        }
+                        val badgeLabel = item.partOfSpeech.ifBlank { item.category.label }
+                        WordoraBadgeTag(
+                            text = badgeLabel,
+                            containerColor = if (item.category == VocabCategory.WORD) SoftBlueTint else SoftBlueSurface,
+                            contentColor = if (item.category == VocabCategory.WORD) DarkBlue else SecondaryText,
+                            borderColor = if (item.category == VocabCategory.WORD) null else BorderSubtle,
+                        )
                         if (item.isLearned) {
-                            LingoBadgeTag(
+                            WordoraBadgeTag(
                                 text = "Learned",
                                 containerColor = SuccessBg,
                                 contentColor = SuccessText,
@@ -740,25 +780,41 @@ private fun VocabCard(
                 }
             }
 
-            PersianText(
-                text = item.persianMeaning,
-                style = PersianTitleStyle,
-                color = PrimaryText,
-            )
-
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                HorizontalDivider(color = BorderSubtle)
-                Spacer(modifier = Modifier.padding(top = 2.dp))
-                Text(
-                    text = item.exampleEn,
-                    style = MaterialTheme.typography.bodyMedium,
+            if (item.persianMeaning.isNotBlank()) {
+                LocalizedText(
+                    text = item.persianMeaning,
+                    languageCode = item.targetLanguage,
+                    style = PersianTitleStyle,
                     color = PrimaryText,
                 )
-                PersianText(
-                    text = item.exampleFa,
-                    style = PersianLabelStyle,
+            } else {
+                Text(
+                    text = "Tap to add a meaning or notes",
+                    style = MaterialTheme.typography.bodyMedium,
                     color = SecondaryText,
                 )
+            }
+
+            if (item.exampleEn.isNotBlank() || item.exampleFa.isNotBlank()) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    HorizontalDivider(color = BorderSubtle)
+                    Spacer(modifier = Modifier.padding(top = 2.dp))
+                    if (item.exampleEn.isNotBlank()) {
+                        Text(
+                            text = item.exampleEn,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = PrimaryText,
+                        )
+                    }
+                    if (item.exampleFa.isNotBlank()) {
+                        LocalizedText(
+                            text = item.exampleFa,
+                            languageCode = item.targetLanguage,
+                            style = PersianLabelStyle,
+                            color = SecondaryText,
+                        )
+                    }
+                }
             }
 
             HorizontalDivider(color = BorderSubtle)

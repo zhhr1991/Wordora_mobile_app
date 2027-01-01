@@ -1,8 +1,8 @@
-# LingoClip — Local Database & Preferences Design (Stage 1)
+# Wordora — Local Database & Preferences Design (Stage 1)
 
 **Status:** Schema Proposal (Stage 1 — No Room entities/DAOs implemented yet)  
 **Storage Engines:**
-- **Room (`lingoclip.db`, SQLite)** → relational user data (videos, subtitles, cues, vocabulary, translations, examples, pronunciations, review history).
+- **Room (`wordora.db`, SQLite)** → relational user data (videos, subtitles, cues, vocabulary, translations, examples, pronunciations, review history).
 - **DataStore Preferences (`user_preferences.preferences_pb`)** → lightweight key-value settings (languages, playback defaults, subtitle display preferences).
 
 ---

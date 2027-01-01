@@ -11,7 +11,7 @@ import androidx.compose.material.icons.outlined.Movie
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.ui.graphics.vector.ImageVector
 
-object LingoRoutes {
+object WordoraRoutes {
     const val HOME = "home"
     const val VIDEOS = "videos"
     const val WORDS = "words"
@@ -27,25 +27,25 @@ enum class BottomNavTab(
     val unselectedIcon: ImageVector,
 ) {
     HOME(
-        route = LingoRoutes.HOME,
+        route = WordoraRoutes.HOME,
         label = "Home",
         selectedIcon = Icons.Filled.Home,
         unselectedIcon = Icons.Outlined.Home,
     ),
     VIDEOS(
-        route = LingoRoutes.VIDEOS,
+        route = WordoraRoutes.VIDEOS,
         label = "Videos",
         selectedIcon = Icons.Filled.Movie,
         unselectedIcon = Icons.Outlined.Movie,
     ),
     WORDS(
-        route = LingoRoutes.WORDS,
+        route = WordoraRoutes.WORDS,
         label = "Words",
         selectedIcon = Icons.Filled.MenuBook,
         unselectedIcon = Icons.Outlined.MenuBook,
     ),
     REVIEW(
-        route = LingoRoutes.REVIEW,
+        route = WordoraRoutes.REVIEW,
         label = "Review",
         selectedIcon = Icons.Filled.School,
         unselectedIcon = Icons.Outlined.School,

@@ -7,14 +7,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -27,6 +25,7 @@ import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.FormatSize
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.MenuBook
@@ -37,20 +36,17 @@ import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Subtitles
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.VideoLibrary
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.Wifi
+import androidx.compose.material.icons.outlined.WifiOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -67,19 +63,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.core.SupportedLanguages
+import com.example.data.local.media.VideoMetadataHelper
 import com.example.model.AppSettings
-import com.example.model.AppThemeMode
 import com.example.model.SettingsSpeedOptions
 import com.example.model.SubtitleBackdropStyle
 import com.example.model.SubtitleTextSize
-import com.example.state.LingoClipUiState
-import com.example.ui.components.LingoCircleIconButton
-import com.example.ui.components.LingoPrimaryButton
-import com.example.ui.components.LingoTonalButton
+import com.example.state.WordoraUiState
+import com.example.ui.components.WordoraCircleIconButton
+import com.example.ui.components.WordoraPrimaryButton
+import com.example.ui.components.WordoraTonalButton
 import com.example.ui.theme.BorderSubtle
 import com.example.ui.theme.CardBackground
 import com.example.ui.theme.DarkBlue
-import com.example.ui.theme.LingoSpacing
 import com.example.ui.theme.MainBackground
 import com.example.ui.theme.PrimaryText
 import com.example.ui.theme.SecondaryText
@@ -87,18 +83,19 @@ import com.example.ui.theme.SoftBlueSurface
 import com.example.ui.theme.SoftBlueTint
 import com.example.ui.theme.WarningBg
 import com.example.ui.theme.WarningText
+import com.example.ui.theme.WordoraSpacing
 
 private data class OptionPickerState(
     val title: String,
-    val options: List<String>,
-    val selected: String,
+    val options: List<Pair<String, String>>, // key -> display label
+    val selectedKey: String,
     val onSelect: (String) -> Unit,
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
-    state: LingoClipUiState,
+    state: WordoraUiState,
     onBack: () -> Unit,
     onUpdateSettings: ((AppSettings) -> AppSettings) -> Unit,
     onClearCache: () -> Unit,
@@ -116,15 +113,14 @@ fun SettingsScreen(
             .background(MainBackground)
             .statusBarsPadding(),
     ) {
-        // Header with back arrow
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = LingoSpacing.ScreenX, vertical = 12.dp),
+                .padding(horizontal = WordoraSpacing.ScreenX, vertical = 12.dp),
         ) {
-            LingoCircleIconButton(
+            WordoraCircleIconButton(
                 icon = Icons.AutoMirrored.Filled.ArrowBack,
                 contentDescription = "Go back",
                 onClick = onBack,
@@ -146,8 +142,8 @@ fun SettingsScreen(
 
         LazyColumn(
             contentPadding = PaddingValues(
-                start = LingoSpacing.ScreenX,
-                end = LingoSpacing.ScreenX,
+                start = WordoraSpacing.ScreenX,
+                end = WordoraSpacing.ScreenX,
                 top = 8.dp,
                 bottom = 32.dp,
             ),
@@ -165,8 +161,8 @@ fun SettingsScreen(
                         onClick = {
                             picker = OptionPickerState(
                                 title = "Default Playback Speed",
-                                options = SettingsSpeedOptions,
-                                selected = settings.defaultPlaybackSpeed,
+                                options = SettingsSpeedOptions.map { it to it },
+                                selectedKey = settings.defaultPlaybackSpeed,
                                 onSelect = { selected ->
                                     onUpdateSettings { it.copy(defaultPlaybackSpeed = selected) }
                                 },
@@ -198,7 +194,7 @@ fun SettingsScreen(
                 }
             }
 
-            // 2. Subtitle Settings
+            // 2. Subtitle Settings (unified source & translation toggles)
             item {
                 SettingsSection(title = "Subtitle Settings") {
                     Column(
@@ -234,10 +230,10 @@ fun SettingsScreen(
                         onClick = {
                             picker = OptionPickerState(
                                 title = "Subtitle Display",
-                                options = SubtitleBackdropStyle.entries.map { it.label },
-                                selected = settings.subtitleBackdropStyle.label,
-                                onSelect = { label ->
-                                    val match = SubtitleBackdropStyle.entries.first { it.label == label }
+                                options = SubtitleBackdropStyle.entries.map { it.name to it.label },
+                                selectedKey = settings.subtitleBackdropStyle.name,
+                                onSelect = { name ->
+                                    val match = SubtitleBackdropStyle.valueOf(name)
                                     onUpdateSettings { it.copy(subtitleBackdropStyle = match) }
                                 },
                             )
@@ -246,9 +242,9 @@ fun SettingsScreen(
                     HorizontalDivider(color = BorderSubtle)
                     SettingsSwitchRow(
                         icon = Icons.Outlined.Subtitles,
-                        title = "Show English Subtitles",
+                        title = "Show ${settings.learningLanguageDisplay} Subtitles",
                         checked = settings.showEnglishSubtitles,
-                        testTag = "settings_en_sub_switch",
+                        testTag = "settings_source_sub_switch",
                         onCheckedChange = { checked ->
                             onUpdateSettings { it.copy(showEnglishSubtitles = checked) }
                         },
@@ -256,44 +252,75 @@ fun SettingsScreen(
                     HorizontalDivider(color = BorderSubtle)
                     SettingsSwitchRow(
                         icon = Icons.Outlined.ClosedCaption,
-                        title = "Show Persian Subtitles",
-                        checked = settings.showPersianSubtitles,
-                        testTag = "settings_fa_sub_switch",
+                        title = "Show ${settings.translationLanguageDisplay} Translations",
+                        checked = settings.showPersianTranslation,
+                        testTag = "settings_trans_sub_switch",
                         onCheckedChange = { checked ->
-                            onUpdateSettings { it.copy(showPersianSubtitles = checked) }
+                            onUpdateSettings {
+                                it.copy(showPersianTranslation = checked, showPersianSubtitles = checked)
+                            }
                         },
                     )
                 }
             }
 
-            // 3. Translation Settings
+            // 3. Languages (Independent App / Learning / Translation language codes)
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SettingsSection(title = "Translation Settings") {
+                    SettingsSection(title = "Languages") {
                         SettingsNavRow(
-                            icon = Icons.Outlined.Translate,
-                            title = "Translation Language",
-                            value = settings.translationLanguage,
-                            testTag = "settings_lang_row",
+                            icon = Icons.Outlined.Language,
+                            title = "App Interface Language",
+                            value = settings.appLanguageDisplay,
+                            testTag = "settings_app_lang_row",
                             onClick = {
                                 picker = OptionPickerState(
-                                    title = "Translation Language",
-                                    options = listOf("Persian (فارسی)"),
-                                    selected = settings.translationLanguage,
-                                    onSelect = { selected ->
-                                        onUpdateSettings { it.copy(translationLanguage = selected) }
+                                    title = "App Interface Language",
+                                    options = listOf("en" to "English (Available now)"),
+                                    selectedKey = settings.appLanguageCode,
+                                    onSelect = { code ->
+                                        onUpdateSettings { it.copy(appLanguageCode = code) }
                                     },
                                 )
                             },
                         )
                         HorizontalDivider(color = BorderSubtle)
-                        SettingsSwitchRow(
-                            icon = Icons.Outlined.Visibility,
-                            title = "Show Persian Translations",
-                            checked = settings.showPersianTranslation,
-                            testTag = "settings_fa_translation_switch",
-                            onCheckedChange = { checked ->
-                                onUpdateSettings { it.copy(showPersianTranslation = checked) }
+                        SettingsNavRow(
+                            icon = Icons.Outlined.MenuBook,
+                            title = "Learning Language",
+                            value = settings.learningLanguageDisplay,
+                            testTag = "settings_learning_lang_row",
+                            onClick = {
+                                picker = OptionPickerState(
+                                    title = "Learning Language",
+                                    options = SupportedLanguages.all.map { it.code.tag to it.displayLabel },
+                                    selectedKey = settings.learningLanguageCode,
+                                    onSelect = { code ->
+                                        onUpdateSettings { it.copy(learningLanguageCode = code) }
+                                    },
+                                )
+                            },
+                        )
+                        HorizontalDivider(color = BorderSubtle)
+                        SettingsNavRow(
+                            icon = Icons.Outlined.Translate,
+                            title = "Translation Language",
+                            value = settings.translationLanguageDisplay,
+                            testTag = "settings_lang_row",
+                            onClick = {
+                                picker = OptionPickerState(
+                                    title = "Translation Language",
+                                    options = SupportedLanguages.all.map { it.code.tag to it.displayLabel },
+                                    selectedKey = settings.translationLanguageCode,
+                                    onSelect = { code ->
+                                        onUpdateSettings {
+                                            it.copy(
+                                                translationLanguageCode = code,
+                                                translationLanguage = code,
+                                            )
+                                        }
+                                    },
+                                )
                             },
                         )
                     }
@@ -303,7 +330,7 @@ fun SettingsScreen(
                         modifier = Modifier.padding(horizontal = 4.dp),
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Wifi,
+                            imageVector = Icons.Outlined.WifiOff,
                             contentDescription = null,
                             tint = DarkBlue,
                             modifier = Modifier.size(15.dp),
@@ -317,55 +344,66 @@ fun SettingsScreen(
                 }
             }
 
-            // 4. Appearance (Light theme implemented only; selector keeps Stitch design state)
+            // 4. Appearance (Light theme only)
             item {
                 SettingsSection(title = "Appearance") {
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                         modifier = Modifier.padding(16.dp),
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            SettingsIconBox(Icons.Outlined.LightMode)
-                            Column {
-                                Text(
-                                    text = "Theme",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = PrimaryText,
-                                )
-                                Text(
-                                    text = "Light Theme active in this build",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = SecondaryText,
-                                )
-                            }
+                        SettingsIconBox(Icons.Outlined.LightMode)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Light Theme",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = PrimaryText,
+                            )
+                            Text(
+                                text = "Designed for crisp, comfortable reading on light surfaces.",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = SecondaryText,
+                            )
                         }
-                        SettingsSegmentedControl(
-                            options = AppThemeMode.entries.map { it.label },
-                            selected = settings.themeMode.label,
-                            onSelect = { label ->
-                                if (label != AppThemeMode.LIGHT.label) {
-                                    onShowNotice("Only Light Theme is enabled in this phase.")
-                                } else {
-                                    onUpdateSettings { it.copy(themeMode = AppThemeMode.LIGHT) }
-                                }
-                            },
-                        )
+                        Surface(shape = RoundedCornerShape(50), color = SoftBlueTint) {
+                            Text(
+                                text = "Active",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = DarkBlue,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                            )
+                        }
                     }
                 }
             }
 
-            // 5. Storage & Data
+            // 5. Storage & Data (real measured bytes!)
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     SettingsSection(title = "Storage & Data") {
-                        StorageRow(Icons.Outlined.VideoLibrary, "Local Videos (${state.videos.size})", "245 MB")
+                        StorageRow(
+                            Icons.Outlined.VideoLibrary,
+                            "Local Videos (${state.videos.size})",
+                            VideoMetadataHelper.formatBytes(state.storageStats.videosBytes),
+                        )
                         HorizontalDivider(color = BorderSubtle)
-                        StorageRow(Icons.Outlined.MenuBook, "Saved Vocabulary (${state.vocabItems.size})", "2 MB")
+                        StorageRow(
+                            Icons.Outlined.Subtitles,
+                            "Stored Subtitles",
+                            VideoMetadataHelper.formatBytes(state.storageStats.subtitlesBytes),
+                        )
                         HorizontalDivider(color = BorderSubtle)
-                        StorageRow(Icons.Outlined.Translate, "Cached Translations", "${settings.cachedTranslationsMb} MB")
+                        StorageRow(
+                            Icons.Outlined.MenuBook,
+                            "Saved Vocabulary",
+                            "${state.vocabItems.size} items",
+                        )
+                        HorizontalDivider(color = BorderSubtle)
+                        StorageRow(
+                            Icons.Outlined.Translate,
+                            "Thumbnail Cache",
+                            VideoMetadataHelper.formatBytes(state.storageStats.thumbnailsCacheBytes),
+                        )
                     }
 
                     Surface(
@@ -398,12 +436,12 @@ fun SettingsScreen(
                             }
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Clear Translation Cache",
+                                    text = "Clear Thumbnail Cache",
                                     style = MaterialTheme.typography.titleMedium,
                                     color = PrimaryText,
                                 )
                                 Text(
-                                    text = "Your saved vocabulary will stay safe.",
+                                    text = "Saved videos, subtitles, and vocabulary stay safe.",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = SecondaryText,
                                 )
@@ -414,7 +452,7 @@ fun SettingsScreen(
                                 border = BorderStroke(1.dp, BorderSubtle),
                             ) {
                                 Text(
-                                    text = "Manage",
+                                    text = "Clear",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = DarkBlue,
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -425,12 +463,12 @@ fun SettingsScreen(
                 }
             }
 
-            // 6. About
+            // 6. About Wordora
             item {
                 SettingsSection(title = "About") {
                     SettingsNavRow(
                         icon = Icons.Outlined.Info,
-                        title = "About LingoClip",
+                        title = "About Wordora",
                         value = "v1.0.0",
                         testTag = "settings_about_row",
                         onClick = { showAboutModal = true },
@@ -438,9 +476,11 @@ fun SettingsScreen(
                     HorizontalDivider(color = BorderSubtle)
                     SettingsNavRow(
                         icon = Icons.Outlined.Shield,
-                        title = "Privacy Policy",
+                        title = "Privacy & Offline Guarantee",
                         value = "",
-                        onClick = { onShowNotice("All data in this preview is local static mock data.") },
+                        onClick = {
+                            onShowNotice("100% offline. No accounts, ads, tracking, or internet permission.")
+                        },
                     )
                     HorizontalDivider(color = BorderSubtle)
                     SettingsNavRow(
@@ -454,7 +494,6 @@ fun SettingsScreen(
         }
     }
 
-    // Option Picker Bottom Sheet
     picker?.let { p ->
         ModalBottomSheet(
             onDismissRequest = { picker = null },
@@ -475,11 +514,11 @@ fun SettingsScreen(
                     color = PrimaryText,
                 )
                 HorizontalDivider(color = BorderSubtle)
-                p.options.forEach { opt ->
-                    val isSelected = opt == p.selected
+                p.options.forEach { (key, label) ->
+                    val isSelected = key == p.selectedKey
                     Surface(
                         onClick = {
-                            p.onSelect(opt)
+                            p.onSelect(key)
                             picker = null
                         },
                         shape = RoundedCornerShape(12.dp),
@@ -494,7 +533,7 @@ fun SettingsScreen(
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
                         ) {
                             Text(
-                                text = opt,
+                                text = label,
                                 style = if (isSelected) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium,
                                 color = if (isSelected) DarkBlue else PrimaryText,
                             )
@@ -508,7 +547,6 @@ fun SettingsScreen(
         }
     }
 
-    // About Modal
     if (showAboutModal) {
         AlertDialog(
             onDismissRequest = { showAboutModal = false },
@@ -524,15 +562,15 @@ fun SettingsScreen(
                     Icon(Icons.Filled.PlayLesson, contentDescription = null, tint = DarkBlue, modifier = Modifier.size(26.dp))
                 }
             },
-            title = { Text("LingoClip", style = MaterialTheme.typography.headlineMedium, color = PrimaryText) },
+            title = { Text("Wordora", style = MaterialTheme.typography.headlineMedium, color = PrimaryText) },
             text = {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Text("Version 1.0.0", style = MaterialTheme.typography.labelMedium, color = DarkBlue)
+                    Text("Version 1.0.0 • Free & Offline", style = MaterialTheme.typography.labelMedium, color = DarkBlue)
                     Text(
-                        text = "Learn English naturally from your own videos with interactive subtitles and Persian translations.",
+                        text = "Learn languages from your own local videos with SRT/VTT subtitles, embedded subtitle tracks, offline ML Kit OCR, interactive vocabulary, and spaced repetition.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = SecondaryText,
                         textAlign = TextAlign.Center,
@@ -540,7 +578,7 @@ fun SettingsScreen(
                 }
             },
             confirmButton = {
-                LingoPrimaryButton(
+                WordoraPrimaryButton(
                     text = stringResource(R.string.action_close),
                     onClick = { showAboutModal = false },
                     modifier = Modifier.fillMaxWidth(),
@@ -549,7 +587,6 @@ fun SettingsScreen(
         )
     }
 
-    // Clear Translation Cache Confirmation Dialog
     if (showClearCacheDialog) {
         AlertDialog(
             onDismissRequest = { showClearCacheDialog = false },
@@ -569,7 +606,7 @@ fun SettingsScreen(
                 )
             },
             dismissButton = {
-                LingoTonalButton(
+                WordoraTonalButton(
                     text = stringResource(R.string.action_cancel),
                     containerColor = SoftBlueSurface,
                     contentColor = PrimaryText,
@@ -577,7 +614,7 @@ fun SettingsScreen(
                 )
             },
             confirmButton = {
-                LingoPrimaryButton(
+                WordoraPrimaryButton(
                     text = stringResource(R.string.action_clear_cache),
                     onClick = {
                         onClearCache()

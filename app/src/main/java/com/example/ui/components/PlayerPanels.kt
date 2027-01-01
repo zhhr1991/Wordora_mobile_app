@@ -9,16 +9,22 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.BookmarkAdded
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.VolumeUp
+import androidx.compose.material.icons.outlined.DocumentScanner
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Subtitles
@@ -34,13 +40,17 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.model.AppSettings
+import com.example.model.AttachedTrackSummary
+import com.example.model.EmbeddedSubtitleTrack
 import com.example.model.SubtitleCue
-import com.example.model.WordDictionaryEntry
+import com.example.model.VideoItem
+import com.example.model.WordSelectionEntry
 import com.example.ui.theme.BorderSubtle
 import com.example.ui.theme.CardBackground
 import com.example.ui.theme.DarkBlue
@@ -59,11 +69,14 @@ import com.example.ui.theme.SuccessText
 
 @Composable
 fun WordDetailPanel(
-    entry: WordDictionaryEntry,
+    entry: WordSelectionEntry,
     isSaved: Boolean,
     showSavedBanner: Boolean,
     isPronouncing: Boolean,
+    translationLanguageCode: String,
+    translationLanguageName: String,
     onSaveClick: () -> Unit,
+    onEditClick: () -> Unit,
     onPronounceClick: () -> Unit,
     onCloseClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -77,8 +90,8 @@ fun WordDetailPanel(
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(if (compactStackedActions) 12.dp else 10.dp),
-            modifier = Modifier.padding(if (compactStackedActions) 16.dp else 14.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compactStackedActions) 10.dp else 10.dp),
+            modifier = Modifier.padding(if (compactStackedActions) 14.dp else 14.dp),
         ) {
             Row(
                 verticalAlignment = Alignment.Top,
@@ -98,13 +111,17 @@ fun WordDetailPanel(
                             style = MaterialTheme.typography.headlineMedium,
                             color = PrimaryText,
                         )
-                        LingoBadgeTag(text = entry.partOfSpeech)
+                        if (entry.partOfSpeech.isNotBlank()) {
+                            WordoraBadgeTag(text = entry.partOfSpeech)
+                        }
                     }
-                    Text(
-                        text = entry.ipa,
-                        style = IpaTextStyle,
-                        color = SecondaryText,
-                    )
+                    if (entry.ipa.isNotBlank()) {
+                        Text(
+                            text = entry.ipa,
+                            style = IpaTextStyle,
+                            color = SecondaryText,
+                        )
+                    }
                 }
                 IconButton(
                     onClick = onCloseClick,
@@ -122,52 +139,68 @@ fun WordDetailPanel(
             if (compactStackedActions) {
                 HorizontalDivider(color = BorderSubtle)
                 Text(
-                    text = "Persian Meaning",
+                    text = "$translationLanguageName Meaning",
                     style = MaterialTheme.typography.labelSmall,
                     color = SecondaryText,
                 )
             }
 
-            PersianText(
-                text = entry.persianMeaning,
-                style = if (compactStackedActions) PersianHeadlineStyle else PersianTitleStyle,
-                color = PrimaryText,
-                textAlign = TextAlign.Start,
-            )
+            if (entry.persianMeaning.isNotBlank()) {
+                LocalizedText(
+                    text = entry.persianMeaning,
+                    languageCode = translationLanguageCode,
+                    style = if (compactStackedActions) PersianHeadlineStyle else PersianTitleStyle,
+                    color = PrimaryText,
+                    textAlign = TextAlign.Start,
+                )
+            } else {
+                Text(
+                    text = "No local meaning saved yet. Tap Edit to add your own translation and notes.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = SecondaryText,
+                )
+            }
 
-            Surface(
-                shape = RoundedCornerShape(12.dp),
-                color = if (compactStackedActions) SoftBlueSurface else CardBackground,
-                border = if (compactStackedActions) BorderStroke(1.dp, BorderSubtle) else null,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                    modifier = Modifier.padding(
-                        horizontal = if (compactStackedActions) 12.dp else 0.dp,
-                        vertical = if (compactStackedActions) 10.dp else 4.dp,
-                    ),
+            if (entry.exampleEn.isNotBlank() || entry.exampleFa.isNotBlank()) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = if (compactStackedActions) SoftBlueSurface else CardBackground,
+                    border = if (compactStackedActions) BorderStroke(1.dp, BorderSubtle) else null,
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
-                    if (!compactStackedActions) {
-                        HorizontalDivider(color = BorderSubtle)
-                        Spacer(modifier = Modifier.height(2.dp))
-                    } else {
-                        Text(
-                            text = "Example",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = DarkBlue,
-                        )
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.padding(
+                            horizontal = if (compactStackedActions) 12.dp else 0.dp,
+                            vertical = if (compactStackedActions) 10.dp else 4.dp,
+                        ),
+                    ) {
+                        if (!compactStackedActions) {
+                            HorizontalDivider(color = BorderSubtle)
+                            Spacer(modifier = Modifier.height(2.dp))
+                        } else {
+                            Text(
+                                text = "Context",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = DarkBlue,
+                            )
+                        }
+                        if (entry.exampleEn.isNotBlank()) {
+                            Text(
+                                text = entry.exampleEn,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                                color = PrimaryText,
+                            )
+                        }
+                        if (entry.exampleFa.isNotBlank()) {
+                            LocalizedText(
+                                text = entry.exampleFa,
+                                languageCode = translationLanguageCode,
+                                style = PersianLabelStyle,
+                                color = SecondaryText,
+                            )
+                        }
                     }
-                    Text(
-                        text = entry.exampleEn,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = PrimaryText,
-                    )
-                    PersianText(
-                        text = entry.exampleFa,
-                        style = PersianLabelStyle,
-                        color = SecondaryText,
-                    )
                 }
             }
 
@@ -199,7 +232,7 @@ fun WordDetailPanel(
 
             if (compactStackedActions) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    LingoPrimaryButton(
+                    WordoraPrimaryButton(
                         text = if (isSaved) "Saved" else "Save Word",
                         leadingIcon = if (isSaved) Icons.Filled.BookmarkAdded else Icons.Filled.BookmarkAdd,
                         containerColor = if (isSaved) SuccessBg else DarkBlue,
@@ -208,21 +241,30 @@ fun WordDetailPanel(
                         testTag = "save_word_btn",
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    LingoTonalButton(
-                        text = if (isPronouncing) "Playing Preview…" else "Hear Pronunciation",
-                        leadingIcon = Icons.Filled.VolumeUp,
-                        onClick = onPronounceClick,
-                        testTag = "hear_word_btn",
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        WordoraTonalButton(
+                            text = "Edit",
+                            leadingIcon = Icons.Outlined.Edit,
+                            onClick = onEditClick,
+                            testTag = "edit_word_btn",
+                            modifier = Modifier.weight(1f),
+                        )
+                        WordoraTonalButton(
+                            text = if (isPronouncing) "Speaking…" else "Speak",
+                            leadingIcon = Icons.Filled.VolumeUp,
+                            onClick = onPronounceClick,
+                            testTag = "hear_word_btn",
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
                 }
             } else {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    LingoPrimaryButton(
-                        text = if (isSaved) "Saved" else "Save Word",
+                    WordoraPrimaryButton(
+                        text = if (isSaved) "Saved" else "Save",
                         leadingIcon = if (isSaved) Icons.Filled.BookmarkAdded else Icons.Filled.BookmarkAdd,
                         containerColor = if (isSaved) SuccessBg else DarkBlue,
                         contentColor = if (isSaved) SuccessText else CardBackground,
@@ -230,12 +272,19 @@ fun WordDetailPanel(
                         testTag = "save_word_btn",
                         modifier = Modifier.weight(1f),
                     )
-                    LingoTonalButton(
-                        text = if (isPronouncing) "Playing…" else "Pronounce",
+                    WordoraTonalButton(
+                        text = "Edit",
+                        leadingIcon = Icons.Outlined.Edit,
+                        onClick = onEditClick,
+                        testTag = "edit_word_btn",
+                        modifier = Modifier.weight(0.9f),
+                    )
+                    WordoraTonalButton(
+                        text = if (isPronouncing) "…" else "Speak",
                         leadingIcon = Icons.Filled.VolumeUp,
                         onClick = onPronounceClick,
                         testTag = "hear_word_btn",
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(0.9f),
                     )
                 }
             }
@@ -249,7 +298,9 @@ fun SentenceDetailPanel(
     isSaved: Boolean,
     showSavedBanner: Boolean,
     isPronouncing: Boolean,
+    translationLanguageCode: String,
     onSaveClick: () -> Unit,
+    onEditClick: () -> Unit,
     onPronounceClick: () -> Unit,
     onCloseClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -294,34 +345,20 @@ fun SentenceDetailPanel(
                 color = PrimaryText,
             )
 
-            HorizontalDivider(color = BorderSubtle)
-
-            PersianText(
-                text = cue.persianText,
-                style = PersianBodyStyle,
-                color = PrimaryText,
-            )
-
-            Surface(
-                shape = RoundedCornerShape(12.dp),
-                color = SoftBlueSurface,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                    modifier = Modifier.padding(12.dp),
-                ) {
-                    Text(
-                        text = "Explanation: ${cue.explanationEn}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = PrimaryText,
-                    )
-                    PersianText(
-                        text = cue.explanationFa,
-                        style = PersianLabelStyle,
-                        color = SecondaryText,
-                    )
-                }
+            if (cue.persianText.isNotBlank()) {
+                HorizontalDivider(color = BorderSubtle)
+                LocalizedText(
+                    text = cue.persianText,
+                    languageCode = translationLanguageCode,
+                    style = PersianBodyStyle,
+                    color = PrimaryText,
+                )
+            } else {
+                Text(
+                    text = "No secondary translation attached. Attach a translation subtitle or tap Edit to add one.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = SecondaryText,
+                )
             }
 
             AnimatedVisibility(visible = showSavedBanner) {
@@ -354,8 +391,8 @@ fun SentenceDetailPanel(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                LingoPrimaryButton(
-                    text = if (isSaved) "Saved" else "Save Sentence",
+                WordoraPrimaryButton(
+                    text = if (isSaved) "Saved" else "Save",
                     leadingIcon = if (isSaved) Icons.Filled.CheckCircle else Icons.Filled.BookmarkAdd,
                     containerColor = if (isSaved) SuccessBg else DarkBlue,
                     contentColor = if (isSaved) SuccessText else CardBackground,
@@ -363,12 +400,19 @@ fun SentenceDetailPanel(
                     testTag = "save_sentence_btn",
                     modifier = Modifier.weight(1f),
                 )
-                LingoTonalButton(
-                    text = if (isPronouncing) "Playing…" else "Hear Sentence",
+                WordoraTonalButton(
+                    text = "Edit",
+                    leadingIcon = Icons.Outlined.Edit,
+                    onClick = onEditClick,
+                    testTag = "edit_sentence_btn",
+                    modifier = Modifier.weight(0.9f),
+                )
+                WordoraTonalButton(
+                    text = if (isPronouncing) "…" else "Speak",
                     leadingIcon = Icons.Filled.VolumeUp,
                     onClick = onPronounceClick,
                     testTag = "hear_sentence_btn",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(0.9f),
                 )
             }
         }
@@ -380,9 +424,17 @@ fun SentenceDetailPanel(
 fun PlayerSubtitleSettingsSheet(
     settings: AppSettings,
     subtitlesEnabled: Boolean,
+    attachedTracks: List<AttachedTrackSummary>,
+    embeddedTracks: List<EmbeddedSubtitleTrack>,
+    selectedEmbeddedTrack: EmbeddedSubtitleTrack?,
     onToggleEnglish: () -> Unit,
     onTogglePersian: () -> Unit,
     onTogglePauseOnWord: () -> Unit,
+    onSelectEmbeddedTrack: (EmbeddedSubtitleTrack?) -> Unit,
+    onAdjustTimingOffset: (subtitleFileId: String, deltaMs: Long) -> Unit,
+    onImportPrimarySubtitle: () -> Unit,
+    onImportTranslationSubtitle: () -> Unit,
+    onStartOcr: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -393,9 +445,10 @@ fun PlayerSubtitleSettingsSheet(
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
     ) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp)
                 .padding(bottom = 28.dp),
         ) {
@@ -416,12 +469,146 @@ fun PlayerSubtitleSettingsSheet(
             HorizontalDivider(color = BorderSubtle)
 
             SheetSettingRow("Subtitle Visibility", if (subtitlesEnabled) "On" else "Off")
-            SheetSettingToggleRow("English Subtitles", settings.showEnglishSubtitles, onToggleEnglish)
-            SheetSettingToggleRow("Persian Translation", settings.showPersianTranslation, onTogglePersian)
-            SheetSettingRow("Subtitle Font Size", settings.subtitleTextSize.label)
-            SheetSettingRow("Translation Language", settings.translationLanguage)
+            SheetSettingToggleRow("${settings.learningLanguageDisplay} Subtitles", settings.showEnglishSubtitles, onToggleEnglish)
+            SheetSettingToggleRow("${settings.translationLanguageDisplay} Translation", settings.showPersianTranslation, onTogglePersian)
             SheetSettingToggleRow("Pause on Word Selection", settings.pauseOnWordSelection, onTogglePauseOnWord)
-            SheetSettingRow("Subtitle Timing Offset", "0.0s")
+
+            // Timing offset for attached external/OCR tracks
+            attachedTracks.forEach { track ->
+                val offsetSec = track.timingOffsetMs / 1000.0
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "${track.format}: ${track.originalFileName}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = PrimaryText,
+                            maxLines = 1,
+                        )
+                        Text(
+                            text = "Offset: ${"%.1f".format(offsetSec)}s • ${track.cueCount} lines",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = SecondaryText,
+                        )
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Surface(
+                            onClick = { onAdjustTimingOffset(track.subtitleFileId, -500L) },
+                            shape = RoundedCornerShape(8.dp),
+                            color = SoftBlueTint,
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        ) {
+                            Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 10.dp)) {
+                                Text("-0.5s", style = MaterialTheme.typography.labelSmall, color = DarkBlue)
+                            }
+                        }
+                        Surface(
+                            onClick = { onAdjustTimingOffset(track.subtitleFileId, 500L) },
+                            shape = RoundedCornerShape(8.dp),
+                            color = SoftBlueTint,
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        ) {
+                            Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 10.dp)) {
+                                Text("+0.5s", style = MaterialTheme.typography.labelSmall, color = DarkBlue)
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Embedded video tracks discovered by Media3
+            if (embeddedTracks.isNotEmpty()) {
+                HorizontalDivider(color = BorderSubtle)
+                Text(
+                    text = "Embedded Video Tracks",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = PrimaryText,
+                )
+                Surface(
+                    onClick = { onSelectEmbeddedTrack(null) },
+                    shape = RoundedCornerShape(10.dp),
+                    color = if (selectedEmbeddedTrack == null) SoftBlueTint else SoftBlueSurface,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                    ) {
+                        Text("Use External / OCR Subtitles", style = MaterialTheme.typography.bodyMedium, color = PrimaryText)
+                        if (selectedEmbeddedTrack == null) {
+                            Icon(Icons.Filled.Check, contentDescription = null, tint = DarkBlue, modifier = Modifier.size(18.dp))
+                        }
+                    }
+                }
+                embeddedTracks.forEach { track ->
+                    val isActive = selectedEmbeddedTrack?.groupIndex == track.groupIndex &&
+                        selectedEmbeddedTrack.trackIndex == track.trackIndex
+                    Surface(
+                        onClick = { onSelectEmbeddedTrack(track) },
+                        shape = RoundedCornerShape(10.dp),
+                        color = if (isActive) SoftBlueTint else SoftBlueSurface,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(track.label, style = MaterialTheme.typography.bodyMedium, color = PrimaryText)
+                                if (track.isBitmapFormat) {
+                                    Text(
+                                        "Bitmap track (text extraction not supported)",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = SecondaryText,
+                                    )
+                                }
+                            }
+                            if (isActive) {
+                                Icon(Icons.Filled.Check, contentDescription = null, tint = DarkBlue, modifier = Modifier.size(18.dp))
+                            }
+                        }
+                    }
+                }
+            }
+
+            HorizontalDivider(color = BorderSubtle)
+            Text(
+                text = "Import or Extract Subtitles",
+                style = MaterialTheme.typography.titleMedium,
+                color = PrimaryText,
+            )
+            WordoraPrimaryButton(
+                text = "Import SRT / VTT (Primary)",
+                leadingIcon = Icons.Outlined.Subtitles,
+                onClick = {
+                    onDismiss()
+                    onImportPrimarySubtitle()
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            WordoraTonalButton(
+                text = "Import Translation SRT / VTT",
+                leadingIcon = Icons.Outlined.Subtitles,
+                onClick = {
+                    onDismiss()
+                    onImportTranslationSubtitle()
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            WordoraTonalButton(
+                text = "Extract Hardcoded Subtitles (OCR)",
+                leadingIcon = Icons.Outlined.DocumentScanner,
+                onClick = {
+                    onDismiss()
+                    onStartOcr()
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }
@@ -457,10 +644,11 @@ private fun SheetSettingToggleRow(label: String, enabled: Boolean, onToggle: () 
             onClick = onToggle,
             shape = RoundedCornerShape(50),
             color = if (enabled) SoftBlueTint else SoftBlueSurface,
+            modifier = Modifier.heightIn(min = 48.dp),
         ) {
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             ) {
                 Text(
                     text = if (enabled) "ON" else "OFF",
@@ -475,6 +663,9 @@ private fun SheetSettingToggleRow(label: String, enabled: Boolean, onToggle: () 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlayerMoreOptionsSheet(
+    video: VideoItem?,
+    onImportSubtitle: () -> Unit,
+    onStartOcr: () -> Unit,
     onAction: (String) -> Unit,
     onOpenSettings: () -> Unit,
     onDismiss: () -> Unit,
@@ -493,13 +684,22 @@ fun PlayerMoreOptionsSheet(
                 .padding(horizontal = 16.dp)
                 .padding(bottom = 28.dp),
         ) {
-            SheetActionRow(Icons.Outlined.Subtitles, "Change Subtitle File") {
+            SheetActionRow(Icons.Outlined.Subtitles, "Import SRT / VTT Subtitle") {
                 onDismiss()
-                onAction("Demo mode: SRT/VTT subtitle picker will be connected next.")
+                onImportSubtitle()
+            }
+            SheetActionRow(Icons.Outlined.DocumentScanner, "Extract Hardcoded Subtitles (OCR)") {
+                onDismiss()
+                onStartOcr()
             }
             SheetActionRow(Icons.Outlined.Info, "Video Information") {
                 onDismiss()
-                onAction("MP4 • 1080p • 24:10 • Local demo preview")
+                val info = if (video != null) {
+                    "${video.metaLabel} • ${video.durationLabel} • ${video.fileName}"
+                } else {
+                    "No video loaded"
+                }
+                onAction(info)
             }
             SheetActionRow(Icons.Outlined.Settings, "Playback Settings") {
                 onDismiss()
@@ -510,16 +710,16 @@ fun PlayerMoreOptionsSheet(
 }
 
 @Composable
-private fun SheetActionRow(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
+private fun SheetActionRow(icon: ImageVector, label: String, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(12.dp),
         color = CardBackground,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
         ) {
             Icon(icon, contentDescription = null, tint = DarkBlue, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(12.dp))

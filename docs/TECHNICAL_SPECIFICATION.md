@@ -1,4 +1,4 @@
-# LingoClip — Technical Specification (Stage 1)
+# Wordora — Technical Specification (Stage 1)
 
 **Status:** Proposal for Review & Approval (Stage 1 — No code or dependency changes made yet)  
 **Product Constraints:** Android-only • Native Kotlin + Jetpack Compose • 100% Free (No ads/IAP/billing) • Offline-First • Zero AI Features • Google Play Store target
@@ -94,8 +94,8 @@ All recommended coordinates below were validated via `dependency-advisor` (`rest
 
 | Item | Current State | Required Before Play Store Release |
 |---|---|---|
-| **Application ID** | `com.aistudio.lingoclip.vrmkqp` (AI Studio preview ID) | Register permanent production ID (e.g., `com.lingoclip.app`) before first upload; never change after publishing |
-| **App Title** | `LingoClip` (9 chars) | Compliant (`<= 30` chars, no emojis, all-caps, or buzzwords) |
+| **Application ID** | `com.aistudio.wordora.vrmkqp` (AI Studio preview ID) | Register permanent production ID (e.g., `com.wordora.app`) before first upload; never change after publishing |
+| **App Title** | `Wordora` (9 chars) | Compliant (`<= 30` chars, no emojis, all-caps, or buzzwords) |
 | **Versioning** | `versionCode = 1`, `versionName = "1.0"` | Adopt SemVer (`1.0.0`) + strictly incrementing `versionCode` per upload |
 | **Build Variants** | `debug` / `release` configured | Keep separate signing, `isMinifyEnabled = true`, `isShrinkResources = true`, no debug logging in `release` |
 | **Release Signing** | Env-var keystore (`KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_PASSWORD`) | Enable **Play App Signing** with protected upload key stored outside Git |

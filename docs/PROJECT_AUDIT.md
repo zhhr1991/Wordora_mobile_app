@@ -1,4 +1,4 @@
-# LingoClip — Existing Project Audit (Stage 1)
+# Wordora — Existing Project Audit (Stage 1)
 
 **Audit Date:** 2026-12-30  
 **Stage:** 1 — Audit, Architecture Planning & Technical Foundation (No feature implementation performed)  
@@ -9,10 +9,10 @@
 
 ## 1. Executive Summary
 
-LingoClip already has a polished, working **static-mock frontend prototype** built natively in Kotlin and Jetpack Compose with Material 3, faithful to the 14 Google Stitch HTML design exports in `/design/`. It implements all four bottom-navigation tabs (`Home`, `Videos`, `Words`, `Review`), the secondary `Settings` screen (Light Theme only), and a single reusable `VideoPlayerScreen` supporting all six portrait and landscape UI states.
+Wordora already has a polished, working **static-mock frontend prototype** built natively in Kotlin and Jetpack Compose with Material 3, faithful to the 14 Google Stitch HTML design exports in `/design/`. It implements all four bottom-navigation tabs (`Home`, `Videos`, `Words`, `Review`), the secondary `Settings` screen (Light Theme only), and a single reusable `VideoPlayerScreen` supporting all six portrait and landscape UI states.
 
 However, because the project originated from an AI Studio starter template and was built directly as a UI prototype, it is **not yet structured for long-term offline-first production development**. It currently has:
-- **Zero separation** between Presentation, Domain, and Data layers (one monolithic 622-line `LingoClipViewModel` backed by static Kotlin objects).
+- **Zero separation** between Presentation, Domain, and Data layers (one monolithic 622-line `WordoraViewModel` backed by static Kotlin objects).
 - **Unused template dependencies & plugins** that directly conflict with the fixed product decisions (specifically `firebase-ai`, `firebase-appcheck-*`, `google-services`, and `secrets` plugin).
 - **Hardcoded Persian-only data models** (`persianMeaning`, `persianText`, `showPersianTranslation`) that block multilingual expansion.
 - **No persistence layer** (Room and DataStore are not yet wired), no real media/subtitle engines, and no automated business-logic or UI test coverage beyond starter placeholders.
@@ -25,7 +25,7 @@ However, because the project originated from an AI Studio starter template and w
 
 | Setting | Current Value | Source File |
 |---|---|---|
-| Root project name | `LingoClip` | `settings.gradle.kts` |
+| Root project name | `Wordora` | `settings.gradle.kts` |
 | Modules | Single module (`:app`) | `settings.gradle.kts` |
 | Gradle Wrapper | `9.3.1` (`gradle-9.3.1-bin.zip`) | `gradle/wrapper/gradle-wrapper.properties` |
 | Android Gradle Plugin (AGP) | `9.1.1` | `gradle/libs.versions.toml` |
@@ -33,7 +33,7 @@ However, because the project originated from an AI Studio starter template and w
 | KSP | `2.3.14` | `gradle/libs.versions.toml` |
 | Compose BOM | `2026.06.01` | `gradle/libs.versions.toml` |
 | `namespace` | `com.example` | `app/build.gradle.kts` |
-| `applicationId` | `com.aistudio.lingoclip.vrmkqp` | `app/build.gradle.kts` |
+| `applicationId` | `com.aistudio.wordora.vrmkqp` | `app/build.gradle.kts` |
 | `compileSdk` / `targetSdk` | `37` (minor API level 0) | `app/build.gradle.kts` |
 | `minSdk` | `24` (Android 7.0 Nougat) | `app/build.gradle.kts` |
 | `versionCode` / `versionName` | `1` / `"1.0"` | `app/build.gradle.kts` |
@@ -70,12 +70,12 @@ However, because the project originated from an AI Studio starter template and w
 | `ui/screens/VocabularyScreen.kt` | 835 | Word/phrase list, search, filter, detail modal | **Oversized**; extract card/filter/sheet components |
 | `ui/screens/SettingsScreen.kt` | 784 | Light theme settings, pickers, dialogs | **Oversized**; extract reusable preference rows |
 | `ui/screens/ReviewScreen.kt` | 678 | Review overview + 3-mode session UI | **Oversized**; extract session overlay |
-| `state/LingoClipViewModel.kt` | 622 | God ViewModel for every screen | **Architectural smell**; split per feature |
+| `state/WordoraViewModel.kt` | 622 | God ViewModel for every screen | **Architectural smell**; split per feature |
 | `ui/screens/VideosScreen.kt` | 561 | Video library, filters, menu, rename dialog | **Slightly oversized**; extract card/sheet |
 | `ui/components/PlayerPanels.kt` | 529 | Word/sentence panels & bottom sheets | Split into focused files as player grows |
 | `ui/components/CommonComponents.kt` | 505 | Shared UI kit + bottom nav bar | Good foundation; split `BottomNavBar` & badges |
 | `ui/screens/HomeScreen.kt` | 429 | Home dashboard | Clean, well-sized |
-| `MainActivity.kt` | 242 | Entry point, `NavHost`, `Scaffold`, `Snackbar` | Clean; update theme name and move `LingoClipApp` |
+| `MainActivity.kt` | 242 | Entry point, `NavHost`, `Scaffold`, `Snackbar` | Clean; update theme name and move `WordoraApp` |
 | `data/MockSubtitles.kt` | 179 | 3 cues + 14-word dictionary | Prototype seed only |
 | `model/Models.kt` | 174 | All enums & data models | **Hardcoded Persian fields**; refactor in Stage 2 |
 | `ui/theme/Type.kt` | 132 | Nunito, Vazirmatn, Red Hat Mono scales | Rename `Persian*` styles to script-aware names |
@@ -83,14 +83,14 @@ However, because the project originated from an AI Studio starter template and w
 | `data/MockVideos.kt` | 72 | 5 videos with bundled drawable refs | Reuses thumbnail for 2 distinct items |
 | `ui/theme/Theme.kt` | 61 | Light-only M3 scheme, shapes, spacing | Solid foundation; preserve palette |
 | `data/MockReview.kt` | 56 | 3-item review deck + constants | Prototype seed only |
-| `navigation/LingoClipRoutes.kt` | 53 | String routes + `BottomNavTab` enum | Migrate to `@Serializable` routes |
+| `navigation/WordoraRoutes.kt` | 53 | String routes + `BottomNavTab` enum | Migrate to `@Serializable` routes |
 | `ui/theme/Color.kt` | 26 | Stitch color palette tokens | Exact match; preserve |
 
 ### 2.4 Assets & Design References
 
 - **Design Exports (`/design/`)**: 15 files (`prompt.txt` + 14 Stitch HTML files covering Home, My Videos, My Vocabulary, Review & Practice, Settings, and all Video Player portrait/landscape variants). Note: `prompt.txt` originally targeted React Native/Expo; this project is confirmed **native Kotlin + Jetpack Compose**.
 - **Fonts (`app/src/main/res/font/`)**: Locally bundled `nunito.ttf`, `vazirmatn.ttf`, `red_hat_mono.ttf` (no network dependency).
-- **Drawables (`app/src/main/res/drawable/`)**: Custom adaptive launcher icon (`ic_launcher_foreground.xml`, `ic_launcher_background.xml`, `ic_lingoclip_fg_*.jpg`) and 4 bundled sample video thumbnails (`img_thumb_*.jpg`).
+- **Drawables (`app/src/main/res/drawable/`)**: Custom adaptive launcher icon (`ic_launcher_foreground.xml`, `ic_launcher_background.xml`, `ic_wordora_fg_*.jpg`) and 4 bundled sample video thumbnails (`img_thumb_*.jpg`).
 - **Tests**: Only template `ExampleUnitTest.kt` (`assertEquals(4, 2 + 2)`) and `ExampleRobolectricTest.kt` (checks non-blank `app_name`). No `androidTest` customization.
 
 ---
@@ -99,7 +99,7 @@ However, because the project originated from an AI Studio starter template and w
 
 | Architectural Criterion | Current Status | Gap |
 |---|---|---|
-| Clean Architecture (Presentation / Domain / Data / Core) | Not implemented | Single flat `com.example.*` package with UI directly consuming `MockSubtitles` & `LingoClipUiState` |
+| Clean Architecture (Presentation / Domain / Data / Core) | Not implemented | Single flat `com.example.*` package with UI directly consuming `MockSubtitles` & `WordoraUiState` |
 | MVVM & Unidirectional Data Flow | Partial | Uses `StateFlow` + `collectAsStateWithLifecycle()`, but one shared ViewModel manages every feature |
 | Repository Pattern | Missing | No repository interfaces or implementations |
 | Use Case Pattern | Missing | Business rules (filtering, saving, word lookup, review progress) live inside ViewModel |
@@ -120,12 +120,12 @@ However, because the project originated from an AI Studio starter template and w
 4. **Release shrinking/obfuscation disabled**: `isMinifyEnabled = false` in `release` build type, leaving unused code, larger APK/AAB size, and unobfuscated class structure.
 5. **Unconfigured Auto Backup rules**: `android:allowBackup="true"` points to template `backup_rules.xml` and `data_extraction_rules.xml` (containing only `TODO`/comments), which means future local caches, temporary media URIs, or sensitive prefs could be backed up indiscriminately.
 6. **Hardcoded Persian-only schema and UI flags**: `Models.kt` embeds `persianMeaning`, `persianText`, `showPersianTranslation`, and `showPersianSubtitles`, directly violating the mandatory multilingual requirement.
-7. **Package & Application ID mismatch for Play Store**: `namespace = "com.example"` and `applicationId = "com.aistudio.lingoclip.vrmkqp"` are AI Studio defaults. While `applicationId` must remain stable in AI Studio preview, a clean production package (`com.lingoclip.*`) must be planned before first Google Play Store publication.
+7. **Package & Application ID mismatch for Play Store**: `namespace = "com.example"` and `applicationId = "com.aistudio.wordora.vrmkqp"` are AI Studio defaults. While `applicationId` must remain stable in AI Studio preview, a clean production package (`com.wordora.*`) must be planned before first Google Play Store publication.
 
 ### Priority 2 — Medium (Correctness, Maintainability & UX Consistency)
-8. **Monolithic `LingoClipViewModel` (622 lines)** and oversized screens (`VideoPlayerScreen.kt` 1,632 lines, `VocabularyScreen.kt` 835 lines, `SettingsScreen.kt` 784 lines, `ReviewScreen.kt` 678 lines) hinder readability and increase recomposition blast radius.
-9. **Save/unsave inconsistency in `LingoClipViewModel`**: `toggleSaveSelectedWord()` and `toggleSaveCurrentSentence()` add an item to `vocabItems` when saving, but only remove the key from `savedWordKeys` / `savedSentenceIds` when un-saving—leaving orphaned entries in the vocabulary list.
-10. **Duplicate/ambiguous subtitle toggles in `AppSettings`**: Both `showPersianTranslation` and `showPersianSubtitles` exist. `SettingsScreen` renders two separate switches, `VideoPlayerScreen` reads only `showPersianTranslation`, and `LingoClipViewModel` computes `subtitlesEnabled = showEnglishSubtitles || showPersianSubtitles`.
+8. **Monolithic `WordoraViewModel` (622 lines)** and oversized screens (`VideoPlayerScreen.kt` 1,632 lines, `VocabularyScreen.kt` 835 lines, `SettingsScreen.kt` 784 lines, `ReviewScreen.kt` 678 lines) hinder readability and increase recomposition blast radius.
+9. **Save/unsave inconsistency in `WordoraViewModel`**: `toggleSaveSelectedWord()` and `toggleSaveCurrentSentence()` add an item to `vocabItems` when saving, but only remove the key from `savedWordKeys` / `savedSentenceIds` when un-saving—leaving orphaned entries in the vocabulary list.
+10. **Duplicate/ambiguous subtitle toggles in `AppSettings`**: Both `showPersianTranslation` and `showPersianSubtitles` exist. `SettingsScreen` renders two separate switches, `VideoPlayerScreen` reads only `showPersianTranslation`, and `WordoraViewModel` computes `subtitlesEnabled = showEnglishSubtitles || showPersianSubtitles`.
 11. **`selectCurrentSentence()` drops landscape mode**: Both branches of its `when` expression return `PlayerUiState.SENTENCE_SELECTED`, discarding landscape context.
 12. **Hardcoded mock dashboard offsets & storage numbers**: `HOME_BASE_SAVED_WORDS = 128`, `HOME_BASE_SAVED_PHRASES = 24`, `"245 MB"`, `"2 MB"`, `"8 MB"`, and `formatMockTime()`'s hardcoded `1450`s duration create divergence between mock data and displayed stats.
 13. **Direct coupling from UI to mock data**: `VideoPlayerScreen` calls `MockSubtitles.cues` and `MockSubtitles.lookupWord(...)` directly instead of reading state from the ViewModel/Domain layer.
@@ -136,7 +136,7 @@ However, because the project originated from an AI Studio starter template and w
 16. **Template theme name**: `Theme.MyApplication` is still referenced in `AndroidManifest.xml` and `res/values/themes.xml`.
 17. **String-based Navigation routes**: `LingoRoutes` uses raw strings rather than type-safe `@Serializable` destinations.
 18. **Duplicate sample thumbnail**: `vid_ep01` and `vid_conv_needed` in `MockVideos.kt` reuse `img_thumb_conversation_ep01_1798645576727`. Timestamped asset filenames should be cleaned up to semantic names (`img_thumb_conversation_ep01.jpg`, etc.).
-19. **Platform metadata note**: `metadata.json` carries `"MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"` from the AI Studio platform template. **Conflict note:** AI features are excluded from LingoClip. Keep this field untouched inside AI Studio (required by the platform runtime), confirm zero Gemini/AI code exists, and omit it from standalone Play Store builds/repos.
+19. **Platform metadata note**: `metadata.json` carries `"MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"` from the AI Studio platform template. **Conflict note:** AI features are excluded from Wordora. Keep this field untouched inside AI Studio (required by the platform runtime), confirm zero Gemini/AI code exists, and omit it from standalone Play Store builds/repos.
 20. **Unused test files / missing tests**: `ExampleUnitTest.kt` tests `2 + 2 == 4`; `ExampleRobolectricTest.kt` tests only `app_name`. Note also `minSdk`/`targetSdk` vs Robolectric `4.16.1` SDK `36` pin.
 
 ---
@@ -146,7 +146,7 @@ However, because the project originated from an AI Studio starter template and w
 ### Preserve (Do Not Delete or Redesign)
 - `/design/*` — Approved Google Stitch HTML exports and `prompt.txt` reference archive.
 - `app/src/main/res/font/{nunito,vazirmatn,red_hat_mono}.ttf` — Bundled fonts.
-- `app/src/main/res/drawable/ic_launcher_*.xml`, `ic_lingoclip_fg_*.jpg`, `mipmap-*/ic_launcher*.png` — Custom adaptive launcher icon.
+- `app/src/main/res/drawable/ic_launcher_*.xml`, `ic_wordora_fg_*.jpg`, `mipmap-*/ic_launcher*.png` — Custom adaptive launcher icon.
 - `app/src/main/java/com/example/ui/theme/Color.kt` — Approved Light Theme palette tokens.
 - `app/src/main/java/com/example/ui/theme/Theme.kt` — M3 Light color scheme, shapes, and spacing tokens.
 - `app/src/main/res/values/strings.xml` — Existing string keys (expand, do not discard).
@@ -155,17 +155,17 @@ However, because the project originated from an AI Studio starter template and w
 ### Modify in Stage 2+ (After Approval)
 - `gradle/libs.versions.toml` — Add Media3, Hilt, WorkManager, Kotlinx Serialization; upgrade OkHttp; remove unused Firebase/AI/Camera/Location entries when approved.
 - `app/build.gradle.kts` — Remove `firebase-ai`, `firebase-appcheck-*`, unused plugins (`google-services`, `secrets` if moving off AI Studio); enable DataStore; configure R8 for release; scope `logging-interceptor` to `debugImplementation` (once networking is needed).
-- `app/src/main/AndroidManifest.xml` — Rename `Theme.MyApplication` → `Theme.LingoClip`, add `android:localeConfig` and `android:networkSecurityConfig` (for future online stage).
+- `app/src/main/AndroidManifest.xml` — Rename `Theme.MyApplication` → `Theme.Wordora`, add `android:localeConfig` and `android:networkSecurityConfig` (for future online stage).
 - `app/src/main/res/xml/backup_rules.xml` & `data_extraction_rules.xml` — Define explicit Room DB / DataStore include/exclude rules.
-- `app/src/main/res/values/themes.xml` — Rename style to `Theme.LingoClip`.
+- `app/src/main/res/values/themes.xml` — Rename style to `Theme.Wordora`.
 - `app/proguard-rules.pro` — Add keep rules for Room, Kotlinx Serialization, Media3, and Hilt.
 - `model/Models.kt` — Refactor hardcoded Persian fields to language-aware domain models (`LanguageCode`, `LocalizedText`, etc.) while keeping UI visual parity.
-- `state/LingoClipViewModel.kt` — Decompose into per-feature ViewModels (`HomeViewModel`, `VideosViewModel`, `VocabularyViewModel`, `ReviewViewModel`, `SettingsViewModel`, `PlayerViewModel`).
-- `navigation/LingoClipRoutes.kt` — Migrate to `@Serializable` type-safe routes.
+- `state/WordoraViewModel.kt` — Decompose into per-feature ViewModels (`HomeViewModel`, `VideosViewModel`, `VocabularyViewModel`, `ReviewViewModel`, `SettingsViewModel`, `PlayerViewModel`).
+- `navigation/WordoraRoutes.kt` — Migrate to `@Serializable` type-safe routes.
 - `ui/screens/*.kt` — Split oversized files (>500 lines), replace hardcoded strings/content descriptions with `strings.xml`, remove `MockSubtitles` direct reads from `VideoPlayerScreen`, preserve exact approved Stitch visual layout.
 
 ### Add in Stage 2+ (After Approval)
-- `core/` package: `common` (`AppResult`, `DispatcherProvider`, `LanguageCode`), `designsystem`, `navigation`, `database` (`LingoClipDatabase`, DAOs, entities, migrations), `datastore` (`UserPreferencesDataSource`), `network` (interface contracts + future Retrofit/OkHttp module), `security` (`UriPermissionManager`, `InputValidator`, safe logging wrapper), `platform` (`SafDocumentPicker`, `SubtitleFileParser`, `TtsEngine` interface).
+- `core/` package: `common` (`AppResult`, `DispatcherProvider`, `LanguageCode`), `designsystem`, `navigation`, `database` (`WordoraDatabase`, DAOs, entities, migrations), `datastore` (`UserPreferencesDataSource`), `network` (interface contracts + future Retrofit/OkHttp module), `security` (`UriPermissionManager`, `InputValidator`, safe logging wrapper), `platform` (`SafDocumentPicker`, `SubtitleFileParser`, `TtsEngine` interface).
 - `domain/` package: pure Kotlin models, repository interfaces, and focused Use Cases.
 - `data/` package: local data sources, stubbed/disabled remote translation interface, mappers, repository implementations.
 - `app/src/main/res/xml/network_security_config.xml` — HTTPS-only policy for future remote services.

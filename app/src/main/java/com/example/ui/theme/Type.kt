@@ -28,8 +28,8 @@ val RedHatMonoFontFamily = FontFamily(
     Font(R.font.red_hat_mono, FontWeight.Medium),
 )
 
-// Refined LingoClip typography scale (balanced phone density, clear hierarchy)
-val LingoTypography = Typography(
+// Refined Wordora typography scale (balanced phone density, clear hierarchy)
+val WordoraTypography = Typography(
     headlineLarge = TextStyle(
         fontFamily = NunitoFontFamily,
         fontWeight = FontWeight.ExtraBold,

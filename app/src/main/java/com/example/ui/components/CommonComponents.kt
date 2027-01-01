@@ -1,6 +1,5 @@
 package com.example.ui.components
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -22,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Button
@@ -48,7 +48,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -57,13 +56,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.example.core.SupportedLanguages
 import com.example.model.SubtitleStatus
 import com.example.model.ViewingProgress
 import com.example.navigation.BottomNavTab
 import com.example.ui.theme.BorderSubtle
 import com.example.ui.theme.CardBackground
 import com.example.ui.theme.DarkBlue
-import com.example.ui.theme.LingoSpacing
 import com.example.ui.theme.Neutral40
 import com.example.ui.theme.PrimaryBlue
 import com.example.ui.theme.PrimaryText
@@ -74,32 +73,41 @@ import com.example.ui.theme.SuccessBg
 import com.example.ui.theme.SuccessText
 import com.example.ui.theme.WarningBg
 import com.example.ui.theme.WarningText
+import java.io.File
 
 @Composable
 fun VideoThumbnailImage(
-    @DrawableRes drawableRes: Int,
+    thumbnailPath: String?,
     contentDescription: String,
     modifier: Modifier = Modifier,
     alpha: Float = 1f,
 ) {
-    val previewPainter = if (LocalInspectionMode.current) {
-        painterResource(drawableRes)
+    val file = thumbnailPath?.let { File(it) }?.takeIf { it.exists() }
+    if (file != null && !LocalInspectionMode.current) {
+        AsyncImage(
+            model = file,
+            contentDescription = contentDescription,
+            contentScale = ContentScale.Crop,
+            alpha = alpha,
+            modifier = modifier,
+        )
     } else {
-        null
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = modifier.background(SoftBlueTint),
+        ) {
+            Icon(
+                imageVector = Icons.Filled.Movie,
+                contentDescription = contentDescription,
+                tint = PrimaryBlue.copy(alpha = 0.7f),
+                modifier = Modifier.size(30.dp),
+            )
+        }
     }
-    AsyncImage(
-        model = drawableRes,
-        contentDescription = contentDescription,
-        placeholder = previewPainter,
-        error = previewPainter,
-        contentScale = ContentScale.Crop,
-        alpha = alpha,
-        modifier = modifier,
-    )
 }
 
 @Composable
-fun LingoCircleIconButton(
+fun WordoraCircleIconButton(
     icon: ImageVector,
     contentDescription: String,
     onClick: () -> Unit,
@@ -132,7 +140,7 @@ fun LingoCircleIconButton(
 }
 
 @Composable
-fun LingoPrimaryButton(
+fun WordoraPrimaryButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -184,7 +192,7 @@ fun LingoPrimaryButton(
 }
 
 @Composable
-fun LingoTonalButton(
+fun WordoraTonalButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -305,7 +313,7 @@ fun ViewingProgressBadge(
 }
 
 @Composable
-fun LingoSearchField(
+fun WordoraSearchField(
     value: String,
     onValueChange: (String) -> Unit,
     placeholder: String,
@@ -365,7 +373,7 @@ fun LingoSearchField(
 }
 
 @Composable
-fun LingoProgressBar(
+fun WordoraProgressBar(
     progressPercent: Int,
     modifier: Modifier = Modifier,
     trackColor: Color = SoftBlueTint,
@@ -387,14 +395,16 @@ fun LingoProgressBar(
 }
 
 @Composable
-fun PersianText(
+fun LocalizedText(
     text: String,
+    languageCode: String,
     style: TextStyle,
     color: Color = PrimaryText,
     textAlign: TextAlign = TextAlign.Start,
     modifier: Modifier = Modifier,
 ) {
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+    val dir = if (SupportedLanguages.isRtl(languageCode)) LayoutDirection.Rtl else LayoutDirection.Ltr
+    CompositionLocalProvider(LocalLayoutDirection provides dir) {
         Text(
             text = text,
             style = style,
@@ -406,7 +416,25 @@ fun PersianText(
 }
 
 @Composable
-fun LingoBadgeTag(
+fun PersianText(
+    text: String,
+    style: TextStyle,
+    color: Color = PrimaryText,
+    textAlign: TextAlign = TextAlign.Start,
+    modifier: Modifier = Modifier,
+) {
+    LocalizedText(
+        text = text,
+        languageCode = "fa",
+        style = style,
+        color = color,
+        textAlign = textAlign,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun WordoraBadgeTag(
     text: String,
     modifier: Modifier = Modifier,
     containerColor: Color = SoftBlueTint,
@@ -444,7 +472,7 @@ fun LingoBadgeTag(
 }
 
 @Composable
-fun LingoBottomNavBar(
+fun WordoraBottomNavBar(
     currentRoute: String?,
     onTabSelected: (BottomNavTab) -> Unit,
     modifier: Modifier = Modifier,

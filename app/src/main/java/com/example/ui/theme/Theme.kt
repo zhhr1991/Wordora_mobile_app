@@ -7,7 +7,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 
-private val LingoLightColorScheme = lightColorScheme(
+private val WordoraLightColorScheme = lightColorScheme(
     primary = DarkBlue,
     onPrimary = OnDarkSurface,
     primaryContainer = SoftBlueTint,
@@ -30,14 +30,14 @@ private val LingoLightColorScheme = lightColorScheme(
     outlineVariant = Primary90,
 )
 
-val LingoShapes = Shapes(
+val WordoraShapes = Shapes(
     small = RoundedCornerShape(8.dp),
     medium = RoundedCornerShape(12.dp),
     large = RoundedCornerShape(16.dp),
     extraLarge = RoundedCornerShape(20.dp),
 )
 
-object LingoSpacing {
+object WordoraSpacing {
     val Xs = 4.dp
     val Sm = 8.dp
     val Md = 12.dp
@@ -48,14 +48,14 @@ object LingoSpacing {
 }
 
 @Composable
-fun LingoClipTheme(
+fun WordoraTheme(
     content: @Composable () -> Unit,
 ) {
-    // Light theme only as specified in the LingoClip design specification.
+    // Light theme only as specified in the Wordora design specification.
     MaterialTheme(
-        colorScheme = LingoLightColorScheme,
-        typography = LingoTypography,
-        shapes = LingoShapes,
+        colorScheme = WordoraLightColorScheme,
+        typography = WordoraTypography,
+        shapes = WordoraShapes,
         content = content,
     )
 }
